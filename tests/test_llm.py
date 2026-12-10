@@ -1,0 +1,75 @@
+import json
+
+import httpx
+import pytest
+
+from mlnews.config import Settings
+from mlnews.llm import ContentLLMError, OpenRouterClient, TransientLLMError, has_cyrillic, is_obvious_ad
+from mlnews.models import SourcePost
+
+
+def _post(text="OpenAI выпустила новую модель https://openai.com"):
+    return SourcePost(
+        post_id=1,
+        url="https://t.me/ch/1",
+        published_at="2026-12-10T08:00:00+00:00",
+        text=text,
+        photo_urls=[],
+    )
+
+
+def test_obvious_ad_and_cyrillic_helpers():
+    assert is_obvious_ad(_post("Курс по Python #реклама erid=2Vtzq")) is not None
+    assert is_obvious_ad(_post("OpenAI выпустила модель")) is None
+    assert has_cyrillic("Bản dịch sót chữ Привет") is True
+    assert has_cyrillic("OpenAI ra mắt mô hình LLM mới") is False
+
+
+def test_openrouter_fallback_on_429_and_code_fenced_json():
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        calls.append(body["model"])
+        if body["model"] == "m1:free":
+            return httpx.Response(429, json={"error": "rate_limited"})
+        payload = (
+            '```json\n'
+            '{"keep": true, "reason": "Global AI news", "category": "#LLM", '
+            '"title_vi": "OpenAI ra mắt model mới", "body_vi": "Chi tiết tại https://openai.com"}\n'
+            '```'
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free", "m2:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = OpenRouterClient(settings, client).filter_and_translate(_post())
+
+    assert calls == ["m1:free", "m2:free"]
+    assert used == "m2:free"
+    assert res.keep is True
+    assert res.title_vi == "OpenAI ra mắt model mới"
+
+
+def test_openrouter_rejects_cyrillic_leftover_and_raises_content_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = (
+            '{"keep": true, "reason": "ok", "category": "#AI", '
+            '"title_vi": "Tin mới", "body_vi": "Sót tiếng Nga Привет"}'
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(ContentLLMError):
+            OpenRouterClient(settings, client).filter_and_translate(_post())
+
+
+def test_openrouter_all_429_raises_transient_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, json={"error": "rate_limited"})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free", "m2:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(TransientLLMError):
+            OpenRouterClient(settings, client).filter_and_translate(_post())
