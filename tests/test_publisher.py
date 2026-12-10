@@ -1,0 +1,94 @@
+import httpx
+import pytest
+
+from mlnews.config import Settings
+from mlnews.models import LLMResult, SourcePost
+from mlnews.publisher import (
+    PermanentPublishError,
+    TelegramPublisher,
+    TransientPublishError,
+    format_post_html,
+    split_text_chunks,
+)
+
+
+def _res(title="Tiêu đề <AI> & ML", body="Chi tiết O(n) < O(n^2) tại https://github.com/a/b"):
+    return LLMResult(keep=True, reason="ok", category="#LLM", title_vi=title, body_vi=body)
+
+
+def _post(photos=()):
+    return SourcePost(
+        post_id=5,
+        url="https://t.me/ch/5",
+        published_at="2026-12-10T08:00:00+00:00",
+        text="raw",
+        photo_urls=list(photos),
+    )
+
+
+def test_format_post_html_escapes_special_chars_and_adds_source():
+    out = format_post_html(_res(), _post(), include_source_link=True)
+    assert "<b>Tiêu đề &lt;AI&gt; &amp; ML</b>" in out
+    assert "O(n) &lt; O(n^2)" in out
+    assert "#LLM" in out
+    assert 'href="https://t.me/ch/5"' in out
+
+
+def test_split_text_chunks_respects_limit():
+    long_text = "\n\n".join(["Đoạn " + ("a" * 500) for _ in range(12)])
+    chunks = split_text_chunks(long_text, limit=4096)
+    assert len(chunks) >= 2
+    assert all(len(c) <= 4096 for c in chunks)
+
+
+def test_publish_long_caption_with_photo_splits_into_photo_then_message():
+    methods = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "cdn.example" in url:
+            return httpx.Response(200, content=b"\xff\xd8\xffFAKEJPG")
+        methods.append(url.rsplit("/", 1)[-1])
+        return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+    long_body = "Nội dung rất dài. " * 100
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        TelegramPublisher(settings, client).publish(
+            _res(body=long_body), _post(photos=["https://cdn.example/1.jpg"])
+        )
+
+    assert methods == ["sendPhoto", "sendMessage"]
+
+
+def test_publish_falls_back_to_text_when_photo_download_fails():
+    methods = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "cdn.example" in url:
+            return httpx.Response(404)
+        methods.append(url.rsplit("/", 1)[-1])
+        return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        TelegramPublisher(settings, client).publish(_res(), _post(photos=["https://cdn.example/1.jpg"]))
+
+    assert methods == ["sendMessage"]
+
+
+def test_publish_maps_429_to_transient_and_400_to_permanent():
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(429, json={"ok": False, "error_code": 429}))
+    ) as c1:
+        with pytest.raises(TransientPublishError):
+            TelegramPublisher(settings, c1).publish(_res(), _post())
+
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(400, json={"ok": False, "error_code": 400}))
+    ) as c2:
+        with pytest.raises(PermanentPublishError):
+            TelegramPublisher(settings, c2).publish(_res(), _post())

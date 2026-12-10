@@ -1,0 +1,221 @@
+"""Telegram Bot API publisher and safe HTML formatter."""
+
+from __future__ import annotations
+
+import html
+import json
+
+import httpx
+
+from .config import Settings
+from .models import LLMResult, SourcePost
+
+
+class TransientPublishError(Exception):
+    """Raised on temporary Telegram API or network failures (retryable)."""
+
+
+class PermanentPublishError(Exception):
+    """Raised when Telegram rejects a payload permanently (4xx non-429)."""
+
+
+def format_post_html(
+    result: LLMResult, post: SourcePost, include_source_link: bool = True
+) -> str:
+    """Format a translated post as safe Telegram HTML."""
+    title = html.escape(result.title_vi.strip(), quote=False)
+    body = html.escape(result.body_vi.strip(), quote=False)
+    category = html.escape(result.category.strip(), quote=False)
+
+    footer_parts: list[str] = []
+    if category:
+        footer_parts.append(category)
+    if include_source_link and post.url:
+        footer_parts.append(f'<a href="{html.escape(post.url, quote=True)}">Nguồn</a>')
+
+    sections = [f"<b>{title}</b>", body]
+    if footer_parts:
+        sections.append(" | ".join(footer_parts))
+    return "\n\n".join(part for part in sections if part)
+
+
+def split_text_chunks(html_text: str, limit: int = 4096) -> list[str]:
+    """Split formatted text into chunks no longer than `limit` characters."""
+    if len(html_text) <= limit:
+        return [html_text]
+
+    chunks: list[str] = []
+    current = ""
+    for para in html_text.split("\n\n"):
+        candidate = f"{current}\n\n{para}" if current else para
+        if len(candidate) <= limit:
+            current = candidate
+            continue
+
+        if current:
+            chunks.append(current)
+            current = ""
+
+        if len(para) <= limit:
+            current = para
+            continue
+
+        for line in para.splitlines():
+            line_candidate = f"{current}\n{line}" if current else line
+            if len(line_candidate) <= limit:
+                current = line_candidate
+                continue
+            if current:
+                chunks.append(current)
+                current = ""
+            while len(line) > limit:
+                split_at = line.rfind(" ", 0, limit)
+                if split_at <= 0:
+                    split_at = limit
+                chunks.append(line[:split_at].rstrip())
+                line = line[split_at:].lstrip()
+            current = line
+
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _safe_short_title(title_vi: str, limit: int = 1024) -> str:
+    """Build a bold HTML title guaranteed to stay within Telegram caption limits."""
+    raw = title_vi.strip()
+    while raw:
+        candidate = f"<b>{html.escape(raw, quote=False)}</b>"
+        if len(candidate) <= limit:
+            return candidate
+        raw = raw[:-1]
+    return ""
+
+
+class TelegramPublisher:
+    """Publishes translated text and photos to a Telegram channel via Bot API."""
+
+    def __init__(self, settings: Settings, client: httpx.Client) -> None:
+        self.settings = settings
+        self.client = client
+        self.base_url = f"https://api.telegram.org/bot{settings.tg_bot_token}/"
+
+    def _download_photos(self, urls: list[str]) -> list[bytes]:
+        photos: list[bytes] = []
+        for url in urls[:10]:
+            try:
+                resp = self.client.get(url, timeout=self.settings.request_timeout, follow_redirects=True)
+            except httpx.TransportError:
+                continue
+            if resp.status_code == 200 and resp.content:
+                photos.append(resp.content)
+        return photos
+
+    def _post_telegram(
+        self,
+        method: str,
+        *,
+        json_body: dict | None = None,
+        data: dict | None = None,
+        files: dict | None = None,
+    ) -> None:
+        try:
+            if files is not None:
+                resp = self.client.post(
+                    self.base_url + method,
+                    data=data,
+                    files=files,
+                    timeout=self.settings.request_timeout,
+                )
+            else:
+                resp = self.client.post(
+                    self.base_url + method,
+                    json=json_body,
+                    timeout=self.settings.request_timeout,
+                )
+        except httpx.TransportError as exc:
+            raise TransientPublishError(f"TELEGRAM_TRANSPORT:{type(exc).__name__}") from exc
+
+        if resp.status_code == 429 or resp.status_code >= 500:
+            raise TransientPublishError(f"TELEGRAM_HTTP_{resp.status_code}")
+
+        try:
+            payload = resp.json()
+        except ValueError:
+            if resp.status_code >= 400:
+                raise PermanentPublishError(f"TELEGRAM_HTTP_{resp.status_code}") from None
+            raise TransientPublishError("TELEGRAM_INVALID_JSON") from None
+
+        if payload.get("ok") is True and resp.status_code == 200:
+            return
+
+        error_code = payload.get("error_code", resp.status_code)
+        if error_code == 429:
+            raise TransientPublishError("TELEGRAM_RATE_LIMIT_429")
+        if isinstance(error_code, int) and error_code >= 500:
+            raise TransientPublishError(f"TELEGRAM_ERROR_{error_code}")
+        raise PermanentPublishError(f"TELEGRAM_REJECTED_{error_code}")
+
+    def _send_text(self, html_text: str) -> None:
+        for chunk in split_text_chunks(html_text, limit=4096):
+            self._post_telegram(
+                "sendMessage",
+                json_body={
+                    "chat_id": self.settings.target_channel_id,
+                    "text": chunk,
+                    "parse_mode": "HTML",
+                    "link_preview_options": {"is_disabled": True},
+                },
+            )
+
+    def _send_photos(self, photos: list[bytes], caption: str) -> None:
+        if len(photos) == 1:
+            self._post_telegram(
+                "sendPhoto",
+                data={
+                    "chat_id": self.settings.target_channel_id,
+                    "caption": caption,
+                    "parse_mode": "HTML",
+                },
+                files={"photo": ("photo.jpg", photos[0], "image/jpeg")},
+            )
+            return
+
+        media = []
+        files = {}
+        for idx, content in enumerate(photos):
+            field = f"photo{idx}"
+            files[field] = (f"{field}.jpg", content, "image/jpeg")
+            entry: dict[str, str] = {"type": "photo", "media": f"attach://{field}"}
+            if idx == 0 and caption:
+                entry["caption"] = caption
+                entry["parse_mode"] = "HTML"
+            media.append(entry)
+
+        self._post_telegram(
+            "sendMediaGroup",
+            data={
+                "chat_id": self.settings.target_channel_id,
+                "media": json.dumps(media),
+            },
+            files=files,
+        )
+
+    def publish(self, result: LLMResult, post: SourcePost) -> None:
+        """Publish a filtered & translated post (with optional photos) to the target channel."""
+        full_html = format_post_html(
+            result, post, include_source_link=self.settings.include_source_link
+        )
+        photos = self._download_photos(post.photo_urls) if post.photo_urls else []
+
+        if not photos:
+            self._send_text(full_html)
+            return
+
+        if len(full_html) <= 1024:
+            self._send_photos(photos, caption=full_html)
+            return
+
+        short_caption = _safe_short_title(result.title_vi, limit=1024)
+        self._send_photos(photos, caption=short_caption)
+        self._send_text(full_html)
