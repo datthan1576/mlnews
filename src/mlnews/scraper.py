@@ -11,7 +11,10 @@ from .models import SourcePost
 
 _BG_URL_RE = re.compile(r"background-image\s*:\s*url\(['\"]?(https?://[^'\")]+)['\"]?\)", re.IGNORECASE)
 _HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
 }
 
 
@@ -79,7 +82,9 @@ def _parse_page(html: str, channel: str) -> tuple[list[SourcePost], int | None]:
         published_at = str(time_el["datetime"]) if time_el and time_el.has_attr("datetime") else ""
         has_unsupported = bool(
             msg.select_one(
-                ".tgme_widget_message_video_player, .tgme_widget_message_document_wrap, .tgme_widget_message_voice_player"
+                ".tgme_widget_message_video_player, "
+                ".tgme_widget_message_document_wrap, "
+                ".tgme_widget_message_voice_player"
             )
         )
 

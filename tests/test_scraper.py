@@ -9,7 +9,8 @@ SAMPLE_HTML = """
 <div class="tgme_widget_message" data-post="ai_machinelearning_big_data/101">
   <a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn.example/1.jpg')"></a>
   <a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn.example/2.jpg')"></a>
-  <div class="tgme_widget_message_text">Новый релиз <a href="https://arxiv.org/abs/2612.0001">paper</a><br/>Детали тут</div>
+  <div class="tgme_widget_message_text">Новый релиз
+    <a href="https://arxiv.org/abs/2612.0001">paper</a><br/>Детали тут</div>
   <time datetime="2026-12-10T08:00:00+00:00"></time>
 </div>
 <div class="tgme_widget_message" data-post="ai_machinelearning_big_data/102">

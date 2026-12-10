@@ -19,7 +19,10 @@ from .state import StateStore
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mlnews",
-        description="Crawl @ai_machinelearning_big_data, filter & translate via OpenRouter, publish to Telegram.",
+        description=(
+            "Crawl @ai_machinelearning_big_data, filter & translate via OpenRouter, "
+            "publish to Telegram."
+        ),
     )
     parser.add_argument("--dry-run", action="store_true", help="Do not publish or update state.json")
     parser.add_argument("--max-posts", type=int, default=None, help="Override MAX_POSTS_PER_RUN")
@@ -40,7 +43,10 @@ def main(argv: list[str] | None = None) -> int:
         print("Error: OPENROUTER_API_KEY is required.", file=sys.stderr)
         return 2
     if not args.dry_run and (not settings.tg_bot_token or not settings.target_channel_id):
-        print("Error: TG_BOT_TOKEN and TARGET_CHANNEL_ID are required when not using --dry-run.", file=sys.stderr)
+        print(
+            "Error: TG_BOT_TOKEN and TARGET_CHANNEL_ID are required when not using --dry-run.",
+            file=sys.stderr,
+        )
         return 2
 
     store = StateStore(settings.state_path)

@@ -20,20 +20,29 @@ _AD_PATTERNS = (
     re.compile(r"\bреклама\.\s*ооо\b", re.IGNORECASE),
 )
 
-_SYSTEM_PROMPT = """You are an AI/ML news editor curating posts from a Russian Telegram channel for a Vietnamese AI/ML engineering audience.
+_SYSTEM_PROMPT = """You are an AI/ML news editor curating posts from a Russian Telegram channel
+for a Vietnamese AI/ML engineering audience.
 
 Given a source post (text + URLs), do two things in a single JSON response:
 1. FILTER (decide `keep`):
    - Set `keep: false` if the post is:
      * Advertising, paid course promo, affiliate promo, or channel cross-promotion.
-     * Russia-local only: job postings in Russia, offline events/conferences in Russia, or domestic Russian services/regulations/apps only relevant to residents of Russia (e.g. local Sber/Yandex/VK/T-Bank consumer promos or Russian legal notices).
-   - Set `keep: true` if the post is about global AI/ML/Data science news, research papers, new models, open-source tools/repos, benchmarks, engineering techniques, or global tech companies — even though the source text is written in Russian.
+     * Russia-local only: job postings in Russia, offline events/conferences in Russia,
+       or domestic Russian services/regulations/apps only relevant to residents of Russia
+       (e.g. local Sber/Yandex/VK/T-Bank consumer promos or Russian legal notices).
+   - Set `keep: true` if the post is about global AI/ML/Data science news, research papers,
+     new models, open-source tools/repos, benchmarks, engineering techniques, or global
+     tech companies — even though the source text is written in Russian.
 2. TRANSLATE & LOCALIZE (when `keep: true`):
-   - Translate `title_vi` (concise, informative Vietnamese headline) and `body_vi` (natural, clear technical Vietnamese for Vietnamese engineers).
-   - Keep standard English AI/ML terms untranslated where natural (LLM, RAG, Agent, Fine-tuning, Inference, Benchmark, SOTA, Open-source, API, GPU, Token, Transformer...).
+   - Translate `title_vi` (concise, informative Vietnamese headline) and `body_vi`
+     (natural, clear technical Vietnamese for Vietnamese engineers).
+   - Keep standard English AI/ML terms untranslated where natural (LLM, RAG, Agent,
+     Fine-tuning, Inference, Benchmark, SOTA, Open-source, API, GPU, Token, Transformer...).
    - Preserve ALL numbers, model names, company names, and original URLs accurately.
-   - Do NOT leave ANY Russian/Cyrillic characters in `title_vi` or `body_vi`. Transliterate or use standard English/Vietnamese names.
-   - Choose one short hashtag for `category` from: `#AI`, `#LLM`, `#Paper`, `#OpenSource`, `#Tools`, `#Data`, `#MLOps`.
+   - Do NOT leave ANY Russian/Cyrillic characters in `title_vi` or `body_vi`.
+     Transliterate or use standard English/Vietnamese names.
+   - Choose one short hashtag for `category` from:
+     `#AI`, `#LLM`, `#Paper`, `#OpenSource`, `#Tools`, `#Data`, `#MLOps`.
 
 Return ONLY valid JSON matching this exact schema (no extra commentary):
 {
