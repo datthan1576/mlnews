@@ -28,7 +28,7 @@ concurrency:
 jobs:
   relay:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -64,7 +64,7 @@ jobs:
           python -m mlnews "${ARGS[@]}"
 
       - name: Commit updated state
-        if: ${{ github.event_name == 'schedule' || inputs.dry_run != true }}
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.dry_run != true) }}
         run: |
           if [ -n "$(git status --porcelain state/state.json)" ]; then
             git config user.name "github-actions[bot]"

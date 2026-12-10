@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable
 
 from .config import Settings
@@ -40,7 +41,10 @@ def run_pipeline(
     if dry_run:
         summary["previews"] = []
 
-    state_dirty = False
+    def _checkpoint() -> None:
+        if not dry_run:
+            store.save(state)
+            summary["last_post_id"] = state.last_post_id
 
     if state.last_post_id == 0:
         initial_posts = fetch_fn(0)
@@ -53,13 +57,12 @@ def run_pipeline(
             if not dry_run:
                 state.last_post_id = latest_id
                 state.retry_counts.clear()
-                store.save(state)
-                summary["last_post_id"] = latest_id
+                _checkpoint()
             return summary
         posts = initial_posts[-init_count:][:limit]
         if posts and not dry_run:
             state.last_post_id = max(0, posts[0].post_id - 1)
-            state_dirty = True
+            _checkpoint()
     else:
         posts = fetch_fn(state.last_post_id)[:limit]
         summary["fetched"] = len(posts)
@@ -73,13 +76,13 @@ def run_pipeline(
                 state, PostRecord(post_id=post.post_id, status="skipped", reason=ad_reason)
             )
             summary["skipped"] += 1
-            state_dirty = True
+            _checkpoint()
+            print(f"[{post.post_id}] skipped ({ad_reason})", file=sys.stderr, flush=True)
             continue
 
         try:
             result, model_used = llm.filter_and_translate(post)
         except (TransientLLMError, ContentLLMError) as exc:
-            state_dirty = True
             retries = store.record_retry(state, post.post_id)
             if retries >= settings.max_retries_per_post:
                 store.record_result(
@@ -91,9 +94,13 @@ def run_pipeline(
                     ),
                 )
                 summary["failed_skipped"] += 1
+                _checkpoint()
+                print(f"[{post.post_id}] failed_skipped", file=sys.stderr, flush=True)
                 continue
+            _checkpoint()
             summary["halted"] = True
             summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
+            print(f"[{post.post_id}] halted: {summary['halt_reason']}", file=sys.stderr, flush=True)
             break
 
         if not result.keep:
@@ -107,7 +114,8 @@ def run_pipeline(
                 ),
             )
             summary["skipped"] += 1
-            state_dirty = True
+            _checkpoint()
+            print(f"[{post.post_id}] skipped ({model_used})", file=sys.stderr, flush=True)
             continue
 
         if not dry_run:
@@ -124,10 +132,10 @@ def run_pipeline(
                     ),
                 )
                 summary["failed_skipped"] += 1
-                state_dirty = True
+                _checkpoint()
+                print(f"[{post.post_id}] failed_skipped ({exc})", file=sys.stderr, flush=True)
                 continue
             except TransientPublishError as exc:
-                state_dirty = True
                 retries = store.record_retry(state, post.post_id)
                 if retries >= settings.max_retries_per_post:
                     store.record_result(
@@ -140,9 +148,12 @@ def run_pipeline(
                         ),
                     )
                     summary["failed_skipped"] += 1
+                    _checkpoint()
                     continue
+                _checkpoint()
                 summary["halted"] = True
                 summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
+                print(f"[{post.post_id}] halted: {summary['halt_reason']}", file=sys.stderr, flush=True)
                 break
 
         store.record_result(
@@ -164,10 +175,7 @@ def run_pipeline(
                     "model": model_used,
                 }
             )
-        state_dirty = True
-
-    if state_dirty and not dry_run:
-        store.save(state)
-        summary["last_post_id"] = state.last_post_id
+        _checkpoint()
+        print(f"[{post.post_id}] published ({model_used})", file=sys.stderr, flush=True)
 
     return summary

@@ -115,6 +115,8 @@ class OpenRouterClient:
     def __init__(self, settings: Settings, client: httpx.Client) -> None:
         self.settings = settings
         self.client = client
+        self._models = list(settings.openrouter_models)
+        self._dead_models: set[str] = set()
 
     def filter_and_translate(self, post: SourcePost) -> tuple[LLMResult, str]:
         """Filter and translate a single SourcePost, returning (LLMResult, model_used)."""
@@ -137,7 +139,9 @@ class OpenRouterClient:
         transient_failures: list[str] = []
         content_failures: list[str] = []
 
-        for model in self.settings.openrouter_models:
+        for model in list(self._models):
+            if model in self._dead_models:
+                continue
             if "gemma" in model.lower() or model == "openrouter/free":
                 messages = [
                     {"role": "user", "content": f"{_SYSTEM_PROMPT}\n\nInput JSON:\n{user_payload}"}
@@ -169,6 +173,8 @@ class OpenRouterClient:
                     f"{_extract_error_detail(response)}."
                 )
             if response.status_code in {404, 429} or response.status_code >= 500:
+                if response.status_code == 404:
+                    self._dead_models.add(model)
                 transient_failures.append(
                     f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
                 )
@@ -194,6 +200,9 @@ class OpenRouterClient:
                     content_failures.append(f"{model}:cyrillic_leftover")
                     continue
 
+            if model in self._models:
+                self._models.remove(model)
+                self._models.insert(0, model)
             return result, model
 
         if content_failures:

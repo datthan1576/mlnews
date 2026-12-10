@@ -179,3 +179,29 @@ def test_pipeline_includes_halt_reason_in_summary_on_transient_failure(tmp_path:
     )
     assert summary["halted"] is True
     assert "No endpoints found" in summary["halt_reason"]
+
+
+def test_pipeline_saves_state_incrementally_before_later_crash(tmp_path: Path):
+    store = StateStore(tmp_path / "state.json")
+    s = store.load()
+    s.last_post_id = 10
+    store.save(s)
+
+    pub = FakePublisher()
+    llm = FakeLLM(
+        [
+            LLMResult(keep=True, reason="ok", category="#AI", title_vi="T11", body_vi="B11"),
+            RuntimeError("unexpected crash"),
+        ]
+    )
+    with pytest.raises(RuntimeError, match="unexpected crash"):
+        run_pipeline(
+            Settings(),
+            fetch_fn=lambda last: _posts(11, 12),
+            llm=llm,
+            publisher=pub,
+            store=store,
+        )
+
+    assert pub.sent == [11]
+    assert store.load().last_post_id == 11

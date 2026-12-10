@@ -10,9 +10,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 DEFAULT_OPENROUTER_MODELS = [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
     "google/gemma-4-31b-it:free",
     "google/gemma-4-26b-a4b-it:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia/nemotron-3.5-super-vl:free",
     "openrouter/free",
 ]
