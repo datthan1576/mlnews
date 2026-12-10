@@ -93,3 +93,19 @@ def test_openrouter_gemma_folds_system_prompt_and_uses_4096_max_tokens():
     roles = [m["role"] for m in captured["body"]["messages"]]
     assert "system" not in roles
     assert len(roles) == 1 and roles[0] == "user"
+
+
+def test_openrouter_error_includes_api_error_message_and_uses_live_default_models():
+    assert "google/gemma-4-31b-it:free" in DEFAULT_OPENROUTER_MODELS
+    assert "openrouter/free" in DEFAULT_OPENROUTER_MODELS
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            404,
+            json={"error": {"message": "No endpoints found matching your data policy"}},
+        )
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["openrouter/free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(TransientLLMError, match="No endpoints found matching your data policy"):
+            OpenRouterClient(settings, client).filter_and_translate(_post())

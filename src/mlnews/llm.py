@@ -89,6 +89,21 @@ def _strip_json_payload(raw: str) -> str:
     return cleaned
 
 
+def _extract_error_detail(response: httpx.Response) -> str:
+    """Extract a short, safe error message from an OpenRouter error response."""
+    try:
+        err = response.json().get("error")
+        if isinstance(err, dict):
+            msg = str(err.get("message") or "").strip()
+        elif isinstance(err, str):
+            msg = err.strip()
+        else:
+            msg = ""
+    except ValueError:
+        msg = ""
+    return f":{msg[:160]}" if msg else ""
+
+
 class OpenRouterClient:
     """Calls OpenRouter chat completions with sequential :free model fallback."""
 
@@ -118,7 +133,7 @@ class OpenRouterClient:
         content_failures: list[str] = []
 
         for model in self.settings.openrouter_models:
-            if "gemma" in model.lower():
+            if "gemma" in model.lower() or model == "openrouter/free":
                 messages = [
                     {"role": "user", "content": f"{_SYSTEM_PROMPT}\n\nInput JSON:\n{user_payload}"}
                 ]
@@ -144,12 +159,19 @@ class OpenRouterClient:
                 continue
 
             if response.status_code in {401, 403}:
-                raise RuntimeError(f"OpenRouter authentication error ({response.status_code}).")
+                raise RuntimeError(
+                    f"OpenRouter authentication error ({response.status_code})"
+                    f"{_extract_error_detail(response)}."
+                )
             if response.status_code in {404, 429} or response.status_code >= 500:
-                transient_failures.append(f"{model}:http_{response.status_code}")
+                transient_failures.append(
+                    f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                )
                 continue
             if response.status_code >= 400:
-                content_failures.append(f"{model}:http_{response.status_code}")
+                content_failures.append(
+                    f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                )
                 continue
 
             try:

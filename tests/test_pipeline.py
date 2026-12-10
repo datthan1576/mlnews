@@ -161,3 +161,21 @@ def test_cli_rejects_out_of_range_max_posts(monkeypatch):
     with pytest.raises(SystemExit) as exc:
         main(["--dry-run", "--max-posts", "-1"])
     assert exc.value.code == 2
+
+
+def test_pipeline_includes_halt_reason_in_summary_on_transient_failure(tmp_path: Path):
+    store = StateStore(tmp_path / "state.json")
+    s = store.load()
+    s.last_post_id = 10
+    store.save(s)
+
+    summary = run_pipeline(
+        Settings(),
+        fetch_fn=lambda last: _posts(11),
+        llm=FakeLLM([TransientLLMError("openrouter/free:http_404:No endpoints found")]),
+        publisher=FakePublisher(),
+        store=store,
+        dry_run=True,
+    )
+    assert summary["halted"] is True
+    assert "No endpoints found" in summary["halt_reason"]

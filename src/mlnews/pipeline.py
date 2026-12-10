@@ -33,6 +33,7 @@ def run_pipeline(
         "skipped": 0,
         "failed_skipped": 0,
         "halted": False,
+        "halt_reason": "",
         "anchored_at": None,
         "last_post_id": state.last_post_id,
     }
@@ -92,6 +93,7 @@ def run_pipeline(
                 summary["failed_skipped"] += 1
                 continue
             summary["halted"] = True
+            summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
             break
 
         if not result.keep:
@@ -140,6 +142,7 @@ def run_pipeline(
                     summary["failed_skipped"] += 1
                     continue
                 summary["halted"] = True
+                summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
                 break
 
         store.record_result(
