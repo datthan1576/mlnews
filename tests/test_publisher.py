@@ -92,3 +92,16 @@ def test_publish_maps_429_to_transient_and_400_to_permanent():
     ) as c2:
         with pytest.raises(PermanentPublishError):
             TelegramPublisher(settings, c2).publish(_res(), _post())
+
+
+def test_publish_raises_runtime_error_on_401_and_403():
+    settings = Settings(tg_bot_token="bad", target_channel_id="@vn")
+
+    for code in (401, 403):
+        with httpx.Client(
+            transport=httpx.MockTransport(
+                lambda r, c=code: httpx.Response(c, json={"ok": False, "error_code": c})
+            )
+        ) as client:
+            with pytest.raises(RuntimeError):
+                TelegramPublisher(settings, client).publish(_res(), _post())

@@ -14,6 +14,7 @@ DEFAULT_OPENROUTER_MODELS = [
     "meta-llama/llama-3.3-70b-instruct:free",
     "qwen/qwen3-235b-a22b:free",
     "deepseek/deepseek-r1-0528:free",
+    "openrouter/free",
 ]
 
 

@@ -36,7 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.max_posts is not None and not (1 <= args.max_posts <= 50):
+        parser.error("--max-posts must be between 1 and 50.")
     settings = Settings.from_env()
 
     if not settings.openrouter_api_key:

@@ -118,18 +118,24 @@ class OpenRouterClient:
         content_failures: list[str] = []
 
         for model in self.settings.openrouter_models:
+            if "gemma" in model.lower():
+                messages = [
+                    {"role": "user", "content": f"{_SYSTEM_PROMPT}\n\nInput JSON:\n{user_payload}"}
+                ]
+            else:
+                messages = [
+                    {"role": "system", "content": _SYSTEM_PROMPT},
+                    {"role": "user", "content": user_payload},
+                ]
             try:
                 response = self.client.post(
                     OPENROUTER_URL,
                     headers=headers,
                     json={
                         "model": model,
-                        "messages": [
-                            {"role": "system", "content": _SYSTEM_PROMPT},
-                            {"role": "user", "content": user_payload},
-                        ],
+                        "messages": messages,
                         "temperature": 0.1,
-                        "max_tokens": 2048,
+                        "max_tokens": 4096,
                     },
                     timeout=self.settings.request_timeout,
                 )

@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from mlnews.config import Settings
+from mlnews.config import DEFAULT_OPENROUTER_MODELS, Settings
 from mlnews.llm import ContentLLMError, OpenRouterClient, TransientLLMError, has_cyrillic, is_obvious_ad
 from mlnews.models import SourcePost
 
@@ -73,3 +73,23 @@ def test_openrouter_all_429_raises_transient_error():
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(TransientLLMError):
             OpenRouterClient(settings, client).filter_and_translate(_post())
+
+
+def test_openrouter_gemma_folds_system_prompt_and_uses_4096_max_tokens():
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["body"] = json.loads(request.content)
+        payload = '{"keep": false, "reason": "Quảng cáo", "category": "", "title_vi": "", "body_vi": ""}'
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["google/gemma-3-27b-it:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, _ = OpenRouterClient(settings, client).filter_and_translate(_post())
+
+    assert res.keep is False
+    assert "openrouter/free" in DEFAULT_OPENROUTER_MODELS
+    assert captured["body"]["max_tokens"] == 4096
+    roles = [m["role"] for m in captured["body"]["messages"]]
+    assert "system" not in roles
+    assert len(roles) == 1 and roles[0] == "user"

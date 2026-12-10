@@ -136,6 +136,8 @@ class TelegramPublisher:
         except httpx.TransportError as exc:
             raise TransientPublishError(f"TELEGRAM_TRANSPORT:{type(exc).__name__}") from exc
 
+        if resp.status_code in {401, 403}:
+            raise RuntimeError(f"Telegram bot auth/permission error ({resp.status_code}).")
         if resp.status_code == 429 or resp.status_code >= 500:
             raise TransientPublishError(f"TELEGRAM_HTTP_{resp.status_code}")
 
@@ -150,6 +152,8 @@ class TelegramPublisher:
             return
 
         error_code = payload.get("error_code", resp.status_code)
+        if error_code in {401, 403}:
+            raise RuntimeError(f"Telegram bot auth/permission error ({error_code}).")
         if error_code == 429:
             raise TransientPublishError("TELEGRAM_RATE_LIMIT_429")
         if isinstance(error_code, int) and error_code >= 500:

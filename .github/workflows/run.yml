@@ -10,9 +10,9 @@ on:
         type: boolean
         default: false
       max_posts:
-        description: 'Max posts per run'
+        description: 'Override MAX_POSTS_PER_RUN (1-50, leave empty to use variable)'
         type: string
-        default: '8'
+        default: ''
       init_count:
         description: 'On first run (last_post_id=0), process N latest posts (0 = anchor only)'
         type: string
@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install -r requirements.txt
-          python -m pip install --no-deps --no-build-isolation .
+          python -m pip install --no-deps .
 
       - name: Run MLNews pipeline
         env:
@@ -51,8 +51,9 @@ jobs:
           SOURCE_CHANNEL: ${{ vars.SOURCE_CHANNEL || 'ai_machinelearning_big_data' }}
           OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
           INCLUDE_SOURCE_LINK: ${{ vars.INCLUDE_SOURCE_LINK || 'true' }}
+          MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '8' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
-          MAX_POSTS: ${{ inputs.max_posts || '8' }}
+          MAX_POSTS: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '8' }}
           INIT_COUNT: ${{ inputs.init_count || '0' }}
         run: |
           ARGS=(--max-posts "$MAX_POSTS" --init-count "$INIT_COUNT")

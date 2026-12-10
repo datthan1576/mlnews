@@ -1,5 +1,8 @@
 from pathlib import Path
 
+import pytest
+
+from mlnews.__main__ import main
 from mlnews.config import Settings
 from mlnews.llm import ContentLLMError, TransientLLMError
 from mlnews.models import LLMResult, SourcePost
@@ -117,3 +120,44 @@ def test_dry_run_never_publishes_or_writes_state(tmp_path: Path):
     assert summary["published"] == 1
     assert pub.sent == []
     assert store.load().last_post_id == 10
+
+
+def test_init_count_transient_failure_advances_floor_to_prevent_reanchor(tmp_path: Path):
+    store = StateStore(tmp_path / "state.json")
+    pub = FakePublisher()
+    posts = _posts(10, 11, 12)
+
+    run_pipeline(
+        Settings(max_retries_per_post=3),
+        fetch_fn=lambda last: posts,
+        llm=FakeLLM([TransientLLMError("429")]),
+        publisher=pub,
+        store=store,
+        init_count=2,
+    )
+    st = store.load()
+    assert st.last_post_id == 10
+    assert st.retry_counts["11"] == 1
+
+    run_pipeline(
+        Settings(max_retries_per_post=3),
+        fetch_fn=lambda last: [p for p in posts if p.post_id > last],
+        llm=FakeLLM(
+            [
+                LLMResult(keep=True, reason="ok", category="#AI", title_vi="T11", body_vi="B11"),
+                LLMResult(keep=True, reason="ok", category="#AI", title_vi="T12", body_vi="B12"),
+            ]
+        ),
+        publisher=pub,
+        store=store,
+        init_count=0,
+    )
+    assert pub.sent == [11, 12]
+    assert store.load().last_post_id == 12
+
+
+def test_cli_rejects_out_of_range_max_posts(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-test")
+    with pytest.raises(SystemExit) as exc:
+        main(["--dry-run", "--max-posts", "-1"])
+    assert exc.value.code == 2

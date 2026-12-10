@@ -39,6 +39,8 @@ def run_pipeline(
     if dry_run:
         summary["previews"] = []
 
+    state_dirty = False
+
     if state.last_post_id == 0:
         initial_posts = fetch_fn(0)
         summary["fetched"] = len(initial_posts)
@@ -49,17 +51,19 @@ def run_pipeline(
             summary["anchored_at"] = latest_id
             if not dry_run:
                 state.last_post_id = latest_id
+                state.retry_counts.clear()
                 store.save(state)
                 summary["last_post_id"] = latest_id
             return summary
         posts = initial_posts[-init_count:][:limit]
+        if posts and not dry_run:
+            state.last_post_id = max(0, posts[0].post_id - 1)
+            state_dirty = True
     else:
         posts = fetch_fn(state.last_post_id)[:limit]
         summary["fetched"] = len(posts)
         if not posts:
             return summary
-
-    state_dirty = False
 
     for post in posts:
         ad_reason = is_obvious_ad(post)
