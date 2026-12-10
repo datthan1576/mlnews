@@ -21,6 +21,50 @@ class PermanentPublishError(Exception):
 
 
 _USERNAME_RE = re.compile(r"^@([A-Za-z][A-Za-z0-9_]{4,31})$")
+_FENCED_CODE_RE = re.compile(r"```(?:[A-Za-z0-9_+-]+)?\n?(.*?)```", re.DOTALL)
+_INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
+_MD_LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
+
+
+def _markdown_to_telegram_html(text: str) -> str:
+    """Convert lightweight Markdown (**bold**, *italic*, `code`, [link](url)) to Telegram HTML."""
+    work = text.replace("\x00", "")
+    tokens: list[str] = []
+
+    def _stash(html_snippet: str) -> str:
+        idx = len(tokens)
+        tokens.append(html_snippet)
+        return f"\x00MLN{idx}\x00"
+
+    work = _FENCED_CODE_RE.sub(
+        lambda m: _stash(f"<pre>{html.escape(m.group(1).strip(), quote=False)}</pre>"),
+        work,
+    )
+    work = _INLINE_CODE_RE.sub(
+        lambda m: _stash(f"<code>{html.escape(m.group(1), quote=False)}</code>"),
+        work,
+    )
+    work = _MD_LINK_RE.sub(
+        lambda m: _stash(
+            f'<a href="{html.escape(m.group(2), quote=True)}">'
+            f"{html.escape(m.group(1), quote=False)}</a>"
+        ),
+        work,
+    )
+
+    escaped = html.escape(work, quote=False)
+    escaped = re.sub(r"^\*\s+", "• ", escaped, flags=re.MULTILINE)
+    escaped = re.sub(r"^#{1,3}\s+(.+)$", r"<b>\1</b>", escaped, flags=re.MULTILINE)
+    escaped = re.sub(r"\*\*([^\n*](?:[^\n]*?[^\n*])?)\*\*", r"<b>\1</b>", escaped)
+    escaped = re.sub(
+        r"(?<!\w)\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?!\w)",
+        r"<i>\1</i>",
+        escaped,
+    )
+
+    for idx, snippet in enumerate(tokens):
+        escaped = escaped.replace(f"\x00MLN{idx}\x00", snippet)
+    return escaped
 
 
 def _strip_source_channel_refs(text: str, source_channel: str) -> str:
@@ -67,9 +111,10 @@ def format_post_html(
 ) -> str:
     """Format a translated post as safe Telegram HTML attributed to the target channel."""
     clean_title = _strip_source_channel_refs(result.title_vi, source_channel)
+    clean_title = re.sub(r"\*\*(.+?)\*\*", r"\1", clean_title).replace("`", "")
     clean_body = _strip_source_channel_refs(result.body_vi, source_channel)
     title = html.escape(clean_title, quote=False)
-    body = html.escape(clean_body, quote=False)
+    body = _markdown_to_telegram_html(clean_body)
     category = html.escape(result.category.strip(), quote=False)
 
     footer_parts: list[str] = []

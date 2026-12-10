@@ -38,6 +38,8 @@ Given a source post (text + URLs), do two things in a single JSON response:
      (natural, clear technical Vietnamese for Vietnamese engineers).
    - Keep standard English AI/ML terms untranslated where natural (LLM, RAG, Agent,
      Fine-tuning, Inference, Benchmark, SOTA, Open-source, API, GPU, Token, Transformer...).
+   - Preserve emphasis from the source post using Markdown **bold** and `code`
+     where appropriate (e.g. **Company**: ...), and use plain URLs (never raw HTML tags).
    - Preserve ALL numbers, model names, company names, and external reference URLs
      (GitHub, arXiv, HuggingFace, official blogs) accurately.
    - Remove any footer, @handle, or Telegram link referring to the source channel

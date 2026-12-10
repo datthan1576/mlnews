@@ -55,3 +55,19 @@ def test_fetch_posts_after_paginates_before_and_sorts_ascending():
 
     assert [p.post_id for p in posts] == [12, 15]
     assert any("before=15" in u for u in seen_urls)
+
+
+def test_parse_channel_html_preserves_bold_and_code_formatting():
+    html = (
+        '<div class="tgme_widget_message" data-post="ch/200">'
+        '<div class="tgme_widget_message_text">'
+        "<b>Apple</b>: dùng <code>model_v1</code> &amp; <strong>OpenAI</strong>"
+        "</div>"
+        '<time datetime="2026-12-10T10:00:00+00:00"></time>'
+        "</div>"
+    )
+    posts = parse_channel_html(html, "ch")
+    assert len(posts) == 1
+    assert "**Apple**" in posts[0].text
+    assert "`model_v1`" in posts[0].text
+    assert "**OpenAI**" in posts[0].text

@@ -132,3 +132,23 @@ def test_publish_raises_runtime_error_on_401_and_403():
         ) as client:
             with pytest.raises(RuntimeError):
                 TelegramPublisher(settings, client).publish(_res(), _post())
+
+
+def test_format_post_html_converts_markdown_bold_code_links_and_escapes_html():
+    res = _res(
+        title="**Apple** & <AI>",
+        body=(
+            "• **Apple**: Dự án `flash_palazzo` giá < 1000 & xem [bài gốc](https://bloomberg.com/a)\n"
+            "* **Google**: Ra mắt *Gemini* với 2 * 3 = 6"
+        ),
+    )
+    out = format_post_html(res, _post(), include_source_link=True, target_channel_id="@vn_ai_news")
+    assert "<b>Apple &amp; &lt;AI&gt;</b>" in out
+    assert "**" not in out
+    assert "<b>Apple</b>" in out
+    assert "<code>flash_palazzo</code>" in out
+    assert "giá &lt; 1000 &amp;" in out
+    assert '<a href="https://bloomberg.com/a">bài gốc</a>' in out
+    assert "• <b>Google</b>" in out
+    assert "<i>Gemini</i>" in out
+    assert "2 * 3 = 6" in out

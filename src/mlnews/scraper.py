@@ -19,10 +19,23 @@ _HEADERS = {
 
 
 def _extract_text(text_el: Tag) -> str:
-    """Extract readable text from a Telegram message node while preserving line breaks and link URLs."""
+    """Extract readable text from a Telegram message while preserving line breaks, formatting, and URLs."""
     clone = BeautifulSoup(str(text_el), "html.parser")
     for br in clone.find_all("br"):
         br.replace_with("\n")
+    for code_el in clone.find_all("code"):
+        if code_el.find_parent("pre") is not None:
+            continue
+        inner = code_el.get_text()
+        if inner.strip():
+            code_el.replace_with(f"`{inner.strip()}`")
+    for bold_el in clone.find_all(["b", "strong"]):
+        raw_text = bold_el.get_text()
+        inner = raw_text.strip()
+        if inner:
+            lead = " " if raw_text[:1].isspace() else ""
+            trail = " " if raw_text[-1:].isspace() else ""
+            bold_el.replace_with(f"{lead}**{inner}**{trail}")
     for anchor in clone.find_all("a", href=True):
         href = str(anchor["href"]).strip()
         label = anchor.get_text(" ", strip=True)
