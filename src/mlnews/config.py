@@ -46,6 +46,7 @@ class Settings:
     tg_bot_token: str = field(default="", repr=False)
     target_channel_id: str = ""
     source_channel: str = "ai_machinelearning_big_data"
+    channel_tag: str = ""
     max_posts_per_run: int = 8
     include_source_link: bool = True
     state_path: Path = Path("state/state.json")
@@ -91,6 +92,7 @@ class Settings:
             tg_bot_token=os.getenv("TG_BOT_TOKEN", "").strip(),
             target_channel_id=os.getenv("TARGET_CHANNEL_ID", "").strip(),
             source_channel=source,
+            channel_tag=os.getenv("CHANNEL_TAG", "").strip(),
             max_posts_per_run=max_posts,
             include_source_link=include_source,
             state_path=state_path,

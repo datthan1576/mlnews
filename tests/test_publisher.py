@@ -26,12 +26,39 @@ def _post(photos=()):
     )
 
 
-def test_format_post_html_escapes_special_chars_and_adds_source():
-    out = format_post_html(_res(), _post(), include_source_link=True)
+def test_format_post_html_uses_own_channel_and_strips_old_channel_links():
+    res = _res(
+        body=(
+            "Chi tiết O(n) < O(n^2) tại https://github.com/a/b\n"
+            "Theo dõi @ai_machinelearning_big_data https://t.me/ai_machinelearning_big_data/99"
+        )
+    )
+    out = format_post_html(
+        res,
+        _post(),
+        include_source_link=True,
+        target_channel_id="@vn_ai_news",
+        source_channel="ai_machinelearning_big_data",
+    )
     assert "<b>Tiêu đề &lt;AI&gt; &amp; ML</b>" in out
     assert "O(n) &lt; O(n^2)" in out
+    assert "https://github.com/a/b" in out
     assert "#LLM" in out
-    assert 'href="https://t.me/ch/5"' in out
+    assert "https://t.me/ch/5" not in out
+    assert "ai_machinelearning_big_data" not in out
+    assert 'Nguồn: <a href="https://t.me/vn_ai_news">@vn_ai_news</a>' in out
+
+
+def test_format_post_html_uses_channel_tag_when_target_is_numeric():
+    out = format_post_html(
+        _res(),
+        _post(),
+        include_source_link=True,
+        target_channel_id="-1001234567890",
+        channel_tag="@my_vn_channel",
+    )
+    assert "https://t.me/ch/5" not in out
+    assert 'Nguồn: <a href="https://t.me/my_vn_channel">@my_vn_channel</a>' in out
 
 
 def test_split_text_chunks_respects_limit():

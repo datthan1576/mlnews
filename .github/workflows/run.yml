@@ -49,6 +49,7 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TARGET_CHANNEL_ID: ${{ vars.TARGET_CHANNEL_ID }}
           SOURCE_CHANNEL: ${{ vars.SOURCE_CHANNEL || 'ai_machinelearning_big_data' }}
+          CHANNEL_TAG: ${{ vars.CHANNEL_TAG }}
           OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
           INCLUDE_SOURCE_LINK: ${{ vars.INCLUDE_SOURCE_LINK || 'true' }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '8' }}

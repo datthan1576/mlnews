@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 
 import httpx
 
@@ -19,19 +20,65 @@ class PermanentPublishError(Exception):
     """Raised when Telegram rejects a payload permanently (4xx non-429)."""
 
 
+_USERNAME_RE = re.compile(r"^@([A-Za-z][A-Za-z0-9_]{4,31})$")
+
+
+def _strip_source_channel_refs(text: str, source_channel: str) -> str:
+    """Remove mentions and links pointing to the scraped source channel."""
+    if not source_channel:
+        return text.strip()
+    escaped = re.escape(source_channel)
+    cleaned = re.sub(
+        rf"https?://(?:t\.me|telegram\.me)/(?:s/)?{escaped}(?:/\d+)?/?",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(rf"@{escaped}\b", "", cleaned, flags=re.IGNORECASE)
+    lines = [re.sub(r"[ \t]{2,}", " ", line).strip() for line in cleaned.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
+
+
+def _format_own_channel_source(target_channel_id: str, channel_tag: str) -> str:
+    """Build own-channel attribution HTML without linking to the source channel."""
+    raw = channel_tag.strip() or (
+        target_channel_id.strip() if target_channel_id.strip().startswith("@") else ""
+    )
+    if not raw:
+        return ""
+    username_match = _USERNAME_RE.fullmatch(raw)
+    if username_match:
+        handle = username_match.group(1)
+        return f'Nguồn: <a href="https://t.me/{handle}">@{handle}</a>'
+    if raw.startswith(("http://", "https://")):
+        escaped_url = html.escape(raw, quote=True)
+        return f'Nguồn: <a href="{escaped_url}">{html.escape(raw, quote=False)}</a>'
+    return f"Nguồn: {html.escape(raw, quote=False)}"
+
+
 def format_post_html(
-    result: LLMResult, post: SourcePost, include_source_link: bool = True
+    result: LLMResult,
+    post: SourcePost,
+    include_source_link: bool = True,
+    *,
+    target_channel_id: str = "",
+    channel_tag: str = "",
+    source_channel: str = "ai_machinelearning_big_data",
 ) -> str:
-    """Format a translated post as safe Telegram HTML."""
-    title = html.escape(result.title_vi.strip(), quote=False)
-    body = html.escape(result.body_vi.strip(), quote=False)
+    """Format a translated post as safe Telegram HTML attributed to the target channel."""
+    clean_title = _strip_source_channel_refs(result.title_vi, source_channel)
+    clean_body = _strip_source_channel_refs(result.body_vi, source_channel)
+    title = html.escape(clean_title, quote=False)
+    body = html.escape(clean_body, quote=False)
     category = html.escape(result.category.strip(), quote=False)
 
     footer_parts: list[str] = []
     if category:
         footer_parts.append(category)
-    if include_source_link and post.url:
-        footer_parts.append(f'<a href="{html.escape(post.url, quote=True)}">Nguồn</a>')
+    if include_source_link:
+        own_source = _format_own_channel_source(target_channel_id, channel_tag)
+        if own_source:
+            footer_parts.append(own_source)
 
     sections = [f"<b>{title}</b>", body]
     if footer_parts:
@@ -208,7 +255,12 @@ class TelegramPublisher:
     def publish(self, result: LLMResult, post: SourcePost) -> None:
         """Publish a filtered & translated post (with optional photos) to the target channel."""
         full_html = format_post_html(
-            result, post, include_source_link=self.settings.include_source_link
+            result,
+            post,
+            include_source_link=self.settings.include_source_link,
+            target_channel_id=self.settings.target_channel_id,
+            channel_tag=self.settings.channel_tag,
+            source_channel=self.settings.source_channel,
         )
         photos = self._download_photos(post.photo_urls) if post.photo_urls else []
 

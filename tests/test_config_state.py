@@ -12,11 +12,13 @@ def test_settings_from_env_parses_models_and_defaults(monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODELS", "model/a:free, model/b:free")
     monkeypatch.setenv("MAX_POSTS_PER_RUN", "5")
     monkeypatch.setenv("INCLUDE_SOURCE_LINK", "false")
+    monkeypatch.setenv("CHANNEL_TAG", "@my_vn_channel")
 
     s = Settings.from_env()
     assert s.openrouter_models == ["model/a:free", "model/b:free"]
     assert s.max_posts_per_run == 5
     assert s.include_source_link is False
+    assert s.channel_tag == "@my_vn_channel"
     assert s.source_channel == "ai_machinelearning_big_data"
     assert s.max_retries_per_post == 3
 

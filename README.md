@@ -26,6 +26,7 @@ Push thư mục `MLNews` lên repo GitHub của bạn, sau đó vào **Settings 
 | **Secret** | `OPENROUTER_API_KEY` | API key OpenRouter |
 | **Secret** | `TG_BOT_TOKEN` | Token bot từ `@BotFather` |
 | **Variable** | `TARGET_CHANNEL_ID` | `@ten_kenh` hoặc `-100...` |
+| **Variable** *(tùy chọn)* | `CHANNEL_TAG` | `@ten_kenh` hoặc tên hiển thị ở dòng `Nguồn:` (tự lấy `TARGET_CHANNEL_ID` nếu là `@...`) |
 | **Variable** *(tùy chọn)* | `OPENROUTER_MODELS` | Danh sách model `:free`, phân tách bằng dấu phẩy |
 | **Variable** *(tùy chọn)* | `INCLUDE_SOURCE_LINK` | `true` (mặc định) hoặc `false` |
 
