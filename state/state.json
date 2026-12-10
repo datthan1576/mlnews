@@ -1,1 +1,28 @@
-{"last_post_id": 0, "updated_at": "", "retry_counts": {}, "recent_posts": []}
+{
+  "last_post_id": 11549,
+  "updated_at": "2026-12-10T14:55:42+00:00",
+  "retry_counts": {},
+  "recent_posts": [
+    {
+      "post_id": 11547,
+      "status": "published",
+      "reason": "Bài viết tổng hợp 5 tin tức AI/ML toàn cầu: nghiên cứu an toàn OpenAI, sản phẩm Apple mới, agent lai Perplexity/Nvidia, mô hình mở Google Magenta, cập nhật ElevenLabs — đều liên quan đến kỹ thuật, mô ",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-10T14:54:13+00:00"
+    },
+    {
+      "post_id": 11548,
+      "status": "published",
+      "reason": "Tin tức về mô hình mở Qwen-SVG của Alibaba - phát hành mô hình AI đa phương thức mới, liên quan đến kỹ thuật sinh nội dung dưới dạng mã SVG, phù hợp với đối tượng kỹ sư AI/ML.",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-10T14:55:07+00:00"
+    },
+    {
+      "post_id": 11549,
+      "status": "published",
+      "reason": "Tin tức toàn cầu về AI: TIME vinh danh CEO Anthropic Dario Amodei là Người của năm 2026.",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-10T14:55:42+00:00"
+    }
+  ]
+}
