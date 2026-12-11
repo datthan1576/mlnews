@@ -2,7 +2,7 @@ name: MLNews Auto
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 
 import httpx
 
@@ -100,6 +101,34 @@ def _format_own_channel_source(target_channel_id: str, channel_tag: str) -> str:
     return f"Nguồn: {html.escape(raw, quote=False)}"
 
 
+_CATEGORY_EMOJIS = {
+    "#ai": "🤖",
+    "#llm": "🧠",
+    "#paper": "📄",
+    "#opensource": "🚀",
+    "#tools": "🛠️",
+    "#data": "📊",
+    "#mlops": "⚙️",
+}
+
+
+def _starts_with_emoji(text: str) -> bool:
+    stripped = text.lstrip()
+    if not stripped:
+        return False
+    first = stripped[0]
+    return unicodedata.category(first) == "So" or ord(first) >= 0x2600
+
+
+def _prepare_title(title_vi: str, category: str, source_channel: str) -> str:
+    clean_title = _strip_source_channel_refs(title_vi, source_channel)
+    clean_title = re.sub(r"\*\*(.+?)\*\*", r"\1", clean_title).replace("`", "").strip()
+    if clean_title and not _starts_with_emoji(clean_title):
+        emoji = _CATEGORY_EMOJIS.get(category.strip().lower(), "🤖")
+        clean_title = f"{emoji} {clean_title}"
+    return clean_title
+
+
 def format_post_html(
     result: LLMResult,
     post: SourcePost,
@@ -110,8 +139,7 @@ def format_post_html(
     source_channel: str = "ai_machinelearning_big_data",
 ) -> str:
     """Format a translated post as safe Telegram HTML attributed to the target channel."""
-    clean_title = _strip_source_channel_refs(result.title_vi, source_channel)
-    clean_title = re.sub(r"\*\*(.+?)\*\*", r"\1", clean_title).replace("`", "")
+    clean_title = _prepare_title(result.title_vi, result.category, source_channel)
     clean_body = _strip_source_channel_refs(result.body_vi, source_channel)
     title = html.escape(clean_title, quote=False)
     body = _markdown_to_telegram_html(clean_body)
@@ -317,6 +345,7 @@ class TelegramPublisher:
             self._send_photos(photos, caption=full_html)
             return
 
-        short_caption = _safe_short_title(result.title_vi, limit=1024)
+        short_title = _prepare_title(result.title_vi, result.category, self.settings.source_channel)
+        short_caption = _safe_short_title(short_title, limit=1024)
         self._send_photos(photos, caption=short_caption)
         self._send_text(full_html)

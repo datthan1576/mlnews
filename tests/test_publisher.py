@@ -40,7 +40,7 @@ def test_format_post_html_uses_own_channel_and_strips_old_channel_links():
         target_channel_id="@vn_ai_news",
         source_channel="ai_machinelearning_big_data",
     )
-    assert "<b>Tiêu đề &lt;AI&gt; &amp; ML</b>" in out
+    assert "<b>🧠 Tiêu đề &lt;AI&gt; &amp; ML</b>" in out
     assert "O(n) &lt; O(n^2)" in out
     assert "https://github.com/a/b" in out
     assert "#LLM" in out
@@ -143,7 +143,7 @@ def test_format_post_html_converts_markdown_bold_code_links_and_escapes_html():
         ),
     )
     out = format_post_html(res, _post(), include_source_link=True, target_channel_id="@vn_ai_news")
-    assert "<b>Apple &amp; &lt;AI&gt;</b>" in out
+    assert "<b>🧠 Apple &amp; &lt;AI&gt;</b>" in out
     assert "**" not in out
     assert "<b>Apple</b>" in out
     assert "<code>flash_palazzo</code>" in out
@@ -152,3 +152,24 @@ def test_format_post_html_converts_markdown_bold_code_links_and_escapes_html():
     assert "• <b>Google</b>" in out
     assert "<i>Gemini</i>" in out
     assert "2 * 3 = 6" in out
+
+
+def test_format_post_html_prepends_category_emoji_without_doubling():
+    out_ai = format_post_html(
+        LLMResult(keep=True, reason="ok", category="#AI", title_vi="Tin AI", body_vi="Nội dung"),
+        _post(),
+    )
+    assert "<b>🤖 Tin AI</b>" in out_ai
+
+    out_paper = format_post_html(
+        LLMResult(keep=True, reason="ok", category="#Paper", title_vi="Paper mới", body_vi="Nội dung"),
+        _post(),
+    )
+    assert "<b>📄 Paper mới</b>" in out_paper
+
+    out_existing = format_post_html(
+        LLMResult(keep=True, reason="ok", category="#AI", title_vi="⚡ Tin nhanh", body_vi="Nội dung"),
+        _post(),
+    )
+    assert "<b>⚡ Tin nhanh</b>" in out_existing
+    assert "🤖" not in out_existing

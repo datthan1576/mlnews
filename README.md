@@ -35,7 +35,7 @@ Push thư mục `MLNews` lên repo GitHub của bạn, sau đó vào **Settings 
 ### 4. Khởi chạy
 1. Lần đầu chạy (khi `state/state.json` có `"last_post_id": 0`), vào tab **Actions → MLNews Auto → Run workflow**:
    - Để `dry_run = true`, `init_count = 3` nếu muốn xem thử bản lọc + dịch trong log mà chưa đăng.
-   - Để `dry_run = false`, `init_count = 0` để bot tự động đặt mốc tại bài mới nhất hiện tại (không xả bài cũ). Sau đó lịch `*/30 * * * *` sẽ tự động xử lý mọi bài mới.
+   - Để `dry_run = false`, `init_count = 0` để bot tự động đặt mốc tại bài mới nhất hiện tại (không xả bài cũ). Sau đó lịch `11,41 * * * *` (30 phút/lần, tránh phút `:00`/`:30` cao điểm) sẽ tự động xử lý mọi bài mới. *(Lưu ý: cron miễn phí của GitHub Actions có thể trễ/bỏ lượt hoặc mất tới 24h đầu để kích hoạt trên repo mới.)*
 
 ## Chạy thử local
 
