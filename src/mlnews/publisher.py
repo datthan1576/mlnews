@@ -56,7 +56,7 @@ def _markdown_to_telegram_html(text: str) -> str:
     escaped = html.escape(work, quote=False)
     escaped = re.sub(r"^\*\s+", "• ", escaped, flags=re.MULTILINE)
     escaped = re.sub(r"^#{1,3}\s+(.+)$", r"<b>\1</b>", escaped, flags=re.MULTILINE)
-    escaped = re.sub(r"\*\*([^\n*](?:[^\n]*?[^\n*])?)\*\*", r"<b>\1</b>", escaped)
+    escaped = re.sub(r"\*\*((?:(?!\*\*)[^\n])+?)\*\*", r"<b>\1</b>", escaped)
     escaped = re.sub(
         r"(?<!\w)\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?!\w)",
         r"<i>\1</i>",
@@ -122,7 +122,7 @@ def _starts_with_emoji(text: str) -> bool:
 
 def _prepare_title(title_vi: str, category: str, source_channel: str) -> str:
     clean_title = _strip_source_channel_refs(title_vi, source_channel)
-    clean_title = re.sub(r"\*\*(.+?)\*\*", r"\1", clean_title).replace("`", "").strip()
+    clean_title = " ".join(clean_title.replace("**", "").replace("`", "").split())
     if clean_title and not _starts_with_emoji(clean_title):
         emoji = _CATEGORY_EMOJIS.get(category.strip().lower(), "🤖")
         clean_title = f"{emoji} {clean_title}"

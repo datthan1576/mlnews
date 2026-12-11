@@ -71,3 +71,18 @@ def test_parse_channel_html_preserves_bold_and_code_formatting():
     assert "**Apple**" in posts[0].text
     assert "`model_v1`" in posts[0].text
     assert "**OpenAI**" in posts[0].text
+
+
+def test_parse_channel_html_does_not_bold_emoji_tags():
+    html = (
+        '<div class="tgme_widget_message" data-post="ch/201">'
+        '<div class="tgme_widget_message_text">'
+        '<i class="emoji"><b>🔥</b></i> <b>Google</b> phát hành'
+        "</div>"
+        '<time datetime="2026-12-11T01:00:00+00:00"></time>'
+        "</div>"
+    )
+    posts = parse_channel_html(html, "ch")
+    assert len(posts) == 1
+    assert "**🔥**" not in posts[0].text
+    assert "🔥 **Google**" in posts[0].text

@@ -173,3 +173,17 @@ def test_format_post_html_prepends_category_emoji_without_doubling():
     )
     assert "<b>⚡ Tin nhanh</b>" in out_existing
     assert "🤖" not in out_existing
+
+
+def test_markdown_to_html_handles_single_char_bold_followed_by_bold_and_title_stray_asterisks():
+    from mlnews.publisher import _markdown_to_telegram_html, _prepare_title
+
+    rendered = _markdown_to_telegram_html("**🔥** **Google phát hành hai mô hình mới**")
+    assert rendered == "<b>🔥</b> <b>Google phát hành hai mô hình mới</b>"
+
+    rendered_ab = _markdown_to_telegram_html("**A** **B**")
+    assert rendered_ab == "<b>A</b> <b>B</b>"
+
+    title = _prepare_title("**🔥** Google **Gemini** mới**", "#AI", "x")
+    assert "**" not in title
+    assert title == "🔥 Google Gemini mới"

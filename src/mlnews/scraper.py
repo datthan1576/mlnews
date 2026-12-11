@@ -30,9 +30,11 @@ def _extract_text(text_el: Tag) -> str:
         if inner.strip():
             code_el.replace_with(f"`{inner.strip()}`")
     for bold_el in clone.find_all(["b", "strong"]):
+        if bold_el.find_parent(class_="emoji") is not None:
+            continue
         raw_text = bold_el.get_text()
         inner = raw_text.strip()
-        if inner:
+        if inner and any(ch.isalnum() for ch in inner):
             lead = " " if raw_text[:1].isspace() else ""
             trail = " " if raw_text[-1:].isspace() else ""
             bold_el.replace_with(f"{lead}**{inner}**{trail}")
