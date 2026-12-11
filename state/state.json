@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11549,
-  "updated_at": "2026-12-10T14:55:42+00:00",
+  "last_post_id": 11550,
+  "updated_at": "2026-12-11T01:23:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -23,6 +23,13 @@
       "reason": "Tin tức toàn cầu về AI: TIME vinh danh CEO Anthropic Dario Amodei là Người của năm 2026.",
       "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "processed_at": "2026-12-10T14:55:42+00:00"
+    },
+    {
+      "post_id": 11550,
+      "status": "published",
+      "reason": "Tin tức về mô hình Speech-to-Text mới của Google (Gemini Transcribe) - công ty công nghệ toàn cầu, có sẵn qua API toàn cầu, phù hợp cho kỹ sư AI/ML.",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-11T01:23:41+00:00"
     }
   ]
 }
