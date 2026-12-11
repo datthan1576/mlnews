@@ -1,9 +1,11 @@
-"""OpenRouter free LLM filtering and Russian-to-Vietnamese translation."""
+"""Multi-provider free LLM hub (Google AI Studio, NVIDIA NIM, OpenRouter)."""
 
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
+from dataclasses import dataclass
 
 import httpx
 from pydantic import ValidationError
@@ -11,6 +13,8 @@ from pydantic import ValidationError
 from .config import Settings
 from .models import LLMResult, SourcePost
 
+GEMINI_CHAT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 _CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
@@ -49,8 +53,9 @@ Given a source post (text + URLs), do two things in a single JSON response:
      fits inside a single Telegram photo caption (1024-char limit). Keep key
      facts, metrics, Markdown **bold** emphasis, and external reference URLs;
      trim filler prose. When `has_photos` is false, translate full details cleanly.
-   - Do NOT leave ANY Russian/Cyrillic characters in `title_vi` or `body_vi`.
-     Transliterate or use standard English/Vietnamese names.
+   - Do NOT leave ANY non-Latin characters (Russian/Cyrillic, Chinese/CJK, Japanese,
+     Korean, etc.) in `title_vi` or `body_vi`. Transliterate or use standard
+     English/Vietnamese names.
    - Choose one short hashtag for `category` from:
      `#AI`, `#LLM`, `#Paper`, `#OpenSource`, `#Tools`, `#Data`, `#MLOps`.
 
@@ -63,13 +68,22 @@ Return ONLY valid JSON matching this exact schema (no extra commentary):
   "body_vi": "Vietnamese body or empty string if keep=false"
 }"""
 
+_CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
+so it fits inside a single photo caption.
+Shorten `title_vi` and `body_vi` so their combined plain text is AT MOST {max_chars} characters.
+Keep all core facts, key metrics/numbers, Markdown **bold** emphasis, and external URLs.
+Do NOT leave any non-Latin characters (Cyrillic, CJK, Japanese, Korean).
+Keep `keep: true` and preserve `category`.
+Return ONLY valid JSON matching:
+{{"keep": true, "reason": "...", "category": "#Tag", "title_vi": "...", "body_vi": "..."}}"""
+
 
 class TransientLLMError(Exception):
-    """Raised when OpenRouter fails transiently across all configured models."""
+    """Raised when configured LLM providers fail transiently across all models."""
 
 
 class ContentLLMError(Exception):
-    """Raised when OpenRouter returns unusable/invalid content across all models."""
+    """Raised when configured LLM providers return unusable/invalid content across all models."""
 
 
 def is_obvious_ad(post: SourcePost) -> str | None:
@@ -80,9 +94,32 @@ def is_obvious_ad(post: SourcePost) -> str | None:
     return None
 
 
+def _is_disallowed_letter(ch: str) -> bool:
+    if not unicodedata.category(ch).startswith("L"):
+        return False
+    name = unicodedata.name(ch, "")
+    return "LATIN" not in name and "GREEK" not in name
+
+
 def has_cyrillic(text: str) -> bool:
     """Return True if any Cyrillic character remains in text."""
     return bool(_CYRILLIC_RE.search(text))
+
+
+def find_non_latin_words(text: str) -> list[str]:
+    """Return unique tokens containing disallowed non-Latin letters (Cyrillic, CJK, Hangul, etc.)."""
+    bad: list[str] = []
+    seen: set[str] = set()
+    for word in text.split():
+        if any(_is_disallowed_letter(ch) for ch in word) and word not in seen:
+            seen.add(word)
+            bad.append(word)
+    return bad
+
+
+def has_non_latin(text: str) -> bool:
+    """Return True if text contains any disallowed non-Latin letter."""
+    return any(_is_disallowed_letter(ch) for ch in text)
 
 
 def _strip_json_payload(raw: str) -> str:
@@ -107,9 +144,10 @@ def _parse_llm_result(raw: str) -> LLMResult:
 
 
 def _extract_error_detail(response: httpx.Response) -> str:
-    """Extract a short, safe error message from an OpenRouter error response."""
+    """Extract a short, safe error message from an OpenAI-compatible error response."""
     try:
-        err = response.json().get("error")
+        payload = response.json()
+        err = payload.get("error") if isinstance(payload, dict) else None
         if isinstance(err, dict):
             msg = str(err.get("message") or "").strip()
         elif isinstance(err, str):
@@ -121,39 +159,66 @@ def _extract_error_detail(response: httpx.Response) -> str:
     return f":{msg[:160]}" if msg else ""
 
 
-_CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
-so it fits inside a single photo caption.
-Shorten `title_vi` and `body_vi` so their combined plain text is AT MOST {max_chars} characters.
-Keep all core facts, key metrics/numbers, Markdown **bold** emphasis, and external URLs.
-Do NOT leave any Cyrillic characters. Keep `keep: true` and preserve `category`.
-Return ONLY valid JSON matching:
-{{"keep": true, "reason": "...", "category": "#Tag", "title_vi": "...", "body_vi": "..."}}"""
+@dataclass(frozen=True, slots=True)
+class _ModelTarget:
+    provider: str
+    url: str
+    api_key: str
+    model: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.provider}:{self.model}"
 
 
-class OpenRouterClient:
-    """Calls OpenRouter chat completions with sequential :free model fallback."""
+class LLMHub:
+    """Routes requests across configured free providers (Gemini, NVIDIA NIM, OpenRouter)."""
 
-    def __init__(self, settings: Settings, client: httpx.Client) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        client: httpx.Client,
+        *,
+        include_provider_prefix: bool = True,
+    ) -> None:
         self.settings = settings
         self.client = client
-        self._models = list(settings.openrouter_models)
-        self._dead_models: set[str] = set()
+        self.include_provider_prefix = include_provider_prefix
+        self._targets: list[_ModelTarget] = []
+        if settings.gemini_api_key:
+            for model in settings.gemini_models:
+                self._targets.append(
+                    _ModelTarget("gemini", GEMINI_CHAT_URL, settings.gemini_api_key, model)
+                )
+        if settings.nvidia_api_key:
+            for model in settings.nvidia_models:
+                self._targets.append(
+                    _ModelTarget("nvidia", NVIDIA_CHAT_URL, settings.nvidia_api_key, model)
+                )
+        if settings.openrouter_api_key:
+            for model in settings.openrouter_models:
+                self._targets.append(
+                    _ModelTarget("openrouter", OPENROUTER_URL, settings.openrouter_api_key, model)
+                )
+        self._dead_targets: set[_ModelTarget] = set()
 
     def _run_with_fallback(self, system_prompt: str, user_payload: str) -> tuple[LLMResult, str]:
-        """Execute a JSON-schema prompt across fallback models with 1-shot repair."""
-        headers = {
-            "Authorization": f"Bearer {self.settings.openrouter_api_key}",
-            "Content-Type": "application/json",
-            "X-Title": "MLNews",
-        }
-
+        """Execute a JSON-schema prompt across provider/model targets with 1-shot repair."""
         transient_failures: list[str] = []
         content_failures: list[str] = []
 
-        for model in list(self._models):
-            if model in self._dead_models:
+        for target in list(self._targets):
+            if target in self._dead_targets:
                 continue
-            if "gemma" in model.lower() or model == "openrouter/free":
+
+            headers = {
+                "Authorization": f"Bearer {target.api_key}",
+                "Content-Type": "application/json",
+            }
+            if target.provider == "openrouter":
+                headers["X-Title"] = "MLNews"
+
+            if "gemma" in target.model.lower() or target.model == "openrouter/free":
                 messages = [
                     {"role": "user", "content": f"{system_prompt}\n\nInput JSON:\n{user_payload}"}
                 ]
@@ -169,10 +234,10 @@ class OpenRouterClient:
             for attempt in range(2):
                 try:
                     response = self.client.post(
-                        OPENROUTER_URL,
+                        target.url,
                         headers=headers,
                         json={
-                            "model": model,
+                            "model": target.model,
                             "messages": messages,
                             "temperature": 0.1,
                             "max_tokens": 8192,
@@ -181,32 +246,34 @@ class OpenRouterClient:
                     )
                 except httpx.TransportError as exc:
                     model_failed_transient = True
-                    model_failure_tag = f"{model}:transport:{type(exc).__name__}"
+                    model_failure_tag = f"{target.label}:transport:{type(exc).__name__}"
                     break
 
                 if response.status_code in {401, 403}:
                     raise RuntimeError(
-                        f"OpenRouter authentication error ({response.status_code})"
+                        f"{target.provider} authentication error ({response.status_code})"
                         f"{_extract_error_detail(response)}."
                     )
                 if response.status_code in {404, 429} or response.status_code >= 500:
                     if response.status_code == 404:
-                        self._dead_models.add(model)
+                        self._dead_targets.add(target)
                     model_failed_transient = True
                     model_failure_tag = (
-                        f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                        f"{target.label}:http_{response.status_code}"
+                        f"{_extract_error_detail(response)}"
                     )
                     break
                 if response.status_code >= 400:
                     model_failure_tag = (
-                        f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                        f"{target.label}:http_{response.status_code}"
+                        f"{_extract_error_detail(response)}"
                     )
                     break
 
                 try:
                     body_json = response.json()
                 except ValueError:
-                    model_failure_tag = f"{model}:invalid_json"
+                    model_failure_tag = f"{target.label}:invalid_json"
                     break
 
                 if isinstance(body_json, dict) and "error" in body_json and "choices" not in body_json:
@@ -214,7 +281,7 @@ class OpenRouterClient:
                     code = err.get("code") if isinstance(err, dict) else None
                     if code in {404, 429} or (isinstance(code, int) and code >= 500):
                         model_failed_transient = True
-                    model_failure_tag = f"{model}:api_error{_extract_error_detail(response)}"
+                    model_failure_tag = f"{target.label}:api_error{_extract_error_detail(response)}"
                     break
 
                 try:
@@ -223,7 +290,7 @@ class OpenRouterClient:
                         raise TypeError("non-string content")
                     result = _parse_llm_result(raw_content)
                 except (KeyError, IndexError, TypeError, ValueError, ValidationError):
-                    model_failure_tag = f"{model}:invalid_json"
+                    model_failure_tag = f"{target.label}:invalid_json"
                     if attempt == 0:
                         messages.append(
                             {
@@ -239,35 +306,34 @@ class OpenRouterClient:
 
                 if result.keep:
                     if not result.title_vi.strip() or not result.body_vi.strip():
-                        model_failure_tag = f"{model}:empty_translation"
+                        model_failure_tag = f"{target.label}:empty_translation"
                         break
                     combined = result.title_vi + "\n" + result.body_vi
-                    if has_cyrillic(combined):
-                        bad_words = sorted(set(_CYRILLIC_RE.findall(combined)))[:8]
-                        full_bad = sorted(
-                            {w for w in combined.split() if _CYRILLIC_RE.search(w)}
-                        )[:8]
-                        hint = ", ".join(full_bad or bad_words)
-                        model_failure_tag = f"{model}:cyrillic_leftover"
+                    if has_non_latin(combined):
+                        bad_words = find_non_latin_words(combined)[:8]
+                        hint = ", ".join(bad_words) or "non-Latin script"
+                        model_failure_tag = f"{target.label}:non_latin_leftover"
                         if attempt == 0:
                             messages.append({"role": "assistant", "content": raw_content})
                             messages.append(
                                 {
                                     "role": "user",
                                     "content": (
-                                        f"Your JSON still contains Cyrillic words ({hint}). "
+                                        f"Your JSON still contains non-Latin words ({hint}). "
                                         "Translate or transliterate them completely into "
-                                        "Vietnamese/English and return ONLY valid JSON."
+                                        "Vietnamese/English (Latin script only) and return ONLY "
+                                        "valid JSON."
                                     ),
                                 }
                             )
                             continue
                         break
 
-                if model in self._models:
-                    self._models.remove(model)
-                    self._models.insert(0, model)
-                return result, model
+                if target in self._targets:
+                    self._targets.remove(target)
+                    self._targets.insert(0, target)
+                used = target.label if self.include_provider_prefix else target.model
+                return result, used
 
             if model_failed_transient:
                 transient_failures.append(model_failure_tag)
@@ -307,3 +373,15 @@ class OpenRouterClient:
             ensure_ascii=False,
         )
         return self._run_with_fallback(_CONDENSE_PROMPT.format(max_chars=max_chars), user_payload)
+
+
+class OpenRouterClient(LLMHub):
+    """Backwards-compatible OpenRouter-only client wrapper."""
+
+    def __init__(self, settings: Settings, client: httpx.Client) -> None:
+        or_only = Settings(
+            openrouter_api_key=settings.openrouter_api_key,
+            openrouter_models=list(settings.openrouter_models),
+            request_timeout=settings.request_timeout,
+        )
+        super().__init__(or_only, client, include_provider_prefix=False)

@@ -9,7 +9,7 @@ import sys
 import httpx
 
 from .config import Settings
-from .llm import OpenRouterClient
+from .llm import LLMHub
 from .pipeline import run_pipeline
 from .publisher import TelegramPublisher
 from .scraper import fetch_posts_after
@@ -42,8 +42,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--max-posts must be between 1 and 50.")
     settings = Settings.from_env()
 
-    if not settings.openrouter_api_key:
-        print("Error: OPENROUTER_API_KEY is required.", file=sys.stderr)
+    if not settings.has_any_llm_key:
+        print(
+            "Error: Provide at least one of GEMINI_API_KEY, NVIDIA_API_KEY, or OPENROUTER_API_KEY.",
+            file=sys.stderr,
+        )
         return 2
     if not args.dry_run and (not settings.tg_bot_token or not settings.target_channel_id):
         print(
@@ -54,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
 
     store = StateStore(settings.state_path)
     with httpx.Client() as client:
-        llm = OpenRouterClient(settings, client)
+        llm = LLMHub(settings, client)
         publisher = TelegramPublisher(settings, client)
         summary = run_pipeline(
             settings,

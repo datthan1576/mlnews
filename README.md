@@ -14,20 +14,24 @@ Bot tự động 100% lấy bài từ kênh Telegram `@ai_machinelearning_big_da
 3. Vào **Channel Settings → Administrators → Add Admin**, thêm bot vào làm quản trị viên với quyền **Post Messages**.
 4. Lấy `TARGET_CHANNEL_ID`: dùng `@ten_kenh` (nếu kênh public) hoặc ID dạng `-100...` (nếu kênh private).
 
-### 2. Lấy API key miễn phí trên OpenRouter
-1. Đăng ký/đăng nhập tại [openrouter.ai](https://openrouter.ai/) và tạo API key (`OPENROUTER_API_KEY`).
-2. Bot mặc định xoay vòng qua các model `:free` (có thể tùy chỉnh bằng `OPENROUTER_MODELS`).
+### 2. Lấy API key miễn phí (Google AI Studio + NVIDIA NIM + OpenRouter)
+Bot hỗ trợ xoay vòng đa nguồn theo thứ tự ưu tiên **Google AI Studio → NVIDIA NIM → OpenRouter** (chỉ cần có ít nhất 1 key; điền đủ cả 3 để làm hub dự phòng chéo):
+1. **Google AI Studio (`GEMINI_API_KEY`) — Khuyên dùng #1:** Vào [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → **Create API key** → chọn project (không cần gắn thẻ thanh toán).
+2. **NVIDIA NIM (`NVIDIA_API_KEY`):** Vào [build.nvidia.com](https://build.nvidia.com/) → đăng nhập tài khoản NVIDIA Developer → chọn một model bất kỳ → **Get API Key** → **Generate Key**.
+3. **OpenRouter (`OPENROUTER_API_KEY` — dự phòng):** Tạo API key tại [openrouter.ai](https://openrouter.ai/).
 
 ### 3. Đưa code lên GitHub & cấu hình Actions
 Push thư mục `MLNews` lên repo GitHub của bạn, sau đó vào **Settings → Secrets and variables → Actions**:
 
 | Loại | Tên | Giá trị |
 | :--- | :--- | :--- |
-| **Secret** | `OPENROUTER_API_KEY` | API key OpenRouter |
+| **Secret** | `GEMINI_API_KEY` | API key từ Google AI Studio *(ưu tiên #1)* |
+| **Secret** | `NVIDIA_API_KEY` | API key từ NVIDIA NIM (`nvapi-...`) *(ưu tiên #2)* |
+| **Secret** | `OPENROUTER_API_KEY` | API key OpenRouter *(dự phòng #3)* |
 | **Secret** | `TG_BOT_TOKEN` | Token bot từ `@BotFather` |
 | **Variable** | `TARGET_CHANNEL_ID` | `@ten_kenh` hoặc `-100...` |
 | **Variable** *(tùy chọn)* | `CHANNEL_TAG` | `@ten_kenh` hoặc tên hiển thị ở dòng `Nguồn:` (tự lấy `TARGET_CHANNEL_ID` nếu là `@...`) |
-| **Variable** *(tùy chọn)* | `OPENROUTER_MODELS` | Danh sách model `:free`, phân tách bằng dấu phẩy |
+| **Variable** *(tùy chọn)* | `GEMINI_MODELS` / `NVIDIA_MODELS` / `OPENROUTER_MODELS` | Tùy chỉnh danh sách model cho từng nguồn, phân tách bằng dấu phẩy |
 | **Variable** *(tùy chọn)* | `INCLUDE_SOURCE_LINK` | `true` (mặc định) hoặc `false` |
 
 > Đảm bảo repo bật quyền ghi cho workflow tại **Settings → Actions → General → Workflow permissions → Read and write permissions** để Actions tự lưu `state/state.json`.

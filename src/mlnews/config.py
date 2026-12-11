@@ -9,6 +9,17 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+DEFAULT_GEMINI_MODELS = [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+]
+
+DEFAULT_NVIDIA_MODELS = [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+]
+
 DEFAULT_OPENROUTER_MODELS = [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "google/gemma-4-31b-it:free",
@@ -41,6 +52,10 @@ def _parse_int(raw: str, env_name: str, minimum: int, maximum: int) -> int:
 class Settings:
     """Runtime settings loaded from environment variables or .env."""
 
+    gemini_api_key: str = field(default="", repr=False)
+    gemini_models: list[str] = field(default_factory=lambda: list(DEFAULT_GEMINI_MODELS))
+    nvidia_api_key: str = field(default="", repr=False)
+    nvidia_models: list[str] = field(default_factory=lambda: list(DEFAULT_NVIDIA_MODELS))
     openrouter_api_key: str = field(default="", repr=False)
     openrouter_models: list[str] = field(default_factory=lambda: list(DEFAULT_OPENROUTER_MODELS))
     tg_bot_token: str = field(default="", repr=False)
@@ -53,19 +68,28 @@ class Settings:
     request_timeout: float = 30.0
     max_retries_per_post: int = 3
 
+    @property
+    def has_any_llm_key(self) -> bool:
+        """Return True when at least one LLM provider API key is configured."""
+        return bool(self.gemini_api_key or self.nvidia_api_key or self.openrouter_api_key)
+
     @classmethod
     def from_env(cls) -> Settings:
         """Load settings from .env (if present) and process environment."""
         load_dotenv(override=False)
 
-        models_raw = os.getenv("OPENROUTER_MODELS", "").strip()
-        models = (
-            [m.strip() for m in models_raw.split(",") if m.strip()]
-            if models_raw
-            else list(DEFAULT_OPENROUTER_MODELS)
-        )
-        if not models:
-            raise ValueError("OPENROUTER_MODELS must not be empty.")
+        def _parse_models(env_name: str, defaults: list[str]) -> list[str]:
+            raw = os.getenv(env_name, "").strip()
+            if not raw:
+                return list(defaults)
+            parsed = [m.strip() for m in raw.split(",") if m.strip()]
+            if not parsed:
+                raise ValueError(f"{env_name} must not be empty.")
+            return parsed
+
+        gemini_models = _parse_models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS)
+        nvidia_models = _parse_models("NVIDIA_MODELS", DEFAULT_NVIDIA_MODELS)
+        models = _parse_models("OPENROUTER_MODELS", DEFAULT_OPENROUTER_MODELS)
 
         source = os.getenv("SOURCE_CHANNEL", "ai_machinelearning_big_data").strip().lstrip("@")
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{4,31}", source):
@@ -87,6 +111,10 @@ class Settings:
         state_path = Path(state_raw) if state_raw else Path("state/state.json")
 
         return cls(
+            gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
+            gemini_models=gemini_models,
+            nvidia_api_key=os.getenv("NVIDIA_API_KEY", "").strip(),
+            nvidia_models=nvidia_models,
             openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
             openrouter_models=models,
             tg_bot_token=os.getenv("TG_BOT_TOKEN", "").strip(),

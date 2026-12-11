@@ -40,3 +40,16 @@ def test_state_store_roundtrip_caps_recent_posts_and_clears_retry(tmp_path: Path
     assert len(loaded.recent_posts) == 200
     assert loaded.recent_posts[0].post_id == 15
     assert "100" not in loaded.retry_counts
+
+
+def test_settings_from_env_parses_multi_provider_hub_keys_and_models(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "gem-key")
+    monkeypatch.setenv("NVIDIA_API_KEY", "nv-key")
+    monkeypatch.setenv("GEMINI_MODELS", "gemini-4-hydrogen, gemini-3.8-flash")
+    monkeypatch.setenv("NVIDIA_MODELS", "nvidia/nemotron-3-ultra-550b-a55b")
+
+    s = Settings.from_env()
+    assert s.gemini_api_key == "gem-key"
+    assert s.nvidia_api_key == "nv-key"
+    assert s.gemini_models == ["gemini-4-hydrogen", "gemini-3.8-flash"]
+    assert s.nvidia_models == ["nvidia/nemotron-3-ultra-550b-a55b"]

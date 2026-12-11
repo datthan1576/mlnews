@@ -201,3 +201,77 @@ def test_openrouter_condense_for_caption_shortens_long_translation():
 
     assert model == "m1:free"
     assert condensed.body_vi == "Nội dung đã nén gọn."
+
+
+def test_has_non_latin_catches_cjk_cyrillic_hangul_and_allows_vietnamese_and_math():
+    from mlnews.llm import has_non_latin
+
+    assert has_non_latin("🤖 Tiếng Việt có dấu ă â đ ê ô ơ ư và α, λ ≤ 100%") is False
+    assert has_non_latin("Bản dịch lẫn chữ 模型 của Trung Quốc") is True
+    assert has_non_latin("Bản dịch lẫn chữ Привет") is True
+    assert has_non_latin("Bản dịch lẫn chữ 모델") is True
+
+
+def test_hub_routes_gemini_then_nvidia_then_openrouter_on_429():
+    from mlnews.llm import LLMHub
+
+    visited = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        model = json.loads(request.content)["model"]
+        visited.append((request.url.host, model))
+        if "generativelanguage.googleapis.com" in url:
+            return httpx.Response(429, json={"error": {"message": "quota exceeded"}})
+        payload = (
+            '{"keep": true, "reason": "ok", "category": "#AI", '
+            '"title_vi": "Tin từ NVIDIA", "body_vi": "Nội dung chuẩn tiếng Việt."}'
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(
+        gemini_api_key="g-key",
+        gemini_models=["gemini-4-hydrogen"],
+        nvidia_api_key="n-key",
+        nvidia_models=["nvidia/nemotron-3-ultra-550b-a55b"],
+        openrouter_api_key="o-key",
+        openrouter_models=["openrouter/free"],
+    )
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = LLMHub(settings, client).filter_and_translate(_post())
+
+    assert visited == [
+        ("generativelanguage.googleapis.com", "gemini-4-hydrogen"),
+        ("integrate.api.nvidia.com", "nvidia/nemotron-3-ultra-550b-a55b"),
+    ]
+    assert used == "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+    assert res.title_vi == "Tin từ NVIDIA"
+
+
+def test_hub_repairs_cjk_characters_on_same_model():
+    from mlnews.llm import LLMHub
+
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#LLM", '
+                '"title_vi": "Mô hình mới", "body_vi": "Đây là 模型 AI mới."}'
+            )
+        else:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#LLM", '
+                '"title_vi": "Mô hình mới", "body_vi": "Đây là mô hình AI mới."}'
+            )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(gemini_api_key="g-key", gemini_models=["gemini-4-hydrogen"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = LLMHub(settings, client).filter_and_translate(_post())
+
+    assert calls == 2
+    assert used == "gemini:gemini-4-hydrogen"
+    assert res.body_vi == "Đây là mô hình AI mới."
