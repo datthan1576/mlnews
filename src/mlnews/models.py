@@ -51,3 +51,22 @@ class State(BaseModel):
     updated_at: str = ""
     retry_counts: dict[str, int] = Field(default_factory=dict)
     recent_posts: list[PostRecord] = Field(default_factory=list)
+
+
+class DigestItem(BaseModel):
+    """Normalized candidate item for the daily AI product & Vibe Coding digest."""
+
+    title: str
+    url: str
+    source: str
+    published_at: str = ""
+    summary: str = ""
+    score: int = 0
+
+
+class DigestState(BaseModel):
+    """Persistent daily digest state stored in state/digest_state.json."""
+
+    last_digest_date: str = ""
+    updated_at: str = ""
+    seen_urls: list[str] = Field(default_factory=list)

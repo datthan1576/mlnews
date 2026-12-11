@@ -6,9 +6,24 @@ import os
 import tempfile
 from pathlib import Path
 
-from .models import PostRecord, State, utc_now_iso
+from .models import DigestState, PostRecord, State, utc_now_iso
 
 MAX_RECENT_POSTS = 200
+MAX_DIGEST_SEEN_URLS = 300
+
+
+def _atomic_write_text(path: Path, payload: str) -> None:
+    """Atomically write UTF-8 text to path via temp file + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=".state-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
 
 
 class StateStore:
@@ -29,19 +44,7 @@ class StateStore:
     def save(self, state: State) -> None:
         """Atomically persist state JSON to disk."""
         state.updated_at = utc_now_iso()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        payload = state.model_dump_json(indent=2) + "\n"
-        fd, tmp_name = tempfile.mkstemp(
-            dir=str(self.path.parent), prefix=".state-", suffix=".tmp"
-        )
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
-                handle.write(payload)
-            os.replace(tmp_name, self.path)
-        except Exception:
-            if os.path.exists(tmp_name):
-                os.unlink(tmp_name)
-            raise
+        _atomic_write_text(self.path, state.model_dump_json(indent=2) + "\n")
 
     def record_retry(self, state: State, post_id: int) -> int:
         """Increment and return the retry count for a post ID."""
@@ -60,3 +63,37 @@ class StateStore:
         state.recent_posts.append(record)
         if len(state.recent_posts) > MAX_RECENT_POSTS:
             state.recent_posts = state.recent_posts[-MAX_RECENT_POSTS:]
+
+
+class DigestStateStore:
+    """Manages loading, updating, and atomically saving DigestState."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+
+    def load(self) -> DigestState:
+        """Load digest state from disk, returning an empty DigestState if absent."""
+        if not self.path.exists():
+            return DigestState()
+        raw = self.path.read_text(encoding="utf-8").strip()
+        if not raw:
+            return DigestState()
+        return DigestState.model_validate_json(raw)
+
+    def save(self, state: DigestState) -> None:
+        """Atomically persist digest state JSON to disk."""
+        state.updated_at = utc_now_iso()
+        _atomic_write_text(self.path, state.model_dump_json(indent=2) + "\n")
+
+    def record_run(
+        self, state: DigestState, *, date_str: str, new_urls: list[str]
+    ) -> None:
+        """Update last_digest_date and append unique seen_urls capped at MAX_DIGEST_SEEN_URLS."""
+        state.last_digest_date = date_str
+        existing = set(state.seen_urls)
+        for url in new_urls:
+            if url and url not in existing:
+                existing.add(url)
+                state.seen_urls.append(url)
+        if len(state.seen_urls) > MAX_DIGEST_SEEN_URLS:
+            state.seen_urls = state.seen_urls[-MAX_DIGEST_SEEN_URLS:]

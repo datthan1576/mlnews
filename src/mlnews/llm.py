@@ -70,6 +70,28 @@ Return ONLY valid JSON matching this exact schema (no extra commentary):
   "body_vi": "Vietnamese body or empty string if keep=false"
 }"""
 
+_DIGEST_PROMPT = """You are an AI product & Vibe Coding curator writing a single daily digest post
+for a Vietnamese AI/ML builder & indie-maker audience on Telegram.
+
+Given a JSON list of recent candidate items (from Show HN, GitHub, AI/Vibe Coding feeds):
+1. Select the TOP 4 to 6 most practical, creative AI product ideas, indie launches,
+   or Vibe Coding tools/workflows (skip generic politics or unrelated fluff).
+   If none are relevant, return `keep: false`.
+2. Write ONE cohesive Vietnamese digest (`title_vi` + `body_vi`) under 3200 characters total:
+   - `title_vi`: short headline like "Tổng hợp ý tưởng AI & Vibe Coding hôm nay" (no emoji).
+   - `body_vi`: numbered list (`1.`, `2.`, ...) where each item concisely covers:
+     * **Tên sản phẩm / Ý tưởng** — Vấn đề giải quyết & điểm sáng tạo
+     * Cách làm / Stack (model, agent, framework, Vibe Coding tool) + link `[Xem chi tiết](url)`
+   - Write strictly in proper Vietnamese WITH FULL DIACRITICS (tiếng Việt có dấu đầy đủ).
+     NEVER output unaccented Vietnamese (không dấu).
+   - Keep standard English AI/ML terms (LLM, Agent, MCP, RAG, Vibe Coding, Cursor...).
+   - Preserve exact URLs from the input items. Do NOT leave any non-Latin characters.
+   - Set `category` to `#VibeCoding`.
+
+Return ONLY valid JSON matching:
+{{"keep": true, "reason": "short Vietnamese summary", "category": "#VibeCoding",
+  "title_vi": "...", "body_vi": "..."}}"""
+
 _CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
 so it fits inside a single photo caption.
 Shorten `title_vi` and `body_vi` so their combined plain text is AT MOST {max_chars} characters.
@@ -405,6 +427,14 @@ class LLMHub:
             ensure_ascii=False,
         )
         return self._run_with_fallback(_CONDENSE_PROMPT.format(max_chars=max_chars), user_payload)
+
+    def summarize_digest(self, items: list) -> tuple[LLMResult, str]:
+        """Curate and summarize candidate AI product/Vibe Coding items into one digest."""
+        user_payload = json.dumps(
+            [item.model_dump() for item in items],
+            ensure_ascii=False,
+        )
+        return self._run_with_fallback(_DIGEST_PROMPT, user_payload)
 
 
 class OpenRouterClient(LLMHub):

@@ -32,6 +32,7 @@ Push thư mục `MLNews` lên repo GitHub của bạn, sau đó vào **Settings 
 | **Variable** | `TARGET_CHANNEL_ID` | `@ten_kenh` hoặc `-100...` |
 | **Variable** *(tùy chọn)* | `CHANNEL_TAG` | `@ten_kenh` hoặc tên hiển thị ở dòng `Nguồn:` (tự lấy `TARGET_CHANNEL_ID` nếu là `@...`) |
 | **Variable** *(tùy chọn)* | `GEMINI_MODELS` / `NVIDIA_MODELS` / `OPENROUTER_MODELS` | Tùy chỉnh danh sách model cho từng nguồn, phân tách bằng dấu phẩy |
+| **Variable** *(tùy chọn)* | `DIGEST_RSS_FEEDS` | Danh sách RSS/Atom cho bản tin ý tưởng AI & Vibe Coding hằng ngày |
 | **Variable** *(tùy chọn)* | `INCLUDE_SOURCE_LINK` | `true` (mặc định) hoặc `false` |
 
 > Đảm bảo repo bật quyền ghi cho workflow tại **Settings → Actions → General → Workflow permissions → Read and write permissions** để Actions tự lưu `state/state.json`.
@@ -40,6 +41,9 @@ Push thư mục `MLNews` lên repo GitHub của bạn, sau đó vào **Settings 
 1. Lần đầu chạy (khi `state/state.json` có `"last_post_id": 0`), vào tab **Actions → MLNews Auto → Run workflow**:
    - Để `dry_run = true`, `init_count = 3` nếu muốn xem thử bản lọc + dịch trong log mà chưa đăng.
    - Để `dry_run = false`, `init_count = 0` để bot tự động đặt mốc tại bài mới nhất hiện tại (không xả bài cũ). Sau đó lịch `3,18,33,48 * * * *` (15 phút/lần, tránh phút `:00`/`:30` cao điểm) sẽ tự động xử lý mọi bài mới. *(Lưu ý: cron miễn phí của GitHub Actions có thể trễ/bỏ lượt hoặc mất tới 24h đầu để kích hoạt trên repo mới.)*
+2. **Bản tin tổng hợp Ý tưởng AI & Vibe Coding hằng ngày (`Daily AI Ideas Digest`):**
+   - Tự động chạy lúc **08:00 sáng giờ VN (`0 1 * * *`)** mỗi ngày, gộp 4–6 ý tưởng nổi bật từ Hacker News (`Show HN` + `vibe coding`), GitHub repo mới nổi và các RSS feed thành 1 bài tổng hợp trên cùng kênh.
+   - Có thể bấm **Actions → Daily AI Ideas Digest → Run workflow** để chạy thử bất kỳ lúc nào (`dry_run = true/false`, `force = true`).
 
 ## Chạy thử local
 

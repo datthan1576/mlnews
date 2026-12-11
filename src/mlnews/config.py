@@ -29,6 +29,14 @@ DEFAULT_OPENROUTER_MODELS = [
     "openrouter/free",
 ]
 
+DEFAULT_DIGEST_RSS_FEEDS = [
+    "https://www.bensbites.com/feed",
+    "https://www.latent.space/feed",
+    "https://nathanonn.com/feed/",
+    "https://simonwillison.net/atom/everything/",
+    "https://thebootstrappedfounder.com/feed/",
+]
+
 
 def _parse_bool(raw: str, env_name: str) -> bool:
     lowered = raw.strip().lower()
@@ -66,6 +74,8 @@ class Settings:
     max_posts_per_run: int = 8
     include_source_link: bool = True
     state_path: Path = Path("state/state.json")
+    digest_state_path: Path = Path("state/digest_state.json")
+    digest_rss_feeds: list[str] = field(default_factory=lambda: list(DEFAULT_DIGEST_RSS_FEEDS))
     request_timeout: float = 30.0
     max_retries_per_post: int = 3
 
@@ -91,6 +101,7 @@ class Settings:
         gemini_models = _parse_models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS)
         nvidia_models = _parse_models("NVIDIA_MODELS", DEFAULT_NVIDIA_MODELS)
         models = _parse_models("OPENROUTER_MODELS", DEFAULT_OPENROUTER_MODELS)
+        digest_rss_feeds = _parse_models("DIGEST_RSS_FEEDS", DEFAULT_DIGEST_RSS_FEEDS)
 
         source = os.getenv("SOURCE_CHANNEL", "ai_machinelearning_big_data").strip().lstrip("@")
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{4,31}", source):
@@ -111,6 +122,11 @@ class Settings:
         state_raw = os.getenv("STATE_PATH", "").strip()
         state_path = Path(state_raw) if state_raw else Path("state/state.json")
 
+        digest_state_raw = os.getenv("DIGEST_STATE_PATH", "").strip()
+        digest_state_path = (
+            Path(digest_state_raw) if digest_state_raw else Path("state/digest_state.json")
+        )
+
         return cls(
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             gemini_models=gemini_models,
@@ -125,6 +141,8 @@ class Settings:
             max_posts_per_run=max_posts,
             include_source_link=include_source,
             state_path=state_path,
+            digest_state_path=digest_state_path,
+            digest_rss_feeds=digest_rss_feeds,
             request_timeout=timeout,
             max_retries_per_post=max_retries,
         )

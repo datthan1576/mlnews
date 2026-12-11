@@ -120,11 +120,13 @@ def _starts_with_emoji(text: str) -> bool:
     return unicodedata.category(first) == "So" or ord(first) >= 0x2600
 
 
-def _prepare_title(title_vi: str, category: str, source_channel: str) -> str:
+def _prepare_title(
+    title_vi: str, category: str, source_channel: str, default_emoji: str = "🤖"
+) -> str:
     clean_title = _strip_source_channel_refs(title_vi, source_channel)
     clean_title = " ".join(clean_title.replace("**", "").replace("`", "").split())
     if clean_title and not _starts_with_emoji(clean_title):
-        emoji = _CATEGORY_EMOJIS.get(category.strip().lower(), "🤖")
+        emoji = _CATEGORY_EMOJIS.get(category.strip().lower(), default_emoji)
         clean_title = f"{emoji} {clean_title}"
     return clean_title
 
@@ -163,6 +165,30 @@ def format_post_html(
     if footer_parts:
         sections.append(" | ".join(footer_parts))
     return "\n\n".join(part for part in sections if part)
+
+
+def format_digest_html(
+    result: LLMResult,
+    *,
+    include_source_link: bool = True,
+    target_channel_id: str = "",
+    channel_tag: str = "",
+) -> str:
+    """Format a daily AI Product & Vibe Coding digest as safe Telegram HTML."""
+    clean_title = _prepare_title(
+        result.title_vi, category="", source_channel="", default_emoji="💡"
+    )
+    title = html.escape(clean_title, quote=False)
+    body = _markdown_to_telegram_html(result.body_vi.strip())
+    category = html.escape((result.category or "#VibeCoding").strip(), quote=False)
+
+    footer_parts = [category]
+    if include_source_link:
+        own_source = _format_own_channel_source(target_channel_id, channel_tag)
+        if own_source:
+            footer_parts.append(own_source)
+
+    return "\n\n".join(part for part in [f"<b>{title}</b>", body, " | ".join(footer_parts)] if part)
 
 
 def split_text_chunks(html_text: str, limit: int = 4096) -> list[str]:
@@ -353,3 +379,7 @@ class TelegramPublisher:
 
         self._send_photos(photos, caption="")
         self._send_text(full_html)
+
+    def publish_html(self, html_text: str) -> None:
+        """Publish preformatted Telegram HTML directly as text message(s)."""
+        self._send_text(html_text)

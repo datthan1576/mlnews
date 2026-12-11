@@ -9,18 +9,20 @@ import sys
 import httpx
 
 from .config import Settings
+from .digest import run_digest
+from .digest_sources import collect_digest_candidates
 from .llm import LLMHub
 from .pipeline import run_pipeline
 from .publisher import TelegramPublisher
 from .scraper import fetch_posts_after
-from .state import StateStore
+from .state import DigestStateStore, StateStore
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mlnews",
         description=(
-            "Crawl @ai_machinelearning_big_data, filter & translate via OpenRouter, "
+            "Crawl @ai_machinelearning_big_data, filter & translate via LLMHub, "
             "publish to Telegram."
         ),
     )
@@ -35,25 +37,68 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
-    if args.max_posts is not None and not (1 <= args.max_posts <= 50):
-        parser.error("--max-posts must be between 1 and 50.")
-    settings = Settings.from_env()
+def build_digest_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="mlnews digest",
+        description="Curate daily AI product & Vibe Coding ideas into one Telegram digest post.",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Do not publish or update digest_state.json")
+    parser.add_argument("--force", action="store_true", help="Run even if already published today")
+    return parser
 
+
+def _validate_credentials(settings: Settings, *, dry_run: bool) -> int:
     if not settings.has_any_llm_key:
         print(
             "Error: Provide at least one of GEMINI_API_KEY, NVIDIA_API_KEY, or OPENROUTER_API_KEY.",
             file=sys.stderr,
         )
         return 2
-    if not args.dry_run and (not settings.tg_bot_token or not settings.target_channel_id):
+    if not dry_run and (not settings.tg_bot_token or not settings.target_channel_id):
         print(
             "Error: TG_BOT_TOKEN and TARGET_CHANNEL_ID are required when not using --dry-run.",
             file=sys.stderr,
         )
         return 2
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+
+    if raw_argv and raw_argv[0] == "digest":
+        args = build_digest_parser().parse_args(raw_argv[1:])
+        settings = Settings.from_env()
+        if code := _validate_credentials(settings, dry_run=args.dry_run):
+            return code
+        store = DigestStateStore(settings.digest_state_path)
+        with httpx.Client() as client:
+            llm = LLMHub(settings, client)
+            publisher = TelegramPublisher(settings, client)
+            summary = run_digest(
+                settings,
+                fetch_fn=lambda seen: collect_digest_candidates(
+                    client,
+                    rss_feeds=settings.digest_rss_feeds,
+                    seen_urls=seen,
+                    timeout=settings.request_timeout,
+                ),
+                llm=llm,
+                publisher=publisher,
+                store=store,
+                dry_run=args.dry_run,
+                force=args.force,
+            )
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    parser = build_parser()
+    args = parser.parse_args(raw_argv)
+    if args.max_posts is not None and not (1 <= args.max_posts <= 50):
+        parser.error("--max-posts must be between 1 and 50.")
+    settings = Settings.from_env()
+    if code := _validate_credentials(settings, dry_run=args.dry_run):
+        return code
 
     store = StateStore(settings.state_path)
     with httpx.Client() as client:
