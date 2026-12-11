@@ -1,9 +1,7 @@
 {
-  "last_post_id": 11550,
-  "updated_at": "2026-12-11T06:45:17+00:00",
-  "retry_counts": {
-    "11553": 1
-  },
+  "last_post_id": 11554,
+  "updated_at": "2026-12-11T07:42:08+00:00",
+  "retry_counts": {},
   "recent_posts": [
     {
       "post_id": 11547,
@@ -32,6 +30,20 @@
       "reason": "Tin tức toàn cầu về phát hành mô hình Speech-to-Text mới của Google (Gemini Transcribe) với benchmark và khả năng kỹ thuật chi tiết, liên quan đến AI/ML engineering.",
       "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "processed_at": "2026-12-11T01:34:27+00:00"
+    },
+    {
+      "post_id": 11553,
+      "status": "published",
+      "reason": "Bài viết tóm tắt nghiên cứu của Anthropic về gia tốc phát triển AI, bao gồm mô hình dự báo, chỉ số AECI và các kịch bản đến năm 2028 — nội dung liên quan đến nghiên cứu AI toàn cầu, phù hợp với kỹ sư ",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-11T07:41:49+00:00"
+    },
+    {
+      "post_id": 11554,
+      "status": "published",
+      "reason": "Tin tức toàn cầu về CIA chia sẻ thông tin tình báo với các công ty AI hàng đầu Mỹ, liên quan đến cạnh tranh AI Mỹ-Trung và an ninh quốc gia — liên quan trực tiếp đến bối cảnh địa chính trị của ngành A",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "processed_at": "2026-12-11T07:42:08+00:00"
     }
   ]
 }
