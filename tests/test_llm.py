@@ -5,7 +5,7 @@ import pytest
 
 from mlnews.config import DEFAULT_OPENROUTER_MODELS, Settings
 from mlnews.llm import ContentLLMError, OpenRouterClient, TransientLLMError, has_cyrillic, is_obvious_ad
-from mlnews.models import SourcePost
+from mlnews.models import LLMResult, SourcePost
 
 
 def _post(text="OpenAI выпустила новую модель https://openai.com"):
@@ -176,3 +176,28 @@ def test_openrouter_repairs_cyrillic_leftover_on_same_model():
     assert len(attempts) == 2
     assert "Дисклеймер" in attempts[1][-1]["content"]
     assert res.body_vi == "Lưu ý: thử nghiệm"
+
+
+def test_openrouter_condense_for_caption_shortens_long_translation():
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = (
+            '{"keep": true, "reason": "ok", "category": "#AI", '
+            '"title_vi": "Tiêu đề gọn", "body_vi": "Nội dung đã nén gọn."}'
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free"])
+    long_res = LLMResult(
+        keep=True,
+        reason="ok",
+        category="#AI",
+        title_vi="Tiêu đề rất dài",
+        body_vi="Nội dung rất dài. " * 100,
+    )
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        condensed, model = OpenRouterClient(settings, client).condense_for_caption(
+            long_res, _post(), max_chars=850
+        )
+
+    assert model == "m1:free"
+    assert condensed.body_vi == "Nội dung đã nén gọn."

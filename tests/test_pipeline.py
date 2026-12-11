@@ -205,3 +205,59 @@ def test_pipeline_saves_state_incrementally_before_later_crash(tmp_path: Path):
 
     assert pub.sent == [11]
     assert store.load().last_post_id == 11
+
+
+def test_pipeline_condenses_long_photo_post_to_fit_single_caption(tmp_path: Path):
+    store = StateStore(tmp_path / "state.json")
+    s = store.load()
+    s.last_post_id = 10
+    store.save(s)
+
+    class CondensingLLM(FakeLLM):
+        def __init__(self):
+            super().__init__(
+                [
+                    LLMResult(
+                        keep=True,
+                        reason="ok",
+                        category="#AI",
+                        title_vi="Tiêu đề",
+                        body_vi="Đoạn văn rất dài. " * 100,
+                    )
+                ]
+            )
+            self.condensed_called = False
+
+        def condense_for_caption(self, result, post, max_chars=850):
+            self.condensed_called = True
+            return (
+                LLMResult(
+                    keep=True,
+                    reason=result.reason,
+                    category=result.category,
+                    title_vi="Tiêu đề",
+                    body_vi="Tóm tắt ngắn gọn.",
+                ),
+                "m1:free",
+            )
+
+    class CapturingPublisher:
+        def __init__(self):
+            self.published_bodies = []
+
+        def publish(self, result, post):
+            self.published_bodies.append(result.body_vi)
+
+    photo_post = SourcePost(
+        post_id=11,
+        url="https://t.me/ch/11",
+        published_at="2026-12-11T08:00:00+00:00",
+        text="Long post",
+        photo_urls=["https://cdn.example/1.jpg"],
+    )
+    llm = CondensingLLM()
+    pub = CapturingPublisher()
+    run_pipeline(Settings(), fetch_fn=lambda last: [photo_post], llm=llm, publisher=pub, store=store)
+
+    assert llm.condensed_called is True
+    assert pub.published_bodies == ["Tóm tắt ngắn gọn."]

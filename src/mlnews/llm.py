@@ -44,6 +44,11 @@ Given a source post (text + URLs), do two things in a single JSON response:
      (GitHub, arXiv, HuggingFace, official blogs) accurately.
    - Remove any footer, @handle, or Telegram link referring to the source channel
      itself (such as @ai_machinelearning_big_data or t.me/ai_machinelearning_big_data).
+   - LENGTH RULE: When `has_photos` is true, keep `title_vi` + `body_vi` concise
+     (target 500-820 characters total, max ~850 characters) so the entire post
+     fits inside a single Telegram photo caption (1024-char limit). Keep key
+     facts, metrics, Markdown **bold** emphasis, and external reference URLs;
+     trim filler prose. When `has_photos` is false, translate full details cleanly.
    - Do NOT leave ANY Russian/Cyrillic characters in `title_vi` or `body_vi`.
      Transliterate or use standard English/Vietnamese names.
    - Choose one short hashtag for `category` from:
@@ -116,6 +121,15 @@ def _extract_error_detail(response: httpx.Response) -> str:
     return f":{msg[:160]}" if msg else ""
 
 
+_CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
+so it fits inside a single photo caption.
+Shorten `title_vi` and `body_vi` so their combined plain text is AT MOST {max_chars} characters.
+Keep all core facts, key metrics/numbers, Markdown **bold** emphasis, and external URLs.
+Do NOT leave any Cyrillic characters. Keep `keep: true` and preserve `category`.
+Return ONLY valid JSON matching:
+{{"keep": true, "reason": "...", "category": "#Tag", "title_vi": "...", "body_vi": "..."}}"""
+
+
 class OpenRouterClient:
     """Calls OpenRouter chat completions with sequential :free model fallback."""
 
@@ -125,18 +139,8 @@ class OpenRouterClient:
         self._models = list(settings.openrouter_models)
         self._dead_models: set[str] = set()
 
-    def filter_and_translate(self, post: SourcePost) -> tuple[LLMResult, str]:
-        """Filter and translate a single SourcePost, returning (LLMResult, model_used)."""
-        user_payload = json.dumps(
-            {
-                "post_id": post.post_id,
-                "published_at": post.published_at,
-                "text": post.text,
-                "has_photos": bool(post.photo_urls),
-                "has_unsupported_media": post.has_unsupported_media,
-            },
-            ensure_ascii=False,
-        )
+    def _run_with_fallback(self, system_prompt: str, user_payload: str) -> tuple[LLMResult, str]:
+        """Execute a JSON-schema prompt across fallback models with 1-shot repair."""
         headers = {
             "Authorization": f"Bearer {self.settings.openrouter_api_key}",
             "Content-Type": "application/json",
@@ -151,11 +155,11 @@ class OpenRouterClient:
                 continue
             if "gemma" in model.lower() or model == "openrouter/free":
                 messages = [
-                    {"role": "user", "content": f"{_SYSTEM_PROMPT}\n\nInput JSON:\n{user_payload}"}
+                    {"role": "user", "content": f"{system_prompt}\n\nInput JSON:\n{user_payload}"}
                 ]
             else:
                 messages = [
-                    {"role": "system", "content": _SYSTEM_PROMPT},
+                    {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_payload},
                 ]
 
@@ -240,7 +244,6 @@ class OpenRouterClient:
                     combined = result.title_vi + "\n" + result.body_vi
                     if has_cyrillic(combined):
                         bad_words = sorted(set(_CYRILLIC_RE.findall(combined)))[:8]
-                        # Fallback list includes full words containing Cyrillic chars.
                         full_bad = sorted(
                             {w for w in combined.split() if _CYRILLIC_RE.search(w)}
                         )[:8]
@@ -274,3 +277,33 @@ class OpenRouterClient:
         if content_failures:
             raise ContentLLMError("; ".join(content_failures + transient_failures))
         raise TransientLLMError("; ".join(transient_failures) or "NO_MODELS_CONFIGURED")
+
+    def filter_and_translate(self, post: SourcePost) -> tuple[LLMResult, str]:
+        """Filter and translate a single SourcePost, returning (LLMResult, model_used)."""
+        user_payload = json.dumps(
+            {
+                "post_id": post.post_id,
+                "published_at": post.published_at,
+                "text": post.text,
+                "has_photos": bool(post.photo_urls),
+                "has_unsupported_media": post.has_unsupported_media,
+            },
+            ensure_ascii=False,
+        )
+        return self._run_with_fallback(_SYSTEM_PROMPT, user_payload)
+
+    def condense_for_caption(
+        self, result: LLMResult, post: SourcePost, max_chars: int = 850
+    ) -> tuple[LLMResult, str]:
+        """Condense an already-translated photo post so it fits inside a 1024-char caption."""
+        user_payload = json.dumps(
+            {
+                "post_id": post.post_id,
+                "category": result.category,
+                "reason": result.reason,
+                "title_vi": result.title_vi,
+                "body_vi": result.body_vi,
+            },
+            ensure_ascii=False,
+        )
+        return self._run_with_fallback(_CONDENSE_PROMPT.format(max_chars=max_chars), user_payload)

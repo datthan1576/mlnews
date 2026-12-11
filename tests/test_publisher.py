@@ -187,3 +187,55 @@ def test_markdown_to_html_handles_single_char_bold_followed_by_bold_and_title_st
     title = _prepare_title("**🔥** Google **Gemini** mới**", "#AI", "x")
     assert "**" not in title
     assert title == "🔥 Google Gemini mới"
+
+
+def test_telegram_plain_length_allows_single_photo_when_only_html_tags_push_over_1024():
+    from mlnews.publisher import telegram_plain_length
+
+    methods = []
+    # Plain text is well under 1024 chars, while raw HTML with long URL exceeds 1024.
+    long_url = "https://example.com/" + ("path/" * 200)
+    body = f"Tóm tắt ngắn gọn. [Xem chi tiết]({long_url})"
+    res = _res(title="Tin AI", body=body)
+    post = _post(photos=["https://cdn.example/1.jpg"])
+
+    full_html = format_post_html(res, post, include_source_link=True, target_channel_id="@vn")
+    assert len(full_html) > 1024
+    assert telegram_plain_length(full_html) < 400
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "cdn.example" in url:
+            return httpx.Response(200, content=b"\xff\xd8\xffFAKEJPG")
+        methods.append(url.rsplit("/", 1)[-1])
+        return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        TelegramPublisher(settings, client).publish(res, post)
+
+    assert methods == ["sendPhoto"]
+
+
+def test_publish_long_caption_fallback_omits_duplicate_title_on_photo():
+    captured_captions = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "cdn.example" in url:
+            return httpx.Response(200, content=b"\xff\xd8\xffFAKEJPG")
+        if url.endswith("/sendPhoto"):
+            body_text = request.content.decode("utf-8", errors="ignore")
+            captured_captions.append(body_text)
+        return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+    long_body = "Nội dung rất dài. " * 100
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        TelegramPublisher(settings, client).publish(
+            _res(title="Tiêu đề duy nhất", body=long_body),
+            _post(photos=["https://cdn.example/1.jpg"]),
+        )
+
+    assert len(captured_captions) == 1
+    assert "Tiêu đề duy nhất" not in captured_captions[0]

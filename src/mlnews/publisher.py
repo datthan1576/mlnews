@@ -129,6 +129,12 @@ def _prepare_title(title_vi: str, category: str, source_channel: str) -> str:
     return clean_title
 
 
+def telegram_plain_length(html_text: str) -> int:
+    """Measure Telegram message/caption length in UTF-16 code units excluding HTML tags."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", html_text))
+    return len(plain.encode("utf-16-le")) // 2
+
+
 def format_post_html(
     result: LLMResult,
     post: SourcePost,
@@ -294,13 +300,13 @@ class TelegramPublisher:
 
     def _send_photos(self, photos: list[bytes], caption: str) -> None:
         if len(photos) == 1:
+            data = {"chat_id": self.settings.target_channel_id}
+            if caption:
+                data["caption"] = caption
+                data["parse_mode"] = "HTML"
             self._post_telegram(
                 "sendPhoto",
-                data={
-                    "chat_id": self.settings.target_channel_id,
-                    "caption": caption,
-                    "parse_mode": "HTML",
-                },
+                data=data,
                 files={"photo": ("photo.jpg", photos[0], "image/jpeg")},
             )
             return
@@ -341,11 +347,9 @@ class TelegramPublisher:
             self._send_text(full_html)
             return
 
-        if len(full_html) <= 1024:
+        if telegram_plain_length(full_html) <= 1024:
             self._send_photos(photos, caption=full_html)
             return
 
-        short_title = _prepare_title(result.title_vi, result.category, self.settings.source_channel)
-        short_caption = _safe_short_title(short_title, limit=1024)
-        self._send_photos(photos, caption=short_caption)
+        self._send_photos(photos, caption="")
         self._send_text(full_html)

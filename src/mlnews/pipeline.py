@@ -8,7 +8,12 @@ from collections.abc import Callable
 from .config import Settings
 from .llm import ContentLLMError, TransientLLMError, is_obvious_ad
 from .models import PostRecord, SourcePost
-from .publisher import PermanentPublishError, TransientPublishError
+from .publisher import (
+    PermanentPublishError,
+    TransientPublishError,
+    format_post_html,
+    telegram_plain_length,
+)
 from .state import StateStore
 
 
@@ -117,6 +122,26 @@ def run_pipeline(
             _checkpoint()
             print(f"[{post.post_id}] skipped ({model_used})", file=sys.stderr, flush=True)
             continue
+
+        if post.photo_urls and hasattr(llm, "condense_for_caption"):
+            rendered = format_post_html(
+                result,
+                post,
+                include_source_link=settings.include_source_link,
+                target_channel_id=settings.target_channel_id,
+                channel_tag=settings.channel_tag,
+                source_channel=settings.source_channel,
+            )
+            if telegram_plain_length(rendered) > 1024:
+                try:
+                    condensed, condensed_model = llm.condense_for_caption(
+                        result, post, max_chars=820
+                    )
+                    if condensed.title_vi.strip() and condensed.body_vi.strip():
+                        result = condensed
+                        model_used = condensed_model
+                except (TransientLLMError, ContentLLMError):
+                    pass
 
         if not dry_run:
             try:
