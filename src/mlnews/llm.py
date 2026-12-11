@@ -83,15 +83,22 @@ def has_cyrillic(text: str) -> bool:
 def _strip_json_payload(raw: str) -> str:
     """Strip reasoning tags and markdown code fences around a JSON object."""
     cleaned = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+    if "</think>" in cleaned:
+        cleaned = cleaned.split("</think>", 1)[1].strip()
     fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", cleaned, flags=re.DOTALL | re.IGNORECASE)
     if fence:
         cleaned = fence.group(1).strip()
-    if not cleaned.startswith("{"):
-        start = cleaned.find("{")
-        end = cleaned.rfind("}")
-        if start != -1 and end > start:
-            cleaned = cleaned[start : end + 1]
     return cleaned
+
+
+def _parse_llm_result(raw: str) -> LLMResult:
+    """Parse LLM JSON tolerating code fences, trailing text, and literal newlines."""
+    cleaned = _strip_json_payload(raw)
+    start = cleaned.find("{")
+    if start == -1:
+        raise ValueError("No JSON object found")
+    obj, _ = json.JSONDecoder(strict=False).raw_decode(cleaned, start)
+    return LLMResult.model_validate(obj)
 
 
 def _extract_error_detail(response: httpx.Response) -> str:
@@ -151,59 +158,118 @@ class OpenRouterClient:
                     {"role": "system", "content": _SYSTEM_PROMPT},
                     {"role": "user", "content": user_payload},
                 ]
-            try:
-                response = self.client.post(
-                    OPENROUTER_URL,
-                    headers=headers,
-                    json={
-                        "model": model,
-                        "messages": messages,
-                        "temperature": 0.1,
-                        "max_tokens": 4096,
-                    },
-                    timeout=self.settings.request_timeout,
-                )
-            except httpx.TransportError as exc:
-                transient_failures.append(f"{model}:transport:{type(exc).__name__}")
-                continue
 
-            if response.status_code in {401, 403}:
-                raise RuntimeError(
-                    f"OpenRouter authentication error ({response.status_code})"
-                    f"{_extract_error_detail(response)}."
-                )
-            if response.status_code in {404, 429} or response.status_code >= 500:
-                if response.status_code == 404:
-                    self._dead_models.add(model)
-                transient_failures.append(
-                    f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
-                )
-                continue
-            if response.status_code >= 400:
-                content_failures.append(
-                    f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
-                )
-                continue
+            model_failed_transient = False
+            model_failure_tag = ""
 
-            try:
-                raw_content = response.json()["choices"][0]["message"]["content"]
-                result = LLMResult.model_validate_json(_strip_json_payload(raw_content))
-            except (KeyError, IndexError, TypeError, ValueError, ValidationError):
-                content_failures.append(f"{model}:invalid_json")
-                continue
+            for attempt in range(2):
+                try:
+                    response = self.client.post(
+                        OPENROUTER_URL,
+                        headers=headers,
+                        json={
+                            "model": model,
+                            "messages": messages,
+                            "temperature": 0.1,
+                            "max_tokens": 8192,
+                        },
+                        timeout=self.settings.request_timeout,
+                    )
+                except httpx.TransportError as exc:
+                    model_failed_transient = True
+                    model_failure_tag = f"{model}:transport:{type(exc).__name__}"
+                    break
 
-            if result.keep:
-                if not result.title_vi.strip() or not result.body_vi.strip():
-                    content_failures.append(f"{model}:empty_translation")
-                    continue
-                if has_cyrillic(result.title_vi + "\n" + result.body_vi):
-                    content_failures.append(f"{model}:cyrillic_leftover")
-                    continue
+                if response.status_code in {401, 403}:
+                    raise RuntimeError(
+                        f"OpenRouter authentication error ({response.status_code})"
+                        f"{_extract_error_detail(response)}."
+                    )
+                if response.status_code in {404, 429} or response.status_code >= 500:
+                    if response.status_code == 404:
+                        self._dead_models.add(model)
+                    model_failed_transient = True
+                    model_failure_tag = (
+                        f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                    )
+                    break
+                if response.status_code >= 400:
+                    model_failure_tag = (
+                        f"{model}:http_{response.status_code}{_extract_error_detail(response)}"
+                    )
+                    break
 
-            if model in self._models:
-                self._models.remove(model)
-                self._models.insert(0, model)
-            return result, model
+                try:
+                    body_json = response.json()
+                except ValueError:
+                    model_failure_tag = f"{model}:invalid_json"
+                    break
+
+                if isinstance(body_json, dict) and "error" in body_json and "choices" not in body_json:
+                    err = body_json.get("error")
+                    code = err.get("code") if isinstance(err, dict) else None
+                    if code in {404, 429} or (isinstance(code, int) and code >= 500):
+                        model_failed_transient = True
+                    model_failure_tag = f"{model}:api_error{_extract_error_detail(response)}"
+                    break
+
+                try:
+                    raw_content = body_json["choices"][0]["message"]["content"]
+                    if not isinstance(raw_content, str):
+                        raise TypeError("non-string content")
+                    result = _parse_llm_result(raw_content)
+                except (KeyError, IndexError, TypeError, ValueError, ValidationError):
+                    model_failure_tag = f"{model}:invalid_json"
+                    if attempt == 0:
+                        messages.append(
+                            {
+                                "role": "user",
+                                "content": (
+                                    "Your previous output was not valid JSON matching the schema. "
+                                    "Return ONLY a single complete JSON object."
+                                ),
+                            }
+                        )
+                        continue
+                    break
+
+                if result.keep:
+                    if not result.title_vi.strip() or not result.body_vi.strip():
+                        model_failure_tag = f"{model}:empty_translation"
+                        break
+                    combined = result.title_vi + "\n" + result.body_vi
+                    if has_cyrillic(combined):
+                        bad_words = sorted(set(_CYRILLIC_RE.findall(combined)))[:8]
+                        # Fallback list includes full words containing Cyrillic chars.
+                        full_bad = sorted(
+                            {w for w in combined.split() if _CYRILLIC_RE.search(w)}
+                        )[:8]
+                        hint = ", ".join(full_bad or bad_words)
+                        model_failure_tag = f"{model}:cyrillic_leftover"
+                        if attempt == 0:
+                            messages.append({"role": "assistant", "content": raw_content})
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": (
+                                        f"Your JSON still contains Cyrillic words ({hint}). "
+                                        "Translate or transliterate them completely into "
+                                        "Vietnamese/English and return ONLY valid JSON."
+                                    ),
+                                }
+                            )
+                            continue
+                        break
+
+                if model in self._models:
+                    self._models.remove(model)
+                    self._models.insert(0, model)
+                return result, model
+
+            if model_failed_transient:
+                transient_failures.append(model_failure_tag)
+            elif model_failure_tag:
+                content_failures.append(model_failure_tag)
 
         if content_failures:
             raise ContentLLMError("; ".join(content_failures + transient_failures))

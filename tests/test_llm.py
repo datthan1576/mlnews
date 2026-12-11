@@ -89,7 +89,7 @@ def test_openrouter_gemma_folds_system_prompt_and_uses_4096_max_tokens():
 
     assert res.keep is False
     assert "openrouter/free" in DEFAULT_OPENROUTER_MODELS
-    assert captured["body"]["max_tokens"] == 4096
+    assert captured["body"]["max_tokens"] == 8192
     roles = [m["role"] for m in captured["body"]["messages"]]
     assert "system" not in roles
     assert len(roles) == 1 and roles[0] == "user"
@@ -129,3 +129,50 @@ def test_openrouter_promotes_working_model_and_skips_404_on_next_post():
         llm.filter_and_translate(_post())
 
     assert calls == ["m1:free", "m2:free", "m2:free"]
+
+
+def test_openrouter_parses_json_with_literal_newlines_and_trailing_text():
+    raw = (
+        '{"keep": true, "reason": "ok", "category": "#AI", '
+        '"title_vi": "Anthropic phân tích tốc độ AI", '
+        '"body_vi": "Đoạn 1\n\nĐoạn 2"}\n\nHy vọng hữu ích!'
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": raw}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = OpenRouterClient(settings, client).filter_and_translate(_post())
+
+    assert used == "m1:free"
+    assert res.keep is True
+    assert "Đoạn 1\n\nĐoạn 2" == res.body_vi
+
+
+def test_openrouter_repairs_cyrillic_leftover_on_same_model():
+    attempts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        attempts.append(body["messages"])
+        if len(attempts) == 1:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#AI", '
+                '"title_vi": "Anthropic AI", "body_vi": "Дисклеймер: thử nghiệm"}'
+            )
+        else:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#AI", '
+                '"title_vi": "Anthropic AI", "body_vi": "Lưu ý: thử nghiệm"}'
+            )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(openrouter_api_key="k", openrouter_models=["m1:free", "m2:free"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = OpenRouterClient(settings, client).filter_and_translate(_post())
+
+    assert used == "m1:free"
+    assert len(attempts) == 2
+    assert "Дисклеймер" in attempts[1][-1]["content"]
+    assert res.body_vi == "Lưu ý: thử nghiệm"
