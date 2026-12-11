@@ -10,8 +10,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 DEFAULT_GEMINI_MODELS = [
-    "gemini-4-hydrogen",
     "gemini-3.8-flash",
+    "gemini-flash-latest",
+    "gemini-4-hydrogen",
     "gemini-3.5-flash-lite",
 ]
 

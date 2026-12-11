@@ -40,6 +40,8 @@ Given a source post (text + URLs), do two things in a single JSON response:
 2. TRANSLATE & LOCALIZE (when `keep: true`):
    - Translate `title_vi` (concise, informative Vietnamese headline) and `body_vi`
      (natural, clear technical Vietnamese for Vietnamese engineers).
+   - Write strictly in proper Vietnamese WITH FULL DIACRITICS (tiếng Việt có dấu đầy đủ,
+     e.g. "mô hình", "nghiên cứu"). NEVER output unaccented Vietnamese (không dấu).
    - Keep standard English AI/ML terms untranslated where natural (LLM, RAG, Agent,
      Fine-tuning, Inference, Benchmark, SOTA, Open-source, API, GPU, Token, Transformer...).
    - Preserve emphasis from the source post using Markdown **bold** and `code`
@@ -72,6 +74,8 @@ _CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
 so it fits inside a single photo caption.
 Shorten `title_vi` and `body_vi` so their combined plain text is AT MOST {max_chars} characters.
 Keep all core facts, key metrics/numbers, Markdown **bold** emphasis, and external URLs.
+Write strictly in proper Vietnamese WITH FULL DIACRITICS (tiếng Việt có dấu đầy đủ).
+NEVER output unaccented Vietnamese (không dấu).
 Do NOT leave any non-Latin characters (Cyrillic, CJK, Japanese, Korean).
 Keep `keep: true` and preserve `category`.
 Return ONLY valid JSON matching:
@@ -115,6 +119,17 @@ def find_non_latin_words(text: str) -> list[str]:
             seen.add(word)
             bad.append(word)
     return bad
+
+
+_VIET_DIACRITICS_RE = re.compile(
+    r"[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]",
+    re.IGNORECASE,
+)
+
+
+def has_vietnamese_diacritics(text: str) -> bool:
+    """Return True if text contains at least one Vietnamese accented letter."""
+    return bool(_VIET_DIACRITICS_RE.search(text))
 
 
 def has_non_latin(text: str) -> bool:
@@ -323,6 +338,23 @@ class LLMHub:
                                         "Translate or transliterate them completely into "
                                         "Vietnamese/English (Latin script only) and return ONLY "
                                         "valid JSON."
+                                    ),
+                                }
+                            )
+                            continue
+                        break
+                    if len(combined.strip()) >= 20 and not has_vietnamese_diacritics(combined):
+                        model_failure_tag = f"{target.label}:missing_vietnamese_diacritics"
+                        if attempt == 0:
+                            messages.append({"role": "assistant", "content": raw_content})
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": (
+                                        "Your Vietnamese translation is missing Vietnamese "
+                                        "diacritics (tiếng Việt không dấu). Rewrite title_vi and "
+                                        "body_vi in proper Vietnamese WITH FULL DIACRITICS "
+                                        "(có dấu đầy đủ) and return ONLY valid JSON."
                                     ),
                                 }
                             )

@@ -275,3 +275,37 @@ def test_hub_repairs_cjk_characters_on_same_model():
     assert calls == 2
     assert used == "gemini:gemini-4-hydrogen"
     assert res.body_vi == "Đây là mô hình AI mới."
+
+
+def test_hub_repairs_unaccented_vietnamese_translation():
+    from mlnews.llm import LLMHub, has_vietnamese_diacritics
+
+    assert has_vietnamese_diacritics("Bai viet phu hop") is False
+    assert has_vietnamese_diacritics("Bài viết phù hợp") is True
+
+    attempts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts.append(json.loads(request.content)["messages"])
+        if len(attempts) == 1:
+            payload = (
+                '{"keep": true, "reason": "Bai viet phu hop", "category": "#AI", '
+                '"title_vi": "Anthropic du bao toc do AI", '
+                '"body_vi": "Nghien cuu moi cua Anthropic ve toc do phat trien AI."}'
+            )
+        else:
+            payload = (
+                '{"keep": true, "reason": "Bài viết phù hợp", "category": "#AI", '
+                '"title_vi": "Anthropic dự báo tốc độ AI", '
+                '"body_vi": "Nghiên cứu mới của Anthropic về tốc độ phát triển AI."}'
+            )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(gemini_api_key="g-key", gemini_models=["gemini-3.8-flash"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, used = LLMHub(settings, client).filter_and_translate(_post())
+
+    assert len(attempts) == 2
+    assert "diacritics" in attempts[1][-1]["content"].lower()
+    assert res.title_vi == "Anthropic dự báo tốc độ AI"
+    assert used == "gemini:gemini-3.8-flash"
