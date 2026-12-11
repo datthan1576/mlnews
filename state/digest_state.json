@@ -1,6 +1,6 @@
 {
   "last_digest_date": "2026-12-11",
-  "updated_at": "2026-12-11T15:34:48+00:00",
+  "updated_at": "2026-12-11T16:08:12+00:00",
   "seen_urls": [
     "https://github.com/wrong-nebula/sculta",
     "https://github.com/openai/mcpfs",
@@ -21,6 +21,38 @@
     "https://www.bensbites.com/p/i-dunno-why-i-make-some-things",
     "https://www.bensbites.com/p/how-do-you-know-what-to-ask-ai",
     "https://latent.space/p/lovable/",
-    "https://latent.space/p/decision-models-security/"
+    "https://latent.space/p/decision-models-security/",
+    "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
+    "https://www.nathanonn.com/claude-code-auto-compact-handoff/",
+    "https://www.nathanonn.com/local-claude-code-orchestrator/",
+    "https://thebootstrappedfounder.com/ai-liability-the-landmines-under-your-saas/",
+    "https://thebootstrappedfounder.com/data-is-the-only-moat/",
+    "https://thebootstrappedfounder.com/when-long-term-investments-finally-pay-off/",
+    "https://www.bensbites.com/p/ai-debates-debunked",
+    "https://www.nathanonn.com/ai-code-verification/",
+    "https://www.nathanonn.com/herdr-mods/",
+    "https://thebootstrappedfounder.com/the-increasing-risk-of-building-in-public/",
+    "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+    "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+    "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+    "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+    "https://www.isochrone.dk/"
+  ],
+  "seen_titles": [
+    "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
+    "My Claude Code Sessions Now Hand Off and Compact While I’m Away",
+    "The Orchestrate Skill: Teach Opus or Fable to Run a Team of Agents in Any Repo",
+    "AI Liability: The Landmines Under Your SaaS",
+    "Data Is the Only Moat",
+    "When Long-Term Investments Finally Pay Off",
+    "AI debates debunked",
+    "My AI Agent Builds Faster Than I Can Check. So I Watch Videos Instead.",
+    "I Replaced VS Code With Four Herdr Mods My Agent Built",
+    "The Increasing Risk of Building in Public",
+    "Unpatched critical vulnerabilities in orjson",
+    "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+    "sqlite-utils 4.3",
+    "Quoting Claude Model 4",
+    "Show HN: Danish public transport isochrones computed in the browser"
   ]
 }
