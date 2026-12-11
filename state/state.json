@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11555,
-  "updated_at": "2026-12-11T13:47:50+00:00",
+  "last_post_id": 11556,
+  "updated_at": "2026-12-11T15:15:42+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -51,6 +51,13 @@
       "reason": "Bài viết tổng hợp các tin tức AI/ML toàn cầu quan trọng: Đạo luật TRACE tại Mỹ quản lý Open-source AI, CEO Nvidia Jensen Huang nhận lương 1 USD, đánh giá bảo mật của Kimi K3.1 Pro, Midjourney V9 ra mắ",
       "model_used": "gemini:gemini-3.5-flash-lite",
       "processed_at": "2026-12-11T13:47:50+00:00"
+    },
+    {
+      "post_id": 11556,
+      "status": "published",
+      "reason": "Ideogram phát hành trọng số mã nguồn mở model Ideogram 4.6 Dev với nhiều cải tiến kỹ thuật nổi bật, phù hợp cho cộng đồng AI/ML.",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-11T15:15:42+00:00"
     }
   ]
 }
