@@ -19,15 +19,15 @@ def test_digest_settings_and_state_store_roundtrip_caps_seen_urls(monkeypatch, t
     assert st.last_digest_date == ""
     assert st.seen_urls == []
 
-    urls = [f"https://example.com/item-{i}" for i in range(320)]
+    urls = [f"https://example.com/item-{i}" for i in range(520)]
     store.record_run(st, date_str="2026-12-11", new_urls=urls)
     store.save(st)
 
     loaded = store.load()
     assert loaded.last_digest_date == "2026-12-11"
-    assert len(loaded.seen_urls) == 300
+    assert len(loaded.seen_urls) == 500
     assert loaded.seen_urls[0] == "https://example.com/item-20"
-    assert loaded.seen_urls[-1] == "https://example.com/item-319"
+    assert loaded.seen_urls[-1] == "https://example.com/item-519"
 
     item = DigestItem(title="Demo", url="https://example.com/1", source="Show HN", score=42)
     assert item.score == 42
@@ -274,3 +274,86 @@ def test_cli_digest_requires_llm_key_and_supports_dry_run_flag(monkeypatch):
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert main(["digest", "--dry-run"]) == 2
+
+
+def test_digest_dedupes_tracking_urls_and_seen_titles_and_targets_top_8(tmp_path: Path):
+    import httpx
+
+    from mlnews.digest import run_digest
+    from mlnews.digest_sources import collect_digest_candidates
+    from mlnews.llm import _DIGEST_PROMPT
+    from mlnews.models import LLMResult
+
+    assert "TOP 8" in _DIGEST_PROMPT
+
+    hn_json = {
+        "hits": [
+            {
+                "objectID": "1",
+                "title": "VibeDB",
+                "url": "https://www.vibedb.example/?utm_source=hn&ref=daily",
+                "points": 50,
+                "created_at": "2026-12-11T08:00:00Z",
+            },
+            {
+                "objectID": "2",
+                "title": "AgentKit Studio!",
+                "url": "https://blog.example/agentkit-studio",
+                "points": 40,
+                "created_at": "2026-12-11T08:00:00Z",
+            },
+            {
+                "objectID": "3",
+                "title": "Brand New Tool",
+                "url": "https://brandnew.example",
+                "points": 30,
+                "created_at": "2026-12-11T08:00:00Z",
+            },
+        ]
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "hn.algolia.com" in str(request.url):
+            return httpx.Response(200, json=hn_json)
+        return httpx.Response(200, json={"items": []})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        items = collect_digest_candidates(
+            client,
+            rss_feeds=[],
+            seen_urls={"https://vibedb.example/"},
+            seen_titles={"AgentKit Studio"},
+        )
+
+    assert [i.url for i in items] == ["https://brandnew.example"]
+
+    store = DigestStateStore(tmp_path / "digest_state.json")
+
+    class FakeLLM:
+        def summarize_digest(self, cands):
+            return (
+                LLMResult(
+                    keep=True,
+                    reason="ok",
+                    category="#VibeCoding",
+                    title_vi="Top 8 ý tưởng",
+                    body_vi="1. **Brand New Tool** — Mới.",
+                ),
+                "gemini:gemini-3.8-flash",
+            )
+
+    class FakePub:
+        def publish_html(self, html_text):
+            pass
+
+    run_digest(
+        Settings(),
+        fetch_fn=lambda seen_u, seen_t=None: items,
+        llm=FakeLLM(),
+        publisher=FakePub(),
+        store=store,
+        today_str="2026-12-11",
+    )
+    st = store.load()
+    assert "https://brandnew.example" in st.seen_urls
+    assert "Brand New Tool" in st.seen_titles

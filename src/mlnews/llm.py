@@ -74,10 +74,11 @@ _DIGEST_PROMPT = """You are an AI product & Vibe Coding curator writing a single
 for a Vietnamese AI/ML builder & indie-maker audience on Telegram.
 
 Given a JSON list of recent candidate items (from Show HN, GitHub, AI/Vibe Coding feeds):
-1. Select the TOP 4 to 6 most practical, creative AI product ideas, indie launches,
-   or Vibe Coding tools/workflows (skip generic politics or unrelated fluff).
+1. Select up to the TOP 8 most practical, creative AI product ideas, indie launches,
+   or Vibe Coding tools/workflows (skip generic politics or unrelated fluff, and do
+   NOT repeat the same product if two candidates refer to the same project).
    If none are relevant, return `keep: false`.
-2. Write ONE cohesive Vietnamese digest (`title_vi` + `body_vi`) under 3200 characters total:
+2. Write ONE cohesive Vietnamese digest (`title_vi` + `body_vi`) under 3600 characters total:
    - `title_vi`: short headline like "Tổng hợp ý tưởng AI & Vibe Coding hôm nay" (no emoji).
    - `body_vi`: numbered list (`1.`, `2.`, ...) where each item concisely covers:
      * **Tên sản phẩm / Ý tưởng** — Vấn đề giải quyết & điểm sáng tạo

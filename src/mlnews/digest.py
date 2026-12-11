@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import sys
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
@@ -49,7 +50,11 @@ def run_digest(
         summary["skipped_reason"] = "ALREADY_PUBLISHED_TODAY"
         return summary
 
-    candidates = fetch_fn(set(state.seen_urls))
+    sig = inspect.signature(fetch_fn)
+    if len(sig.parameters) >= 2:
+        candidates = fetch_fn(set(state.seen_urls), set(state.seen_titles))
+    else:
+        candidates = fetch_fn(set(state.seen_urls))
     summary["candidates"] = len(candidates)
     if not candidates:
         summary["skipped_reason"] = "NO_NEW_CANDIDATES"
@@ -67,7 +72,12 @@ def run_digest(
     if not result.keep:
         summary["skipped_reason"] = "FILTERED_OUT"
         if not dry_run:
-            store.record_run(state, date_str=date_str, new_urls=[c.url for c in candidates])
+            store.record_run(
+                state,
+                date_str=date_str,
+                new_urls=[c.url for c in candidates],
+                new_titles=[c.title for c in candidates],
+            )
             store.save(state)
         return summary
 
@@ -82,7 +92,12 @@ def run_digest(
         summary["preview_html_len"] = len(html_text)
     else:
         publisher.publish_html(html_text)
-        store.record_run(state, date_str=date_str, new_urls=[c.url for c in candidates])
+        store.record_run(
+            state,
+            date_str=date_str,
+            new_urls=[c.url for c in candidates],
+            new_titles=[c.title for c in candidates],
+        )
         store.save(state)
 
     summary["published"] = True

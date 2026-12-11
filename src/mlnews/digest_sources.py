@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime, timedelta
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -15,6 +15,32 @@ from .models import DigestItem
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
 _HEADERS = {"User-Agent": "MLNews-Digest/2.0"}
+
+
+_TRACKING_PARAMS = {"ref", "source", "fbclid", "gclid", "mc_cid", "mc_eid"}
+
+
+def normalize_url(url: str) -> str:
+    """Canonicalize URL by stripping www., trailing slash, and tracking query parameters."""
+    raw = url.strip()
+    if not raw:
+        return ""
+    parsed = urlparse(raw)
+    scheme = parsed.scheme.lower() or "https"
+    netloc = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    kept_query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+        if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_PARAMS
+    ]
+    return urlunparse((scheme, netloc, path, "", urlencode(kept_query), ""))
+
+
+def normalize_title(title: str) -> str:
+    """Normalize product/article title for cross-source deduplication."""
+    stripped = re.sub(r"^show\s+hn\s*:\s*", "", title.strip(), flags=re.IGNORECASE)
+    return " ".join(re.findall(r"[a-z0-9]+", stripped.lower()))
 
 
 def _clean_html_summary(raw: str, max_len: int = 400) -> str:
@@ -237,11 +263,13 @@ def collect_digest_candidates(
     *,
     rss_feeds: list[str],
     seen_urls: set[str] | None = None,
-    limit: int = 20,
+    seen_titles: set[str] | None = None,
+    limit: int = 30,
     timeout: float = 20.0,
 ) -> list[DigestItem]:
     """Collect, deduplicate, and rank candidate items from HN, GitHub, and RSS feeds."""
-    seen_norm = {u.strip().rstrip("/") for u in (seen_urls or set()) if u.strip()}
+    seen_norm_urls = {normalize_url(u) for u in (seen_urls or set()) if normalize_url(u)}
+    seen_norm_titles = {normalize_title(t) for t in (seen_titles or set()) if normalize_title(t)}
     raw_items: list[DigestItem] = []
     raw_items.extend(fetch_hn_items(client, timeout=timeout))
     raw_items.extend(fetch_github_repos(client, timeout=timeout))
@@ -249,10 +277,15 @@ def collect_digest_candidates(
 
     unique: list[DigestItem] = []
     for item in raw_items:
-        norm = item.url.strip().rstrip("/")
-        if not norm or norm in seen_norm:
+        norm_url = normalize_url(item.url)
+        norm_title = normalize_title(item.title)
+        if not norm_url or norm_url in seen_norm_urls:
             continue
-        seen_norm.add(norm)
+        if norm_title and norm_title in seen_norm_titles:
+            continue
+        seen_norm_urls.add(norm_url)
+        if norm_title:
+            seen_norm_titles.add(norm_title)
         unique.append(item)
 
     unique.sort(key=lambda x: (x.score, x.published_at), reverse=True)
