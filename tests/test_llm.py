@@ -309,3 +309,66 @@ def test_hub_repairs_unaccented_vietnamese_translation():
     assert "diacritics" in attempts[1][-1]["content"].lower()
     assert res.title_vi == "Anthropic dự báo tốc độ AI"
     assert used == "gemini:gemini-3.8-flash"
+
+
+def test_hub_catches_unaccented_title_even_when_body_has_diacritics():
+    from mlnews.llm import LLMHub
+
+    attempts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts.append(json.loads(request.content)["messages"])
+        if len(attempts) == 1:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#VibeCoding", '
+                '"title_vi": "Tong hop y tuong AI & Vibe Coding hom nay", '
+                '"body_vi": "1. **VibeDB** — Công cụ tạo schema bằng prompt tiếng Việt có dấu."}'
+            )
+        else:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#VibeCoding", '
+                '"title_vi": "Tổng hợp ý tưởng AI & Vibe Coding hôm nay", '
+                '"body_vi": "1. **VibeDB** — Công cụ tạo schema bằng prompt tiếng Việt có dấu."}'
+            )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(gemini_api_key="g-key", gemini_models=["gemini-3.5-flash-lite"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        res, _ = LLMHub(settings, client).filter_and_translate(_post())
+
+    assert len(attempts) == 2
+    assert res.title_vi == "Tổng hợp ý tưởng AI & Vibe Coding hôm nay"
+
+
+def test_hub_catches_partially_unaccented_body_paragraph():
+    from mlnews.llm import LLMHub, has_full_vietnamese_diacritics
+
+    assert (
+        has_full_vietnamese_diacritics(
+            "Tiêu đề chuẩn",
+            "1. **VibeDB** — Công cụ rất hay.\n"
+            "2. **AgentKit** — Ung dung ho tro lap trinh AI tu dong cho developer moi ngay.",
+        )
+        is False
+    )
+    assert (
+        has_full_vietnamese_diacritics(
+            "Tiêu đề chuẩn",
+            "1. **VibeDB** — Công cụ tạo schema tại https://vibedb.example/very-long-english-path-here",
+        )
+        is True
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = (
+            '{"keep": true, "reason": "ok", "category": "#AI", '
+            '"title_vi": "Tiêu đề có dấu", '
+            '"body_vi": "1. **A** — Mô tả có dấu.\n'
+            '2. **B** — Day la mot doan van tieng Viet khong dau rat dai bi sot."}'
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    settings = Settings(gemini_api_key="g-key", gemini_models=["m1"])
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(ContentLLMError, match="missing_vietnamese_diacritics"):
+            LLMHub(settings, client).filter_and_translate(_post())

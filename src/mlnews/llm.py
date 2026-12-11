@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unicodedata
 from dataclasses import dataclass
 
@@ -153,6 +154,32 @@ _VIET_DIACRITICS_RE = re.compile(
 def has_vietnamese_diacritics(text: str) -> bool:
     """Return True if text contains at least one Vietnamese accented letter."""
     return bool(_VIET_DIACRITICS_RE.search(text))
+
+
+def _strip_urls_and_code(text: str) -> str:
+    cleaned = re.sub(r"\[([^\]\n]+)\]\((?:https?://[^\s)]+)\)", r"\1", text)
+    cleaned = re.sub(r"`[^`\n]+`", " ", cleaned)
+    return re.sub(r"https?://\S+", " ", cleaned)
+
+
+def has_full_vietnamese_diacritics(title_vi: str, body_vi: str) -> bool:
+    """Verify title and substantive body lines are accented Vietnamese rather than unaccented."""
+    title_clean = _strip_urls_and_code(title_vi)
+    if sum(c.isalpha() for c in title_clean) >= 15 and not has_vietnamese_diacritics(title_clean):
+        return False
+
+    body_clean = _strip_urls_and_code(body_vi)
+    for line in body_clean.splitlines():
+        if sum(c.isalpha() for c in line) >= 35 and not has_vietnamese_diacritics(line):
+            return False
+
+    combined_clean = f"{title_clean}\n{body_clean}"
+    alpha_count = sum(c.isalpha() for c in combined_clean)
+    if alpha_count >= 100:
+        accent_count = len(_VIET_DIACRITICS_RE.findall(combined_clean))
+        if accent_count / alpha_count < 0.03:
+            return False
+    return True
 
 
 def has_non_latin(text: str) -> bool:
@@ -366,7 +393,9 @@ class LLMHub:
                             )
                             continue
                         break
-                    if len(combined.strip()) >= 20 and not has_vietnamese_diacritics(combined):
+                    if len(combined.strip()) >= 20 and not has_full_vietnamese_diacritics(
+                        result.title_vi, result.body_vi
+                    ):
                         model_failure_tag = f"{target.label}:missing_vietnamese_diacritics"
                         if attempt == 0:
                             messages.append({"role": "assistant", "content": raw_content})
@@ -394,6 +423,8 @@ class LLMHub:
                 transient_failures.append(model_failure_tag)
             elif model_failure_tag:
                 content_failures.append(model_failure_tag)
+            if model_failure_tag:
+                print(f"[llm] skip {model_failure_tag}", file=sys.stderr, flush=True)
 
         if content_failures:
             raise ContentLLMError("; ".join(content_failures + transient_failures))
