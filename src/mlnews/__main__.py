@@ -77,11 +77,10 @@ def main(argv: list[str] | None = None) -> int:
             publisher = TelegramPublisher(settings, client)
             summary = run_digest(
                 settings,
-                fetch_fn=lambda seen_urls, seen_titles: collect_digest_candidates(
+                fetch_fn=lambda seen: collect_digest_candidates(
                     client,
                     rss_feeds=settings.digest_rss_feeds,
-                    seen_urls=seen_urls,
-                    seen_titles=seen_titles,
+                    seen_urls=seen,
                     timeout=settings.request_timeout,
                 ),
                 llm=llm,

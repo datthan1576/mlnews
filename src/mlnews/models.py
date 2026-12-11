@@ -70,4 +70,3 @@ class DigestState(BaseModel):
     last_digest_date: str = ""
     updated_at: str = ""
     seen_urls: list[str] = Field(default_factory=list)
-    seen_titles: list[str] = Field(default_factory=list)

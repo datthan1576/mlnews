@@ -9,8 +9,7 @@ from pathlib import Path
 from .models import DigestState, PostRecord, State, utc_now_iso
 
 MAX_RECENT_POSTS = 200
-MAX_DIGEST_SEEN_URLS = 500
-MAX_DIGEST_SEEN_TITLES = 200
+MAX_DIGEST_SEEN_URLS = 300
 
 
 def _atomic_write_text(path: Path, payload: str) -> None:
@@ -87,28 +86,14 @@ class DigestStateStore:
         _atomic_write_text(self.path, state.model_dump_json(indent=2) + "\n")
 
     def record_run(
-        self,
-        state: DigestState,
-        *,
-        date_str: str,
-        new_urls: list[str],
-        new_titles: list[str] | None = None,
+        self, state: DigestState, *, date_str: str, new_urls: list[str]
     ) -> None:
-        """Update last_digest_date and append unique seen_urls/seen_titles capped at limits."""
+        """Update last_digest_date and append unique seen_urls capped at MAX_DIGEST_SEEN_URLS."""
         state.last_digest_date = date_str
-        existing_urls = set(state.seen_urls)
+        existing = set(state.seen_urls)
         for url in new_urls:
-            if url and url not in existing_urls:
-                existing_urls.add(url)
+            if url and url not in existing:
+                existing.add(url)
                 state.seen_urls.append(url)
         if len(state.seen_urls) > MAX_DIGEST_SEEN_URLS:
             state.seen_urls = state.seen_urls[-MAX_DIGEST_SEEN_URLS:]
-
-        existing_titles = set(state.seen_titles)
-        for title in new_titles or []:
-            cleaned = title.strip()
-            if cleaned and cleaned not in existing_titles:
-                existing_titles.add(cleaned)
-                state.seen_titles.append(cleaned)
-        if len(state.seen_titles) > MAX_DIGEST_SEEN_TITLES:
-            state.seen_titles = state.seen_titles[-MAX_DIGEST_SEEN_TITLES:]
