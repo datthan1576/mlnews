@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11552,
-  "updated_at": "2026-12-11T09:47:13+00:00",
+  "last_post_id": 11554,
+  "updated_at": "2026-12-11T10:13:11+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -30,6 +30,20 @@
       "reason": "Tin tức toàn cầu về phát hành mô hình Speech-to-Text mới của Google (Gemini Transcribe) với benchmark và khả năng kỹ thuật chi tiết, liên quan đến AI/ML engineering.",
       "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "processed_at": "2026-12-11T01:34:27+00:00"
+    },
+    {
+      "post_id": 11553,
+      "status": "published",
+      "reason": "Bai viet phu hop",
+      "model_used": "gemini:gemini-3.5-flash-lite",
+      "processed_at": "2026-12-11T10:13:04+00:00"
+    },
+    {
+      "post_id": 11554,
+      "status": "published",
+      "reason": "Tin tức quan trọng về việc CIA chia sẻ dữ liệu tình báo chiến lược về AI của Trung Quốc với các LLM lab hàng đầu tại Mỹ (OpenAI, Anthropic, Google, xAI, Meta), phản ánh bối cảnh địa chính trị toàn cầu",
+      "model_used": "gemini:gemini-3.5-flash-lite",
+      "processed_at": "2026-12-11T10:13:11+00:00"
     }
   ]
 }
