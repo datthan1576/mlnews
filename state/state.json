@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11554,
-  "updated_at": "2026-12-11T10:17:58+00:00",
+  "last_post_id": 11555,
+  "updated_at": "2026-12-11T13:47:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -44,6 +44,13 @@
       "reason": "Tin tức toàn cầu quan trọng về việc CIA chia sẻ thông tin tình báo AI với các LLM lab hàng đầu tại Mỹ (OpenAI, Anthropic, Google, xAI, Meta).",
       "model_used": "gemini:gemini-3.5-flash-lite",
       "processed_at": "2026-12-11T10:17:58+00:00"
+    },
+    {
+      "post_id": 11555,
+      "status": "published",
+      "reason": "Bài viết tổng hợp các tin tức AI/ML toàn cầu quan trọng: Đạo luật TRACE tại Mỹ quản lý Open-source AI, CEO Nvidia Jensen Huang nhận lương 1 USD, đánh giá bảo mật của Kimi K3.1 Pro, Midjourney V9 ra mắ",
+      "model_used": "gemini:gemini-3.5-flash-lite",
+      "processed_at": "2026-12-11T13:47:50+00:00"
     }
   ]
 }
