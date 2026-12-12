@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11558,
-  "updated_at": "2026-12-12T08:01:15+00:00",
+  "last_post_id": 11559,
+  "updated_at": "2026-12-12T12:46:07+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -72,6 +72,13 @@
       "reason": "Tin tức về CTO Anthropic quyên góp cổ phần cho mục đích từ thiện, liên quan đến các nhân vật và công ty AI hàng đầu thế giới.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-12T08:01:15+00:00"
+    },
+    {
+      "post_id": 11559,
+      "status": "published",
+      "reason": "Bản tin tổng hợp nhiều tin tức quan trọng về AI toàn cầu: OpenAI mở rộng kinh doanh, mô hình AlphaFold mới, công cụ Unreal Engine 5.9 và khảo sát của Anthropic.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-12T12:46:07+00:00"
     }
   ]
 }
