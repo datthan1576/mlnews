@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11556,
-  "updated_at": "2026-12-12T05:01:40+00:00",
+  "last_post_id": 11557,
+  "updated_at": "2026-12-12T05:16:00+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -58,6 +58,13 @@
       "reason": "Ideogram phát hành trọng số mã nguồn mở model Ideogram 4.6 Dev với nhiều cải tiến kỹ thuật nổi bật, phù hợp cho cộng đồng AI/ML.",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-11T15:15:42+00:00"
+    },
+    {
+      "post_id": 11557,
+      "status": "published",
+      "reason": "Tin tức ra mắt mô hình AI mới của OpenAI kèm kiến trúc và benchmark kỹ thuật",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-12T05:16:00+00:00"
     }
   ]
 }
