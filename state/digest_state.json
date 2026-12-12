@@ -1,6 +1,6 @@
 {
-  "last_digest_date": "2026-12-11",
-  "updated_at": "2026-12-11T16:08:12+00:00",
+  "last_digest_date": "2026-12-12",
+  "updated_at": "2026-12-12T01:01:37+00:00",
   "seen_urls": [
     "https://github.com/wrong-nebula/sculta",
     "https://github.com/openai/mcpfs",
@@ -36,23 +36,14 @@
     "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
     "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
     "https://simonwillison.net/2026/Dec/10/claude-model-4/",
-    "https://www.isochrone.dk/"
-  ],
-  "seen_titles": [
-    "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
-    "My Claude Code Sessions Now Hand Off and Compact While I’m Away",
-    "The Orchestrate Skill: Teach Opus or Fable to Run a Team of Agents in Any Repo",
-    "AI Liability: The Landmines Under Your SaaS",
-    "Data Is the Only Moat",
-    "When Long-Term Investments Finally Pay Off",
-    "AI debates debunked",
-    "My AI Agent Builds Faster Than I Can Check. So I Watch Videos Instead.",
-    "I Replaced VS Code With Four Herdr Mods My Agent Built",
-    "The Increasing Risk of Building in Public",
-    "Unpatched critical vulnerabilities in orjson",
-    "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
-    "sqlite-utils 4.3",
-    "Quoting Claude Model 4",
-    "Show HN: Danish public transport isochrones computed in the browser"
+    "https://www.isochrone.dk/",
+    "https://github.com/mocasus/unprompted",
+    "https://simedw.com/2026/12/10/skiva-retro-console/",
+    "https://github-unwrapped.netlify.app",
+    "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+    "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+    "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+    "https://apnews.com/article/unemployment-systems-offline-cyberattacks-ai-states-f1b7a062c2e6266ad4f1fb999c92f292",
+    "https://pistograph.com"
   ]
 }
