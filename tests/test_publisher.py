@@ -239,3 +239,82 @@ def test_publish_long_caption_fallback_omits_duplicate_title_on_photo():
 
     assert len(captured_captions) == 1
     assert "Tiêu đề duy nhất" not in captured_captions[0]
+
+
+def test_localize_russian_url_prefers_vi_vn_then_neutral_and_skips_homepage_redirect():
+    from mlnews.publisher import localize_russian_url
+
+    # 1. Prefers /vi-VN/ when 200 OK
+    def h1(request: httpx.Request) -> httpx.Response:
+        if "/vi-VN/index/astra" in str(request.url):
+            return httpx.Response(200)
+        return httpx.Response(404)
+
+    with httpx.Client(transport=httpx.MockTransport(h1)) as c1:
+        assert (
+            localize_russian_url("https://openai.com/ru-RU/index/astra/", c1)
+            == "https://openai.com/vi-VN/index/astra/"
+        )
+
+    # 2. Falls back to neutral URL when /vi-VN/ 404s or redirects to homepage "/"
+    def h2(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "/vi-VN/" in url:
+            return httpx.Response(302, headers={"Location": "https://example.com/"})
+        if url == "https://example.com/":
+            return httpx.Response(200)
+        if url == "https://example.com/blog/ai":
+            return httpx.Response(200)
+        return httpx.Response(404)
+
+    with httpx.Client(transport=httpx.MockTransport(h2)) as c2:
+        assert (
+            localize_russian_url("https://example.com/ru-RU/blog/ai", c2)
+            == "https://example.com/blog/ai"
+        )
+
+    # 3. Query param ?hl=ru -> ?hl=vi
+    def h3(request: httpx.Request) -> httpx.Response:
+        if "hl=vi" in str(request.url):
+            return httpx.Response(200)
+        return httpx.Response(404)
+
+    with httpx.Client(transport=httpx.MockTransport(h3)) as c3:
+        assert (
+            localize_russian_url("https://blog.google/ai/?hl=ru", c3)
+            == "https://blog.google/ai/?hl=vi"
+        )
+
+    # 4. Non-Russian URL makes zero HTTP requests
+    calls = 0
+
+    def h4(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200)
+
+    with httpx.Client(transport=httpx.MockTransport(h4)) as c4:
+        assert localize_russian_url("https://github.com/a/b", c4) == "https://github.com/a/b"
+    assert calls == 0
+
+
+def test_publish_localizes_ru_ru_url_before_sending_to_telegram():
+    sent_bodies = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "openai.com/vi-VN/" in url:
+            return httpx.Response(200)
+        if url.endswith("/sendMessage"):
+            sent_bodies.append(request.content.decode("utf-8"))
+            return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+        return httpx.Response(404)
+
+    settings = Settings(tg_bot_token="tok", target_channel_id="@vn")
+    res = _res(body="Chi tiết: https://openai.com/ru-RU/index/introducing-gpt-6-3-astra/")
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        TelegramPublisher(settings, client).publish(res, _post())
+
+    assert len(sent_bodies) == 1
+    assert "https://openai.com/vi-VN/index/introducing-gpt-6-3-astra/" in sent_bodies[0]
+    assert "/ru-RU/" not in sent_bodies[0]

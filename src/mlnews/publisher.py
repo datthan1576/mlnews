@@ -6,6 +6,7 @@ import html
 import json
 import re
 import unicodedata
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import httpx
 
@@ -25,6 +26,115 @@ _USERNAME_RE = re.compile(r"^@([A-Za-z][A-Za-z0-9_]{4,31})$")
 _FENCED_CODE_RE = re.compile(r"```(?:[A-Za-z0-9_+-]+)?\n?(.*?)```", re.DOTALL)
 _INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
 _MD_LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
+_URL_RE = re.compile(r"https?://[^\s)\]>\"']+")
+_RU_PATH_RE = re.compile(r"/(?:ru-ru|ru_ru|ru)(?=/|$)", re.IGNORECASE)
+_RU_QUERY_RE = re.compile(r"^ru(?:[-_]ru)?$", re.IGNORECASE)
+
+
+def _has_russian_locale(url: str) -> bool:
+    parsed = urlparse(url)
+    if _RU_PATH_RE.search(parsed.path):
+        return True
+    return any(
+        k.lower() in {"hl", "lang"} and _RU_QUERY_RE.match(v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+    )
+
+
+def _candidate_localized_urls(url: str) -> list[str]:
+    """Generate Vietnamese-preferred and neutral fallback URLs for a Russian-locale URL."""
+    parsed = urlparse(url)
+    candidates: list[str] = []
+
+    def _add(path: str, query_items: list[tuple[str, str]]) -> None:
+        built = urlunparse((parsed.scheme, parsed.netloc, path, "", urlencode(query_items), parsed.fragment))
+        if built != url and built not in candidates:
+            candidates.append(built)
+
+    query_items = parse_qsl(parsed.query, keep_blank_values=False)
+    has_ru_path = bool(_RU_PATH_RE.search(parsed.path))
+    has_ru_query = any(k.lower() in {"hl", "lang"} and _RU_QUERY_RE.match(v) for k, v in query_items)
+
+    # 1. Try Vietnamese variants first
+    if has_ru_path:
+        for vi_seg in ("/vi-VN", "/vi"):
+            new_path = _RU_PATH_RE.sub(vi_seg, parsed.path, count=1)
+            new_query = [
+                (k, "vi" if k.lower() in {"hl", "lang"} and _RU_QUERY_RE.match(v) else v)
+                for k, v in query_items
+            ]
+            _add(new_path, new_query)
+    elif has_ru_query:
+        vi_query = [
+            (k, "vi" if k.lower() in {"hl", "lang"} and _RU_QUERY_RE.match(v) else v)
+            for k, v in query_items
+        ]
+        _add(parsed.path, vi_query)
+
+    # 2. Try neutral / global English fallback (strip Russian locale segment/query)
+    neutral_path = _RU_PATH_RE.sub("", parsed.path, count=1) or "/"
+    if not neutral_path.startswith("/"):
+        neutral_path = "/" + neutral_path
+    neutral_query = [
+        (k, v)
+        for k, v in query_items
+        if not (k.lower() in {"hl", "lang"} and _RU_QUERY_RE.match(v))
+    ]
+    _add(neutral_path, neutral_query)
+    return candidates
+
+
+def _is_valid_localized_target(
+    candidate: str, original_url: str, client: httpx.Client, timeout: float
+) -> bool:
+    orig_path_clean = _RU_PATH_RE.sub("", urlparse(original_url).path).strip("/")
+    try:
+        resp = client.head(candidate, timeout=timeout, follow_redirects=True)
+        if resp.status_code in {405, 501}:
+            with client.stream("GET", candidate, timeout=timeout, follow_redirects=True) as get_resp:
+                status = get_resp.status_code
+                final_url = str(get_resp.url)
+        else:
+            status = resp.status_code
+            final_url = str(resp.url)
+    except httpx.HTTPError:
+        return False
+
+    if status != 200:
+        return False
+    if _has_russian_locale(final_url):
+        return False
+    final_path_clean = urlparse(final_url).path.strip("/")
+    if len(orig_path_clean) > 5 and not final_path_clean:
+        return False
+    return True
+
+
+def localize_russian_url(url: str, client: httpx.Client, timeout: float = 5.0) -> str:
+    """Replace Russian-locale URLs with verified /vi-VN/ or neutral URLs; keep original on failure."""
+    if not _has_russian_locale(url):
+        return url
+    for candidate in _candidate_localized_urls(url):
+        if _is_valid_localized_target(candidate, url, client, timeout):
+            return candidate
+    return url
+
+
+def localize_urls_in_text(text: str, client: httpx.Client, timeout: float = 5.0) -> str:
+    """Localize any Russian-locale URLs found in text using verified live HTTP checks."""
+    if not text:
+        return text
+    cache: dict[str, str] = {}
+
+    def _replace(match: re.Match[str]) -> str:
+        raw_url = match.group(0)
+        stripped = raw_url.rstrip(".,;:!?")
+        suffix = raw_url[len(stripped) :]
+        if stripped not in cache:
+            cache[stripped] = localize_russian_url(stripped, client, timeout=timeout)
+        return cache[stripped] + suffix
+
+    return _URL_RE.sub(_replace, text)
 
 
 def _markdown_to_telegram_html(text: str) -> str:
@@ -359,8 +469,14 @@ class TelegramPublisher:
 
     def publish(self, result: LLMResult, post: SourcePost) -> None:
         """Publish a filtered & translated post (with optional photos) to the target channel."""
+        localized = result.model_copy(
+            update={
+                "title_vi": localize_urls_in_text(result.title_vi, self.client),
+                "body_vi": localize_urls_in_text(result.body_vi, self.client),
+            }
+        )
         full_html = format_post_html(
-            result,
+            localized,
             post,
             include_source_link=self.settings.include_source_link,
             target_channel_id=self.settings.target_channel_id,
