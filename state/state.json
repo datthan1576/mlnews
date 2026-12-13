@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11559,
-  "updated_at": "2026-12-12T12:46:07+00:00",
+  "last_post_id": 11560,
+  "updated_at": "2026-12-13T05:31:12+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -79,6 +79,13 @@
       "reason": "Bản tin tổng hợp nhiều tin tức quan trọng về AI toàn cầu: OpenAI mở rộng kinh doanh, mô hình AlphaFold mới, công cụ Unreal Engine 5.9 và khảo sát của Anthropic.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-12T12:46:07+00:00"
+    },
+    {
+      "post_id": 11560,
+      "status": "published",
+      "reason": "Tin tức nghiên cứu toán học đột phá toàn cầu của OpenAI",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-13T05:31:12+00:00"
     }
   ]
 }
