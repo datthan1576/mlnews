@@ -1,6 +1,6 @@
 {
   "last_digest_date": "2026-12-14",
-  "updated_at": "2026-12-14T01:01:28+00:00",
+  "updated_at": "2026-12-14T08:16:27+00:00",
   "seen_urls": [
     "https://github.com/wrong-nebula/sculta",
     "https://github.com/openai/mcpfs",
@@ -66,6 +66,7 @@
     "https://www.air.security/blog-posts/ai-hulud",
     "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
     "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-    "https://cribbinsb.github.io/nanocodec/"
+    "https://cribbinsb.github.io/nanocodec/",
+    "https://github.com/physiclaw/PhysiClaw"
   ]
 }
