@@ -1,89 +1,128 @@
-"""Daily AI Product & Vibe Coding digest orchestrator."""
+"""Hourly Vibe-Coded Product Spotlight orchestrator."""
 
 from __future__ import annotations
 
 import sys
 from collections.abc import Callable
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime
 
 from .config import Settings
 from .llm import ContentLLMError, TransientLLMError
-from .models import DigestItem
-from .publisher import format_digest_html
+from .models import DigestItem, ProductPageContext, utc_now_iso
+from .publisher import PermanentPublishError, TransientPublishError, format_digest_html
 from .state import DigestStateStore
 
-_VN_TZ = timezone(timedelta(hours=7))
-
-
-def _vn_today_str() -> str:
-    return datetime.now(_VN_TZ).strftime("%Y-%m-%d")
+MIN_DIGEST_INTERVAL_MINUTES = 45
+MAX_CANDIDATES_PER_RUN = 3
 
 
 def run_digest(
     settings: Settings,
     *,
-    fetch_fn: Callable[[set[str]], list[DigestItem]],
+    fetch_fn: Callable[[set[str], dict[str, str]], tuple[list[DigestItem], dict[str, str]]],
+    page_fetch_fn: Callable[[DigestItem], ProductPageContext],
     llm,
     publisher,
     store: DigestStateStore,
     dry_run: bool = False,
     force: bool = False,
-    today_str: str | None = None,
+    now: datetime | None = None,
 ) -> dict:
-    """Collect AI product & Vibe Coding ideas, summarize into 1 post, and publish."""
-    date_str = today_str or _vn_today_str()
+    """Pick one live Vibe-Coded product, enrich from its landing page, and publish."""
+    current = now or datetime.now(UTC)
+    checked_at = current.astimezone(UTC).replace(microsecond=0).isoformat()
     state = store.load()
 
     summary: dict = {
         "dry_run": dry_run,
-        "date": date_str,
+        "checked_at": checked_at,
         "candidates": 0,
+        "tried": 0,
         "published": False,
+        "selected_url": "",
         "skipped_reason": "",
         "model": "",
         "halted": False,
         "halt_reason": "",
     }
 
-    if not force and not dry_run and state.last_digest_date == date_str:
-        summary["skipped_reason"] = "ALREADY_PUBLISHED_TODAY"
+    if not force and not dry_run and store.is_too_soon(
+        state, now=current, min_interval_minutes=MIN_DIGEST_INTERVAL_MINUTES
+    ):
+        summary["skipped_reason"] = "TOO_SOON"
         return summary
 
-    candidates = fetch_fn(set(state.seen_urls))
+    candidates, new_resolved = fetch_fn(set(state.seen_urls), dict(state.resolved_detail_urls))
     summary["candidates"] = len(candidates)
     if not candidates:
+        if not dry_run and new_resolved:
+            store.record_run(state, resolved_details=new_resolved)
+            store.save(state)
         summary["skipped_reason"] = "NO_NEW_CANDIDATES"
         return summary
 
-    try:
-        result, model_used = llm.summarize_digest(candidates)
-    except (TransientLLMError, ContentLLMError) as exc:
-        summary["halted"] = True
-        summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
-        print(f"[digest] halted: {summary['halt_reason']}", file=sys.stderr, flush=True)
-        return summary
+    rejected_urls: list[str] = []
 
-    summary["model"] = model_used
-    if not result.keep:
-        summary["skipped_reason"] = "FILTERED_OUT"
-        if not dry_run:
-            store.record_run(state, date_str=date_str, new_urls=[c.url for c in candidates])
+    def _checkpoint_partial() -> None:
+        if not dry_run and (rejected_urls or new_resolved):
+            store.record_run(state, rejected_urls=rejected_urls, resolved_details=new_resolved)
             store.save(state)
+
+    for candidate in candidates[:MAX_CANDIDATES_PER_RUN]:
+        summary["tried"] += 1
+        page = page_fetch_fn(candidate)
+        if page.status == "dead":
+            rejected_urls.append(candidate.url)
+            continue
+        if page.status == "transient_error":
+            continue
+
+        try:
+            result, model_used = llm.summarize_digest(candidate, page)
+        except (TransientLLMError, ContentLLMError) as exc:
+            _checkpoint_partial()
+            summary["halted"] = True
+            summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
+            print(f"[digest] halted: {summary['halt_reason']}", file=sys.stderr, flush=True)
+            return summary
+
+        if not result.keep:
+            rejected_urls.append(candidate.url)
+            continue
+
+        html_text = format_digest_html(
+            result,
+            include_source_link=settings.include_source_link,
+            target_channel_id=settings.target_channel_id,
+            channel_tag=settings.channel_tag,
+        )
+
+        if dry_run:
+            summary["preview_title"] = result.title_vi
+            summary["preview_html_len"] = len(html_text)
+        else:
+            try:
+                publisher.publish_html(html_text)
+            except (TransientPublishError, PermanentPublishError) as exc:
+                _checkpoint_partial()
+                summary["halted"] = True
+                summary["halt_reason"] = f"{type(exc).__name__}: {exc}"[:400]
+                print(f"[digest] halted: {summary['halt_reason']}", file=sys.stderr, flush=True)
+                return summary
+            store.record_run(
+                state,
+                published_url=candidate.url,
+                rejected_urls=rejected_urls,
+                resolved_details=new_resolved,
+                published_at=utc_now_iso() if now is None else checked_at,
+            )
+            store.save(state)
+
+        summary["model"] = model_used
+        summary["selected_url"] = candidate.url
+        summary["published"] = True
         return summary
 
-    html_text = format_digest_html(
-        result,
-        include_source_link=settings.include_source_link,
-        target_channel_id=settings.target_channel_id,
-        channel_tag=settings.channel_tag,
-    )
-    if dry_run:
-        summary["preview_title"] = result.title_vi
-        summary["preview_html_len"] = len(html_text)
-    else:
-        publisher.publish_html(html_text)
-        store.record_run(state, date_str=date_str, new_urls=[c.url for c in candidates])
-        store.save(state)
-
-    summary["published"] = True
+    _checkpoint_partial()
+    summary["skipped_reason"] = "FILTERED_OUT"
     return summary

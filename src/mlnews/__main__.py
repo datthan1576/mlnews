@@ -10,7 +10,7 @@ import httpx
 
 from .config import Settings
 from .digest import run_digest
-from .digest_sources import collect_digest_candidates
+from .digest_sources import collect_digest_candidates, fetch_product_page_context
 from .llm import LLMHub
 from .pipeline import run_pipeline
 from .publisher import TelegramPublisher
@@ -40,10 +40,14 @@ def build_parser() -> argparse.ArgumentParser:
 def build_digest_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mlnews digest",
-        description="Curate daily AI product & Vibe Coding ideas into one Telegram digest post.",
+        description="Spotlight one live Vibe-Coded product per hour to Telegram.",
     )
     parser.add_argument("--dry-run", action="store_true", help="Do not publish or update digest_state.json")
-    parser.add_argument("--force", action="store_true", help="Run even if already published today")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Run even if posted within the last 45 minutes",
+    )
     return parser
 
 
@@ -77,11 +81,17 @@ def main(argv: list[str] | None = None) -> int:
             publisher = TelegramPublisher(settings, client)
             summary = run_digest(
                 settings,
-                fetch_fn=lambda seen: collect_digest_candidates(
+                fetch_fn=lambda seen, cache: collect_digest_candidates(
                     client,
                     rss_feeds=settings.digest_rss_feeds,
                     seen_urls=seen,
+                    resolved_cache=cache,
                     timeout=settings.request_timeout,
+                ),
+                page_fetch_fn=lambda item: fetch_product_page_context(
+                    client,
+                    item,
+                    timeout=min(15.0, settings.request_timeout),
                 ),
                 llm=llm,
                 publisher=publisher,

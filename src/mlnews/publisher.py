@@ -284,9 +284,9 @@ def format_digest_html(
     target_channel_id: str = "",
     channel_tag: str = "",
 ) -> str:
-    """Format a daily AI Product & Vibe Coding digest as safe Telegram HTML."""
+    """Format a live Vibe-Coded product spotlight post as safe Telegram HTML."""
     clean_title = _prepare_title(
-        result.title_vi, category="", source_channel="", default_emoji="💡"
+        result.title_vi, category="", source_channel="", default_emoji="🚀"
     )
     title = html.escape(clean_title, quote=False)
     body = _markdown_to_telegram_html(result.body_vi.strip())

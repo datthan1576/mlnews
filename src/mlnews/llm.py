@@ -12,7 +12,7 @@ import httpx
 from pydantic import ValidationError
 
 from .config import Settings
-from .models import LLMResult, SourcePost
+from .models import DigestItem, LLMResult, ProductPageContext, SourcePost
 
 GEMINI_CHAT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
@@ -71,27 +71,36 @@ Return ONLY valid JSON matching this exact schema (no extra commentary):
   "body_vi": "Vietnamese body or empty string if keep=false"
 }"""
 
-_DIGEST_PROMPT = """You are an AI product & Vibe Coding curator writing a single daily digest post
-for a Vietnamese AI/ML builder & indie-maker audience on Telegram.
+_DIGEST_PROMPT = """You are a Vietnamese AI product analyst spotlighting ONE live, real-world product
+built with AI or Vibe Coding (SaaS, web app, mobile app, or end-user tool) per post.
 
-Given a JSON list of recent candidate items (from Show HN, GitHub, AI/Vibe Coding feeds):
-1. Select the TOP 4 to 6 most practical, creative AI product ideas, indie launches,
-   or Vibe Coding tools/workflows (skip generic politics or unrelated fluff).
-   If none are relevant, return `keep: false`.
-2. Write ONE cohesive Vietnamese digest (`title_vi` + `body_vi`) under 3200 characters total:
-   - `title_vi`: short headline like "Tổng hợp ý tưởng AI & Vibe Coding hôm nay" (no emoji).
-   - `body_vi`: numbered list (`1.`, `2.`, ...) where each item concisely covers:
-     * **Tên sản phẩm / Ý tưởng** — Vấn đề giải quyết & điểm sáng tạo
-     * Cách làm / Stack (model, agent, framework, Vibe Coding tool) + link `[Xem chi tiết](url)`
+Given JSON for a single candidate product (including `title`, `url`, `source`, `summary`,
+`tool_hint`, and optional `page_title`, `page_description`, `page_excerpt` fetched from its site):
+1. First verify whether this is a REAL, LIVE PRODUCT for end-users or businesses:
+   - Return `keep: false` immediately if it is primarily an open-source code repository/script,
+     developer library/template/boilerplate, CLI-only coding tool, blog post, news article,
+     or an empty/spam page with no clear product value.
+   - Return `keep: true` if it is a concrete, live software product / app / SaaS idea.
+2. When `keep: true`, write ONE detailed Vietnamese spotlight (`title_vi` + `body_vi`) under 3200 chars:
+   - `title_vi`: Product name + concise core value proposition in Vietnamese (no leading emoji).
+   - `body_vi`: Structure clearly with Markdown bold section headers using facts from the input
+     (do NOT invent features, pricing, or metrics not grounded in the input):
+     * **Bài toán & Đối tượng:** What pain point it solves and who uses it.
+     * **Tính năng & Cách hoạt động:** Key workflows/features from the landing page or showcase.
+     * **Góc độ Vibe Coding & Mô hình giá trị:** Builder/tool used (`tool_hint` if provided) or MVP
+       feasibility + how it creates/captures value.
+     * **Gợi ý cho builder Việt Nam:** How Vietnamese makers can learn from, localize, or adapt
+       this niche product idea.
+     * Link at the end: `[Trải nghiệm tại đây](url)` preserving the exact input `url`.
    - Write strictly in proper Vietnamese WITH FULL DIACRITICS (tiếng Việt có dấu đầy đủ).
      NEVER output unaccented Vietnamese (không dấu).
-   - Keep standard English AI/ML terms (LLM, Agent, MCP, RAG, Vibe Coding, Cursor...).
-   - Preserve exact URLs from the input items. Do NOT leave any non-Latin characters.
+   - Keep standard English product/AI terms (SaaS, MVP, AI Agent, Vibe Coding, Lovable, Bolt, Cursor).
+   - Do NOT leave any disallowed non-Latin characters (Cyrillic, CJK, Hangul).
    - Set `category` to `#VibeCoding`.
 
 Return ONLY valid JSON matching:
-{{"keep": true, "reason": "short Vietnamese summary", "category": "#VibeCoding",
-  "title_vi": "...", "body_vi": "..."}}"""
+{"keep": true, "reason": "short Vietnamese summary", "category": "#VibeCoding",
+  "title_vi": "...", "body_vi": "..."}"""
 
 _CONDENSE_PROMPT = """You are editing a Vietnamese AI/ML Telegram post
 so it fits inside a single photo caption.
@@ -459,12 +468,23 @@ class LLMHub:
         )
         return self._run_with_fallback(_CONDENSE_PROMPT.format(max_chars=max_chars), user_payload)
 
-    def summarize_digest(self, items: list) -> tuple[LLMResult, str]:
-        """Curate and summarize candidate AI product/Vibe Coding items into one digest."""
-        user_payload = json.dumps(
-            [item.model_dump() for item in items],
-            ensure_ascii=False,
-        )
+    def summarize_digest(
+        self,
+        item: DigestItem,
+        page: ProductPageContext | None = None,
+    ) -> tuple[LLMResult, str]:
+        """Evaluate and write a deep-dive Vietnamese spotlight for one live product."""
+        payload = item.model_dump()
+        if page is not None:
+            payload.update(
+                {
+                    "page_status": page.status,
+                    "page_title": page.page_title,
+                    "page_description": page.page_description,
+                    "page_excerpt": page.page_excerpt,
+                }
+            )
+        user_payload = json.dumps(payload, ensure_ascii=False)
         return self._run_with_fallback(_DIGEST_PROMPT, user_payload)
 
 

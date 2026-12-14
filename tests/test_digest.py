@@ -370,17 +370,23 @@ def test_fetch_product_page_context_handles_rich_spa_dead_and_transient():
 
 
 def test_llm_summarize_digest_and_format_digest_html():
+    import json
+
     import httpx
 
     from mlnews.llm import LLMHub
     from mlnews.publisher import TelegramPublisher, format_digest_html
 
+    captured_payloads: list[str] = []
+
     def handler(request: httpx.Request) -> httpx.Response:
+        captured_payloads.append(request.content.decode("utf-8"))
         payload = (
             '{"keep": true, "reason": "ok", "category": "#VibeCoding", '
-            '"title_vi": "Tổng hợp ý tưởng AI & Vibe Coding (11/12)", '
-            '"body_vi": "1. **VibeDB** — Tạo schema Postgres bằng prompt. '
-            '[Xem chi tiết](https://vibedb.example)"}'
+            '"title_vi": "Prilo AI — Cổng onboarding khách hàng tự động", '
+            '"body_vi": "**Bài toán & Đối tượng:** Giúp agency onboarding khách hàng gọn.\\n\\n'
+            '**Tính năng & Cách hoạt động:** Checklist tự động và thu thập file.\\n\\n'
+            '[Trải nghiệm tại đây](https://prilo.example/)"}'
         )
         return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
 
@@ -389,16 +395,35 @@ def test_llm_summarize_digest_and_format_digest_html():
         gemini_models=["gemini-3.8-flash"],
         target_channel_id="@AIVN_NEWS",
     )
-    items = [DigestItem(title="VibeDB", url="https://vibedb.example", source="Hacker News", score=85)]
+    item = DigestItem(
+        title="Prilo",
+        url="https://prilo.example/",
+        source="Made with Bolt",
+        summary="Client onboarding portal built with Bolt.",
+        score=60,
+        tool_hint="Bolt",
+    )
+    page = ProductPageContext(
+        status="ok",
+        page_title="Prilo AI - Client Portals",
+        page_description="Client onboarding portals.",
+        page_excerpt="Create branded onboarding checklists and collect client files automatically.",
+    )
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
-        res, model = LLMHub(settings, client).summarize_digest(items)
+        res, model = LLMHub(settings, client).summarize_digest(item, page)
 
     assert model == "gemini:gemini-3.8-flash"
+    req_json = json.loads(captured_payloads[0])
+    user_msg = req_json["messages"][-1]["content"]
+    assert "Client onboarding portals." in user_msg
+    assert "Create branded onboarding checklists" in user_msg
+    assert "Bolt" in user_msg
+
     html_out = format_digest_html(res, target_channel_id="@AIVN_NEWS", channel_tag="")
-    assert "<b>💡 Tổng hợp ý tưởng AI &amp; Vibe Coding (11/12)</b>" in html_out
-    assert "<b>VibeDB</b>" in html_out
-    assert '<a href="https://vibedb.example">Xem chi tiết</a>' in html_out
+    assert "<b>🚀 Prilo AI — Cổng onboarding khách hàng tự động</b>" in html_out
+    assert "<b>Bài toán &amp; Đối tượng:</b>" in html_out
+    assert '<a href="https://prilo.example/">Trải nghiệm tại đây</a>' in html_out
     assert "#VibeCoding" in html_out
     assert 'Nguồn: <a href="https://t.me/AIVN_NEWS">@AIVN_NEWS</a>' in html_out
 
@@ -414,104 +439,227 @@ def test_llm_summarize_digest_and_format_digest_html():
     assert len(sent) == 1 and sent[0].endswith("/sendMessage")
 
 
-def test_run_digest_respects_same_day_guard_force_and_dry_run(tmp_path: Path):
+def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path: Path):
     from mlnews.digest import run_digest
+    from mlnews.llm import TransientLLMError
     from mlnews.models import LLMResult
+    from mlnews.publisher import TransientPublishError
 
     store = DigestStateStore(tmp_path / "digest_state.json")
-    items = [DigestItem(title="VibeDB", url="https://vibedb.example", source="Hacker News", score=85)]
+    c1 = DigestItem(
+        title="DeadApp", url="https://dead.example", source="Made with Lovable", tool_hint="Lovable"
+    )
+    c2 = DigestItem(title="OssRepo", url="https://oss.example", source="Show HN")
+    c3 = DigestItem(title="RealApp", url="https://real.example", source="Made with Bolt", tool_hint="Bolt")
+    c4 = DigestItem(title="NextHour", url="https://next.example", source="VibeCodedApps")
 
     class FakeDigestLLM:
         def __init__(self):
-            self.calls = 0
+            self.calls: list[str] = []
+            self.fail_on: str | None = None
 
-        def summarize_digest(self, candidates):
-            self.calls += 1
+        def summarize_digest(self, candidate: DigestItem, page: ProductPageContext | None = None):
+            self.calls.append(candidate.url)
+            if self.fail_on and candidate.url == self.fail_on:
+                raise TransientLLMError("rate limit")
+            if candidate.url == "https://oss.example":
+                return LLMResult(keep=False, reason="open source script"), "gemini:gemini-3.8-flash"
             return (
                 LLMResult(
                     keep=True,
                     reason="ok",
                     category="#VibeCoding",
-                    title_vi="Ý tưởng AI ngày 11/12",
-                    body_vi="1. **VibeDB** — Công cụ AI mới.",
+                    title_vi=f"{candidate.title} — Công cụ AI chạy thật",
+                    body_vi=f"**Chi tiết:** Phân tích sâu. [Trải nghiệm tại đây]({candidate.url})",
                 ),
                 "gemini:gemini-3.8-flash",
             )
 
     class FakePub:
         def __init__(self):
-            self.messages = []
+            self.messages: list[str] = []
+            self.fail_next = False
 
-        def publish_html(self, html_text):
+        def publish_html(self, html_text: str):
+            if self.fail_next:
+                self.fail_next = False
+                raise TransientPublishError("tg 429")
             self.messages.append(html_text)
+
+    def page_fetch(item: DigestItem) -> ProductPageContext:
+        if item.url == "https://dead.example":
+            return ProductPageContext(status="dead")
+        return ProductPageContext(
+            status="ok", page_title=item.title, page_excerpt="Full landing copy here." * 5
+        )
 
     llm = FakeDigestLLM()
     pub = FakePub()
+    base_time = datetime(2026, 12, 14, 8, 0, tzinfo=UTC)
+    details_batch = {"https://madewithbolt.com/projects/real": "https://real.example"}
 
-    # Dry-run does not publish or mutate state
+    # Dry-run previews 1st valid item without publishing or mutating state
     dry_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen: items,
+        fetch_fn=lambda seen, cache: ([c1, c2, c3, c4], details_batch),
+        page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
         store=store,
         dry_run=True,
-        today_str="2026-12-11",
+        now=base_time,
     )
     assert dry_summary["published"] is True
+    assert dry_summary["selected_url"] == "https://real.example"
     assert pub.messages == []
-    assert store.load().last_digest_date == ""
+    assert store.load().last_digest_at == ""
+    assert store.load().seen_urls == []
 
-    # Real run publishes and records date + seen_urls
+    # Real run skips c1 (dead) and c2 (keep=False), publishes c3, and leaves c4 unmarked!
     live_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen: items,
+        fetch_fn=lambda seen, cache: ([c1, c2, c3, c4], details_batch),
+        page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
         store=store,
         dry_run=False,
-        today_str="2026-12-11",
+        now=base_time,
     )
     assert live_summary["published"] is True
+    assert live_summary["selected_url"] == "https://real.example"
     assert len(pub.messages) == 1
     st = store.load()
-    assert st.last_digest_date == "2026-12-11"
-    assert st.seen_urls == ["https://vibedb.example"]
+    assert st.last_digest_at != ""
+    assert st.seen_urls == ["https://dead.example", "https://oss.example", "https://real.example"]
+    assert "https://next.example" not in st.seen_urls
+    assert st.resolved_detail_urls == details_batch
 
-    # Same-day second run without force skips immediately with 0 LLM calls
-    calls_before = llm.calls
-    skip_summary = run_digest(
+    # Re-run within 45 min without force skips immediately with 0 LLM calls
+    calls_before = len(llm.calls)
+    too_soon = run_digest(
         Settings(),
-        fetch_fn=lambda seen: items,
+        fetch_fn=lambda seen, cache: ([c4], {}),
+        page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
         store=store,
         dry_run=False,
         force=False,
-        today_str="2026-12-11",
+        now=base_time + timedelta(minutes=20),
     )
-    assert skip_summary["skipped_reason"] == "ALREADY_PUBLISHED_TODAY"
-    assert llm.calls == calls_before
+    assert too_soon["skipped_reason"] == "TOO_SOON"
+    assert len(llm.calls) == calls_before
 
-    # Same-day run with force=True executes again
-    force_summary = run_digest(
+    # Mid-run halt on LLM/publish error saves prior rejected c1_new & detail cache, NOT failing c5!
+    store2 = DigestStateStore(tmp_path / "digest_state2.json")
+    c5 = DigestItem(title="FailItem", url="https://fail-llm.example", source="Made with Lovable")
+    llm.fail_on = "https://fail-llm.example"
+    halt_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen: items,
+        fetch_fn=lambda seen, cache: ([c1, c5], {"https://dir.example/1": "https://fail-llm.example"}),
+        page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
-        store=store,
+        store=store2,
+        dry_run=False,
+        now=base_time,
+    )
+    assert halt_summary["halted"] is True
+    st2 = store2.load()
+    assert st2.last_digest_at == ""
+    assert st2.seen_urls == ["https://dead.example"]
+    assert "https://fail-llm.example" not in st2.seen_urls
+    assert st2.resolved_detail_urls == {"https://dir.example/1": "https://fail-llm.example"}
+
+    # Publish error also halts without marking the chosen URL as seen or updating last_digest_at
+    llm.fail_on = None
+    pub.fail_next = True
+    pub_halt = run_digest(
+        Settings(),
+        fetch_fn=lambda seen, cache: ([c5], {}),
+        page_fetch_fn=page_fetch,
+        llm=llm,
+        publisher=pub,
+        store=store2,
         dry_run=False,
         force=True,
-        today_str="2026-12-11",
+        now=base_time + timedelta(hours=1),
     )
-    assert force_summary["published"] is True
-    assert llm.calls == calls_before + 1
+    assert pub_halt["halted"] is True
+    assert "https://fail-llm.example" not in store2.load().seen_urls
+    assert store2.load().last_digest_at == ""
+
+    # All 3 candidates rejected -> FILTERED_OUT, seen updated, last_digest_at untouched
+    store3 = DigestStateStore(tmp_path / "digest_state3.json")
+    filtered = run_digest(
+        Settings(),
+        fetch_fn=lambda seen, cache: ([c1, c2], {}),
+        page_fetch_fn=page_fetch,
+        llm=llm,
+        publisher=pub,
+        store=store3,
+        dry_run=False,
+        now=base_time,
+    )
+    assert filtered["skipped_reason"] == "FILTERED_OUT"
+    assert store3.load().seen_urls == ["https://dead.example", "https://oss.example"]
+    assert store3.load().last_digest_at == ""
 
 
-def test_cli_digest_requires_llm_key_and_supports_dry_run_flag(monkeypatch):
+def test_cli_digest_requires_llm_key_and_supports_dry_run_flag(monkeypatch, tmp_path: Path):
+    import httpx
+
     from mlnews.__main__ import main
 
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert main(["digest", "--dry-run"]) == 2
+
+    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+    monkeypatch.setenv("DIGEST_STATE_PATH", str(tmp_path / "digest_state.json"))
+
+    def mock_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if "vibecodedapps.dev/apps.json" in u:
+            return httpx.Response(
+                200,
+                json={
+                    "apps": [
+                        {
+                            "name": "CapyApp",
+                            "url": "https://capy.example/",
+                            "description": "A cozy AI scheduler for creative indie teams.",
+                            "link_status": "live",
+                        }
+                    ]
+                },
+            )
+        if "capy.example" in u:
+            return httpx.Response(
+                200,
+                text="<html><head><title>CapyApp</title></head><body><main>"
+                + ("CapyApp schedules creative workflows automatically. " * 4)
+                + "</main></body></html>",
+                headers={"Content-Type": "text/html"},
+            )
+        if "generativelanguage.googleapis.com" in u:
+            payload = (
+                '{"keep": true, "reason": "ok", "category": "#VibeCoding", '
+                '"title_vi": "CapyApp — Lịch làm việc thông minh", '
+                '"body_vi": "**Tính năng:** Lên lịch tự động. [Trải nghiệm tại đây](https://capy.example/)"}'
+            )
+            return httpx.Response(
+                200,
+                json={"choices": [{"message": {"content": payload}}]},
+            )
+        return httpx.Response(200, json={"hits": []})
+
+    orig_client = httpx.Client
+    monkeypatch.setattr(
+        httpx,
+        "Client",
+        lambda *a, **kw: orig_client(transport=httpx.MockTransport(mock_handler)),
+    )
+    assert main(["digest", "--dry-run"]) == 0
