@@ -1,8 +1,102 @@
 {
-  "last_digest_at": "",
+  "last_digest_at": "2026-12-14T08:21:00+00:00",
   "last_digest_date": "",
-  "updated_at": "",
-  "seen_urls": [],
-  "resolved_detail_urls": {},
-  "resolved_detail_meta": {}
+  "updated_at": "2026-12-14T08:21:00+00:00",
+  "seen_urls": [
+    "https://apex-math-play.lovable.app/"
+  ],
+  "resolved_detail_urls": {
+    "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
+    "https://madewithlovable.com/projects/exalune": "https://exalune.fr",
+    "https://madewithlovable.com/projects/vibe-coded-it": "https://vibecodedit.com/",
+    "https://madewithlovable.com/projects/blackwork-tattoo": "https://marceloscaranari.lovable.app/",
+    "https://madewithlovable.com/projects/villa-felicidade": "https://villafelicidade.com/",
+    "https://madewithlovable.com/projects/mexican-gypsys-house-of-oddities-la-casa-de-monerias": "https://mexicangypsy.com/",
+    "https://madewithbolt.com/projects/thank-you-very-much": "https://glittery-blini-4413ef.netlify.app/",
+    "https://madewithbolt.com/projects/love-letter": "https://bright-fairy-d9ba10.netlify.app/",
+    "https://madewithbolt.com/projects/sovereign": "https://sell-me-this-pen.netlify.app/",
+    "https://madewithbolt.com/projects/prilo": "https://prilo.ai/",
+    "https://madewithbolt.com/projects/mynextchore": "https://mynextchore.com/",
+    "https://madewithbolt.com/projects/edenpm": "https://eden.pm/",
+    "https://vibblelaunch.com/app/morse-code-translator-text-to-morse-morse-to-text": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/free-excel-financial-model-templates---finamodel": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/dot-symbol-copy-and-paste-dot-text-symbols": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/binary-translator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/invisible-text": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/experi": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+  },
+  "resolved_detail_meta": {
+    "https://madewithlovable.com/projects/apex-maths": {
+      "title": "Apex Maths",
+      "summary": "Apex Maths is a free online maths toolkit with calculators, solvers, graphing, and learning tools built with Lovable for easy math problem solving and"
+    },
+    "https://madewithlovable.com/projects/exalune": {
+      "title": "Exalune",
+      "summary": "Exalune is a French app built with Lovable that supports people through breakups with guided journaling, comforting content, and a premium experience."
+    },
+    "https://madewithlovable.com/projects/vibe-coded-it": {
+      "title": "Vibe Coded It",
+      "summary": "Vibe Coded It lets you launch your vibe coded startup in under a minute and join a community of 4,317 apps. Built with Lovable and integrated with Supabase."
+    },
+    "https://madewithlovable.com/projects/blackwork-tattoo": {
+      "title": "Blackwork Tattoo",
+      "summary": "Blackwork Tattoo is a portfolio website for Marcelo Scaranari, a geometric and blackwork tattoo artist, built with Lovable."
+    },
+    "https://madewithlovable.com/projects/villa-felicidade": {
+      "title": "Villa Felicidade",
+      "summary": "Villa Felicidade is a website showcasing a luxury villa for sale on Madeira Island, Portugal, built with Lovable for a seamless and elegant presentation."
+    },
+    "https://madewithlovable.com/projects/mexican-gypsys-house-of-oddities-la-casa-de-monerias": {
+      "title": "Mexican Gypsy's House of Oddities™ (La Casa de Monerías)",
+      "summary": "Mexican Gypsy's House of Oddities offers a bilingual digital sanctuary with interactive oracles, audio soundscapes, and personalized keepsakes, built with"
+    },
+    "https://madewithbolt.com/projects/thank-you-very-much": {
+      "title": "Thank you very much |",
+      "summary": "Live web product built with Bolt: Thank you very much | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/love-letter": {
+      "title": "Love letter |",
+      "summary": "Live web product built with Bolt: Love letter | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/sovereign": {
+      "title": "Sovereign |",
+      "summary": "Live web product built with Bolt: Sovereign | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/prilo": {
+      "title": "Prilo |",
+      "summary": "Live web product built with Bolt: Prilo | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/mynextchore": {
+      "title": "mynextchore |",
+      "summary": "Live web product built with Bolt: mynextchore | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/edenpm": {
+      "title": "eden.pm |",
+      "summary": "Live web product built with Bolt: eden.pm | (via Made with Bolt)."
+    },
+    "https://vibblelaunch.com/app/morse-code-translator-text-to-morse-morse-to-text": {
+      "title": "Morse Code Translator",
+      "summary": "Explore Morse Code Translator – Text to Morse & Morse to Text, a Education app by Jaden. See trust signals, screenshots, launch details, and maker..."
+    },
+    "https://vibblelaunch.com/app/free-excel-financial-model-templates---finamodel": {
+      "title": "Free Excel Financial Model Templates",
+      "summary": "Explore Free Excel Financial Model Templates - Finamodel, a Finance app by Alex Tapio. See trust signals, screenshots, launch details, and maker..."
+    },
+    "https://vibblelaunch.com/app/dot-symbol-copy-and-paste-dot-text-symbols": {
+      "title": "Dot Symbol (•) Copy and Paste",
+      "summary": "Explore Dot Symbol (•) Copy and Paste – Dot Text Symbols, a Developer Tools app by Jaden. See trust signals, screenshots, launch details, and maker..."
+    },
+    "https://vibblelaunch.com/app/binary-translator": {
+      "title": "Binary Translator",
+      "summary": "Explore Binary Translator, a Developer Tools app by Jaden. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/invisible-text": {
+      "title": "Invisible Text",
+      "summary": "Explore Invisible Text, a Utilities app by Jaden. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/experi": {
+      "title": "Experi — UK Invoicing for Freelancers & Small Businesses",
+      "summary": "Explore Experi for UK invoices, quotes, client records and payment follow-up. Compare the Free starter and Pro context before visiting the product."
+    }
+  }
 }
