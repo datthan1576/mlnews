@@ -1,8 +1,8 @@
-name: Daily AI Ideas Digest
+name: Hourly Vibe Coding Product Spotlight
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       force:
-        description: 'Force run even if already published today'
+        description: 'Force run even if posted within the last 45 minutes'
         type: boolean
         default: true
 
@@ -39,7 +39,7 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install --no-deps .
 
-      - name: Run Daily AI Ideas Digest
+      - name: Run Hourly Vibe Coding Product Spotlight
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
