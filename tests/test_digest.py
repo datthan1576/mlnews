@@ -60,48 +60,92 @@ def test_digest_settings_and_state_store_roundtrip_caps_and_interval(monkeypatch
     assert ctx.status == "ok"
 
 
-def test_digest_sources_parses_hn_github_rss_atom_and_survives_partial_failure():
+def test_is_product_url_and_digest_sources_live_vibe_products_round_robin():
     import httpx
 
-    from mlnews.digest_sources import collect_digest_candidates
+    from mlnews.digest_sources import collect_digest_candidates, is_product_url
 
-    rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
-    <rss version="2.0"><channel><title>Ben</title>
-      <item>
-        <title>Vibe Coding Agent Builder</title>
-        <link>https://example.com/rss-1</link>
-        <pubDate>Fri, 11 Dec 2026 07:00:00 GMT</pubDate>
-        <description>&lt;p&gt;Build apps with &lt;b&gt;Claude&lt;/b&gt; fast.&lt;/p&gt;</description>
-      </item>
-      <item>
-        <title>Already Seen Item</title>
-        <link>https://example.com/seen</link>
-      </item>
-    </channel></rss>"""
+    assert is_product_url("https://prilo.ai/") is True
+    assert is_product_url("https://github.com/acme/repo") is False
+    assert is_product_url("https://gitlab.com/acme/repo") is False
+    assert is_product_url("https://npmjs.com/package/foo") is False
+    assert is_product_url("https://pypi.org/project/bar") is False
+    assert is_product_url("https://news.ycombinator.com/item?id=1") is False
 
-    atom_xml = """<?xml version="1.0" encoding="utf-8"?>
-    <feed xmlns="http://www.w3.org/2005/Atom">
-      <entry>
-        <title>Simon MCP Tooling</title>
-        <link rel="alternate" href="https://example.com/atom-1"/>
-        <updated>2026-12-11T06:00:00Z</updated>
-        <summary>Lightweight MCP CLI built in Python.</summary>
-      </entry>
-    </feed>"""
+    apps_json = {
+        "apps": [
+            {
+                "name": "Capybara Delivery",
+                "url": "https://capybara.example",
+                "description": "Cozy delivery game built with Claude Code.",
+                "category": "games",
+                "link_status": "live",
+            },
+            {
+                "name": "OSS Script",
+                "url": "https://github.com/jimlawruk/aldi-prices",
+                "description": "Open source scraper.",
+                "link_status": "live",
+            },
+            {
+                "name": "Dead App",
+                "url": "https://dead-app.example",
+                "description": "Offline app.",
+                "link_status": "dead",
+            },
+        ]
+    }
+
+    lovable_list = """<html><body>
+      <a href="/projects/lov-fresh">Lov Fresh</a>
+      <a href="/projects/lov-cached">Lov Cached</a>
+      <a href="/projects/lov-negative">Lov Neg</a>
+    </body></html>"""
+    lovable_detail_fresh = """<html><head>
+      <title>Lov Fresh | Made with Lovable</title>
+      <meta name="description" content="AI invoice tracker for freelancers built with Lovable.">
+    </head><body>
+      <a href="https://lovable.dev/?via=x">Built with Lovable</a>
+      <a href="https://lovfresh.example/">Visit website</a>
+    </body></html>"""
+
+    bolt_list = """<html><body>
+      <a href="/projects/prilo">Prilo</a>
+    </body></html>"""
+    bolt_detail = """<html><head>
+      <title>Prilo | Made with Bolt</title>
+      <meta name="description" content="Automated client onboarding portal made with Bolt.">
+    </head><body>
+      <a href="https://prilo.example/">Visit website</a>
+    </body></html>"""
+
+    vibble_detail = """<html><head>
+      <title>Experi - VibbleLaunch</title>
+      <meta name="description" content="Interactive experiment planner built with v0.">
+    </head><body>
+      <a href="https://experi.example/">Launch App</a>
+    </body></html>"""
 
     hn_json = {
         "hits": [
             {
                 "objectID": "999",
-                "title": "Show HN: VibeDB – Prompt to Postgres",
-                "url": "https://vibedb.example",
+                "title": "Show HN: ShootSaaS – AI photo studio",
+                "url": "https://shootsaas.example",
                 "points": 85,
                 "created_at": "2026-12-11T05:00:00Z",
-                "story_text": "Generate schemas via AI.",
+                "story_text": "Built with Cursor and Claude for ecommerce sellers.",
+            },
+            {
+                "objectID": "997",
+                "title": "Show HN: OpenSourceCLI",
+                "url": "https://github.com/acme/cli",
+                "points": 120,
+                "created_at": "2026-12-11T05:00:00Z",
             },
             {
                 "objectID": "998",
-                "title": "Low score item",
+                "title": "Show HN: Low score",
                 "url": "https://low.example",
                 "points": 3,
                 "created_at": "2026-12-11T05:00:00Z",
@@ -109,50 +153,100 @@ def test_digest_sources_parses_hn_github_rss_atom_and_survives_partial_failure()
         ]
     }
 
-    gh_json = {
-        "items": [
-            {
-                "full_name": "acme/vibe-kit",
-                "html_url": "https://github.com/acme/vibe-kit",
-                "description": "Starter kit for vibe coding agents",
-                "stargazers_count": 420,
-                "language": "TypeScript",
-                "created_at": "2026-12-10T10:00:00Z",
-            }
-        ]
-    }
+    rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel><title>ExtraFeed</title>
+      <item>
+        <title>Extra SaaS</title>
+        <link>https://extrasaas.example</link>
+        <description>Optional RSS SaaS product.</description>
+      </item>
+    </channel></rss>"""
+
+    fetched_urls: list[str] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         url = str(request.url)
+        fetched_urls.append(url)
+        if url == "https://vibecodedapps.dev/apps.json":
+            return httpx.Response(200, json=apps_json)
+        if url == "https://madewithlovable.com/projects":
+            return httpx.Response(200, text=lovable_list)
+        if url == "https://madewithlovable.com/projects/lov-fresh":
+            return httpx.Response(200, text=lovable_detail_fresh)
+        if url == "https://madewithbolt.com":
+            return httpx.Response(200, text=bolt_list)
+        if url == "https://madewithbolt.com/projects/prilo":
+            return httpx.Response(200, text=bolt_detail)
+        if url == "https://vibblelaunch.com/browse":
+            return httpx.Response(500)
         if "hn.algolia.com" in url:
             return httpx.Response(200, json=hn_json)
-        if "api.github.com" in url:
-            return httpx.Response(200, json=gh_json)
         if "broken.example" in url:
             return httpx.Response(500)
-        if "atom.example" in url:
-            return httpx.Response(200, text=atom_xml)
-        return httpx.Response(200, text=rss_xml)
+        if url == "https://ok.example/rss":
+            return httpx.Response(200, text=rss_xml)
+        if "lov-cached" in url or "lov-negative" in url:
+            raise AssertionError(f"Should not refetch cached detail URL: {url}")
+        return httpx.Response(404)
+
+    resolved_cache = {
+        "https://madewithlovable.com/projects/lov-cached": "https://lovcached.example",
+        "https://madewithlovable.com/projects/lov-negative": "",
+        "https://vibblelaunch.com/app/experi": "https://experi.example",
+    }
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
-        items = collect_digest_candidates(
+        items, new_resolved = collect_digest_candidates(
             client,
-            rss_feeds=[
-                "https://ok.example/rss",
-                "https://broken.example/rss",
-                "https://atom.example/feed",
-            ],
-            seen_urls={"https://example.com/seen"},
+            rss_feeds=["https://ok.example/rss", "https://broken.example/rss"],
+            seen_urls={"https://lovcached.example"},
+            resolved_cache=resolved_cache,
             limit=20,
         )
+        # Direct VibbleLaunch test when healthy
+        from mlnews.digest_sources import fetch_showcase_projects
 
-    urls = {item.url for item in items}
-    assert "https://vibedb.example" in urls
-    assert "https://github.com/acme/vibe-kit" in urls
-    assert "https://example.com/rss-1" in urls
-    assert "https://example.com/atom-1" in urls
-    assert "https://example.com/seen" not in urls
+        vibble_list = '<html><body><a href="/app/experi">Experi</a></body></html>'
+
+        def vibble_handler(request: httpx.Request) -> httpx.Response:
+            u = str(request.url)
+            if u == "https://vibblelaunch.com/browse":
+                return httpx.Response(200, text=vibble_list)
+            if u == "https://vibblelaunch.com/app/experi":
+                return httpx.Response(200, text=vibble_detail)
+            return httpx.Response(404)
+
+        with httpx.Client(transport=httpx.MockTransport(vibble_handler)) as c_vib:
+            vib_items, vib_resolved = fetch_showcase_projects(
+                c_vib,
+                list_url="https://vibblelaunch.com/browse",
+                detail_prefix="/app/",
+                source_name="VibbleLaunch",
+                tool_hint="VibbleLaunch",
+                resolved_cache={},
+            )
+
+    assert len(vib_items) == 1
+    assert vib_items[0].url == "https://experi.example/"
+    assert vib_resolved["https://vibblelaunch.com/app/experi"] == "https://experi.example/"
+
+    urls = [item.url for item in items]
+    # Round-robin Tier 1 (Lovable, Bolt, VibeCodedApps) before Show HN before RSS
+    assert "https://lovfresh.example/" in urls
+    assert "https://prilo.example/" in urls
+    assert "https://capybara.example" in urls
+    assert "https://shootsaas.example" in urls
+    assert "https://extrasaas.example" in urls
+    assert urls.index("https://capybara.example") < urls.index("https://shootsaas.example")
+    assert urls.index("https://shootsaas.example") < urls.index("https://extrasaas.example")
+    # Excluded / already seen / cached
+    assert "https://lovcached.example" not in urls
+    assert "https://github.com/jimlawruk/aldi-prices" not in urls
+    assert "https://github.com/acme/cli" not in urls
+    assert "https://dead-app.example" not in urls
     assert "https://low.example" not in urls
+    assert new_resolved["https://madewithlovable.com/projects/lov-fresh"] == "https://lovfresh.example/"
+    assert new_resolved["https://madewithbolt.com/projects/prilo"] == "https://prilo.example/"
 
 
 def test_llm_summarize_digest_and_format_digest_html():

@@ -1,11 +1,12 @@
-"""Multi-source fetcher (Hacker News, GitHub, RSS/Atom) for MLNews Daily Digest."""
+"""Multi-source live product fetcher for MLNews Hourly Vibe-Coded Product Spotlight."""
 
 from __future__ import annotations
 
+import itertools
 import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime, timedelta
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -13,8 +14,78 @@ from bs4 import BeautifulSoup
 from .models import DigestItem
 
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
-GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
-_HEADERS = {"User-Agent": "MLNews-Digest/2.0"}
+VIBECODEDAPPS_JSON_URL = "https://vibecodedapps.dev/apps.json"
+LOVABLE_LIST_URL = "https://madewithlovable.com/projects"
+BOLT_LIST_URL = "https://madewithbolt.com"
+VIBBLE_LIST_URL = "https://vibblelaunch.com/browse"
+
+_HEADERS = {"User-Agent": "MLNews-Spotlight/2.0 (https://t.me/AIVN_NEWS)"}
+
+_CODE_OR_BLOG_HOSTS = {
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "npmjs.com",
+    "pypi.org",
+    "arxiv.org",
+    "news.ycombinator.com",
+    "medium.com",
+    "substack.com",
+}
+
+_SHOWCASE_AND_SOCIAL_HOSTS = _CODE_OR_BLOG_HOSTS | {
+    "madewithlovable.com",
+    "madewithbolt.com",
+    "vibblelaunch.com",
+    "vibecodedapps.dev",
+    "lovable.dev",
+    "bolt.new",
+    "v0.dev",
+    "v0.app",
+    "replit.com",
+    "x.com",
+    "twitter.com",
+    "facebook.com",
+    "linkedin.com",
+    "instagram.com",
+    "youtube.com",
+    "youtu.be",
+    "discord.gg",
+    "discord.com",
+    "reddit.com",
+    "t.me",
+    "plausible.io",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "w3.org",
+    "schema.org",
+}
+
+
+def _host_matches(host: str, domain_set: set[str]) -> bool:
+    clean = host.lower().removeprefix("www.")
+    return any(clean == d or clean.endswith("." + d) for d in domain_set)
+
+
+def is_product_url(url: str) -> bool:
+    """Return True if URL points to HTTP(S) host other than OSS/code/blog aggregators."""
+    raw = url.strip()
+    if not raw:
+        return False
+    parsed = urlparse(raw)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    return not _host_matches(parsed.netloc, _CODE_OR_BLOG_HOSTS)
+
+
+def _is_external_product_link(url: str) -> bool:
+    raw = url.strip()
+    if not raw:
+        return False
+    parsed = urlparse(raw)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    return not _host_matches(parsed.netloc, _SHOWCASE_AND_SOCIAL_HOSTS)
 
 
 def _clean_html_summary(raw: str, max_len: int = 400) -> str:
@@ -53,32 +124,192 @@ def _atom_link(entry: ET.Element) -> str:
     return fallback
 
 
+def _extract_meta_description(soup: BeautifulSoup) -> str:
+    for attrs in ({"name": "description"}, {"property": "og:description"}):
+        tag = soup.find("meta", attrs=attrs)
+        if tag and tag.get("content"):
+            text = re.sub(r"\s+", " ", str(tag["content"])).strip()
+            if text:
+                return text[:400]
+    return ""
+
+
+def _extract_detail_product_url(soup: BeautifulSoup) -> str:
+    """Pick the primary outbound product link from a showcase detail page."""
+    fallback = ""
+    for anchor in soup.find_all("a", href=True):
+        href = str(anchor["href"]).strip()
+        if not _is_external_product_link(href):
+            continue
+        label = anchor.get_text(" ", strip=True).lower()
+        if any(k in label for k in ("visit", "website", "live", "launch", "open", "try", "demo")):
+            return href
+        if label.startswith(("http://", "https://")):
+            return href
+        if not fallback:
+            fallback = href
+    return fallback
+
+
+def fetch_vibecodedapps_items(
+    client: httpx.Client,
+    *,
+    timeout: float = 20.0,
+) -> list[DigestItem]:
+    """Fetch live vibe-coded products from vibecodedapps.dev/apps.json."""
+    try:
+        resp = client.get(VIBECODEDAPPS_JSON_URL, headers=_HEADERS, timeout=timeout, follow_redirects=True)
+        resp.raise_for_status()
+        payload = resp.json()
+    except (httpx.HTTPError, ValueError):
+        return []
+
+    apps = payload.get("apps", []) if isinstance(payload, dict) else []
+    items: list[DigestItem] = []
+    for app in apps:
+        if not isinstance(app, dict):
+            continue
+        if str(app.get("link_status", "")).lower() != "live":
+            continue
+        title = str(app.get("name") or "").strip()
+        url = str(app.get("url") or "").strip()
+        if not title or not is_product_url(url):
+            continue
+        desc = str(app.get("description") or "").strip()
+        category = str(app.get("category") or "").strip()
+        summary = f"[{category}] {desc}".strip() if category else desc
+        items.append(
+            DigestItem(
+                title=title,
+                url=url,
+                source="VibeCodedApps",
+                summary=summary[:400],
+                score=50,
+            )
+        )
+    return items
+
+
+def fetch_showcase_projects(
+    client: httpx.Client,
+    *,
+    list_url: str,
+    detail_prefix: str,
+    source_name: str,
+    tool_hint: str,
+    resolved_cache: dict[str, str],
+    max_detail_fetches: int = 6,
+    timeout: float = 20.0,
+) -> tuple[list[DigestItem], dict[str, str]]:
+    """Fetch showcase listings and resolve unseen detail pages into live product URLs."""
+    try:
+        resp = client.get(list_url, headers=_HEADERS, timeout=timeout, follow_redirects=True)
+        resp.raise_for_status()
+    except httpx.HTTPError:
+        return [], {}
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    list_host = urlparse(list_url).netloc.lower().removeprefix("www.")
+
+    entries: list[tuple[str, str]] = []
+    seen_details: set[str] = set()
+    for anchor in soup.find_all("a", href=True):
+        href = str(anchor["href"]).strip()
+        if detail_prefix not in href:
+            continue
+        full_detail = urljoin(list_url, href).split("#", 1)[0].rstrip("/")
+        parsed = urlparse(full_detail)
+        if parsed.netloc.lower().removeprefix("www.") != list_host:
+            continue
+        if not parsed.path.startswith(detail_prefix):
+            continue
+        if full_detail in seen_details:
+            continue
+        seen_details.add(full_detail)
+        card_title = re.sub(r"\s+", " ", anchor.get_text(" ", strip=True)).strip()
+        if not card_title:
+            card_title = parsed.path.rsplit("/", 1)[-1].replace("-", " ").title()
+        entries.append((full_detail, card_title))
+
+    items: list[DigestItem] = []
+    new_resolved: dict[str, str] = {}
+    fetches = 0
+
+    for detail_url, card_title in entries:
+        if detail_url in resolved_cache:
+            ext_url = resolved_cache[detail_url]
+            if ext_url and is_product_url(ext_url):
+                items.append(
+                    DigestItem(
+                        title=card_title,
+                        url=ext_url,
+                        source=source_name,
+                        summary=f"Product built with {tool_hint}: {card_title}.",
+                        score=60,
+                        tool_hint=tool_hint,
+                    )
+                )
+            continue
+
+        if fetches >= max_detail_fetches:
+            continue
+        fetches += 1
+
+        try:
+            d_resp = client.get(detail_url, headers=_HEADERS, timeout=timeout, follow_redirects=True)
+        except httpx.HTTPError:
+            continue
+
+        if d_resp.status_code in {404, 410}:
+            new_resolved[detail_url] = ""
+            continue
+        if d_resp.status_code >= 400:
+            continue
+
+        d_soup = BeautifulSoup(d_resp.text, "html.parser")
+        ext_url = _extract_detail_product_url(d_soup)
+        if not ext_url or not is_product_url(ext_url):
+            new_resolved[detail_url] = ""
+            continue
+
+        new_resolved[detail_url] = ext_url
+        page_title = d_soup.title.get_text(" ", strip=True) if d_soup.title else ""
+        clean_title = re.split(r"\s+[|\-–]\s+", page_title, maxsplit=1)[0].strip() or card_title
+        desc = _extract_meta_description(d_soup)
+        items.append(
+            DigestItem(
+                title=clean_title,
+                url=ext_url,
+                source=source_name,
+                summary=desc or f"Product built with {tool_hint}: {clean_title}.",
+                score=60,
+                tool_hint=tool_hint,
+            )
+        )
+
+    return items, new_resolved
+
+
 def fetch_hn_items(
     client: httpx.Client,
     *,
-    hours: int = 36,
-    min_points: int = 15,
+    hours: int = 72,
+    min_points: int = 10,
     timeout: float = 20.0,
 ) -> list[DigestItem]:
-    """Fetch recent Show HN and AI/Vibe Coding stories from Hacker News Algolia API."""
+    """Fetch recent Show HN product launches (excluding GitHub/code-only links)."""
     since_ts = int((datetime.now(UTC) - timedelta(hours=hours)).timestamp())
     queries = [
         {
+            "query": "lovable OR cursor OR bolt OR claude",
             "tags": "show_hn",
             "numericFilters": f"created_at_i>{since_ts},points>={min_points}",
             "hitsPerPage": 15,
         },
         {
-            "query": "vibe coding",
-            "tags": "story",
+            "tags": "show_hn",
             "numericFilters": f"created_at_i>{since_ts},points>={min_points}",
-            "hitsPerPage": 10,
-        },
-        {
-            "query": "ai agent",
-            "tags": "story",
-            "numericFilters": f"created_at_i>{since_ts},points>={min_points}",
-            "hitsPerPage": 10,
+            "hitsPerPage": 20,
         },
     ]
     items: list[DigestItem] = []
@@ -93,66 +324,20 @@ def fetch_hn_items(
             points = int(hit.get("points") or 0)
             if points < min_points:
                 continue
-            object_id = str(hit.get("objectID") or "").strip()
-            url = str(hit.get("url") or "").strip() or f"https://news.ycombinator.com/item?id={object_id}"
+            url = str(hit.get("url") or "").strip()
             title = str(hit.get("title") or "").strip()
-            if not title or not url:
+            if not title or not is_product_url(url):
                 continue
             items.append(
                 DigestItem(
                     title=title,
                     url=url,
-                    source="Hacker News",
+                    source="Show HN",
                     published_at=str(hit.get("created_at") or ""),
                     summary=_clean_html_summary(str(hit.get("story_text") or "")),
                     score=points,
                 )
             )
-    return items
-
-
-def fetch_github_repos(
-    client: httpx.Client,
-    *,
-    days: int = 14,
-    min_stars: int = 50,
-    timeout: float = 20.0,
-) -> list[DigestItem]:
-    """Fetch trending newly created AI/agent/MCP/vibe-coding repositories from GitHub."""
-    since_date = (datetime.now(UTC) - timedelta(days=days)).strftime("%Y-%m-%d")
-    query = f'(vibe-coding OR "ai agent" OR mcp OR cursor) stars:>={min_stars} created:>={since_date}'
-    try:
-        resp = client.get(
-            GITHUB_SEARCH_URL,
-            params={"q": query, "sort": "stars", "order": "desc", "per_page": 10},
-            headers={**_HEADERS, "Accept": "application/vnd.github+json"},
-            timeout=timeout,
-        )
-        resp.raise_for_status()
-        repos = resp.json().get("items", [])
-    except (httpx.HTTPError, ValueError):
-        return []
-
-    items: list[DigestItem] = []
-    for repo in repos:
-        url = str(repo.get("html_url") or "").strip()
-        name = str(repo.get("full_name") or "").strip()
-        if not url or not name:
-            continue
-        stars = int(repo.get("stargazers_count") or 0)
-        lang = str(repo.get("language") or "").strip()
-        desc = str(repo.get("description") or "").strip()
-        summary = f"[{lang}, {stars}★] {desc}" if lang else f"[{stars}★] {desc}"
-        items.append(
-            DigestItem(
-                title=name,
-                url=url,
-                source="GitHub",
-                published_at=str(repo.get("created_at") or ""),
-                summary=summary[:400],
-                score=stars,
-            )
-        )
     return items
 
 
@@ -169,7 +354,7 @@ def parse_feed_xml(xml_text: str, feed_url: str, max_items: int = 4) -> list[Dig
                 continue
             title = _child_text(entry, "title")
             url = _atom_link(entry)
-            if not title or not url:
+            if not title or not is_product_url(url):
                 continue
             summary = _clean_html_summary(_child_text(entry, "summary", "content"))
             published = _child_text(entry, "published", "updated")
@@ -194,7 +379,7 @@ def parse_feed_xml(xml_text: str, feed_url: str, max_items: int = 4) -> list[Dig
             continue
         title = _child_text(node, "title")
         url = _child_text(node, "link")
-        if not title or not url:
+        if not title or not is_product_url(url):
             continue
         summary = _clean_html_summary(_child_text(node, "description", "encoded"))
         published = _child_text(node, "pubDate", "date")
@@ -237,23 +422,65 @@ def collect_digest_candidates(
     *,
     rss_feeds: list[str],
     seen_urls: set[str] | None = None,
+    resolved_cache: dict[str, str] | None = None,
     limit: int = 20,
     timeout: float = 20.0,
-) -> list[DigestItem]:
-    """Collect, deduplicate, and rank candidate items from HN, GitHub, and RSS feeds."""
+) -> tuple[list[DigestItem], dict[str, str]]:
+    """Collect, interleave, and deduplicate live Vibe-Coded product candidates."""
     seen_norm = {u.strip().rstrip("/") for u in (seen_urls or set()) if u.strip()}
-    raw_items: list[DigestItem] = []
-    raw_items.extend(fetch_hn_items(client, timeout=timeout))
-    raw_items.extend(fetch_github_repos(client, timeout=timeout))
-    raw_items.extend(fetch_rss_items(client, rss_feeds, timeout=timeout))
+    cache = dict(resolved_cache or {})
+    new_resolved: dict[str, str] = {}
+
+    lov_items, lov_res = fetch_showcase_projects(
+        client,
+        list_url=LOVABLE_LIST_URL,
+        detail_prefix="/projects/",
+        source_name="Made with Lovable",
+        tool_hint="Lovable",
+        resolved_cache=cache,
+        timeout=timeout,
+    )
+    bolt_items, bolt_res = fetch_showcase_projects(
+        client,
+        list_url=BOLT_LIST_URL,
+        detail_prefix="/projects/",
+        source_name="Made with Bolt",
+        tool_hint="Bolt",
+        resolved_cache=cache,
+        timeout=timeout,
+    )
+    vibble_items, vib_res = fetch_showcase_projects(
+        client,
+        list_url=VIBBLE_LIST_URL,
+        detail_prefix="/app/",
+        source_name="VibbleLaunch",
+        tool_hint="VibbleLaunch",
+        resolved_cache=cache,
+        timeout=timeout,
+    )
+    new_resolved.update(lov_res)
+    new_resolved.update(bolt_res)
+    new_resolved.update(vib_res)
+
+    apps_items = fetch_vibecodedapps_items(client, timeout=timeout)
+    tier1: list[DigestItem] = []
+    for batch in itertools.zip_longest(lov_items, bolt_items, vibble_items, apps_items):
+        for item in batch:
+            if item is not None:
+                tier1.append(item)
+
+    hn_items = fetch_hn_items(client, timeout=timeout)
+    hn_items.sort(key=lambda x: (x.score, x.published_at), reverse=True)
+    rss_items = fetch_rss_items(client, rss_feeds, timeout=timeout) if rss_feeds else []
 
     unique: list[DigestItem] = []
-    for item in raw_items:
+    for item in [*tier1, *hn_items, *rss_items]:
         norm = item.url.strip().rstrip("/")
         if not norm or norm in seen_norm:
             continue
         seen_norm.add(norm)
         unique.append(item)
+        if len(unique) >= limit:
+            break
 
-    unique.sort(key=lambda x: (x.score, x.published_at), reverse=True)
-    return unique[:limit]
+    return unique, new_resolved
