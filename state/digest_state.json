@@ -1,12 +1,13 @@
 {
-  "last_digest_at": "2026-12-14T12:01:51+00:00",
+  "last_digest_at": "2026-12-14T13:01:12+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-14T12:01:51+00:00",
+  "updated_at": "2026-12-14T13:01:12+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
     "https://vibecodedit.com/",
-    "https://marceloscaranari.lovable.app/"
+    "https://marceloscaranari.lovable.app/",
+    "https://villafelicidade.com/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -70,7 +71,10 @@
     "https://madewithlovable.com/projects/examai": "https://www.examai.ai",
     "https://madewithlovable.com/projects/vynex-shop-more-sell-smarter-grow-faster": "https://vynex-commerce-suite.lovable.app",
     "https://madewithbolt.com/projects/ultimate-digital-toolbox": "https://toolsapp.work",
-    "https://vibblelaunch.com/app/allinvestview": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/allinvestview": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://madewithlovable.com/projects/liftsignals": "https://liftsignals.com",
+    "https://vibblelaunch.com/app/sky-watched": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/astrowise": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -320,6 +324,18 @@
     "https://vibblelaunch.com/app/allinvestview": {
       "title": "AllInvestView",
       "summary": "Explore AllInvestView, a Finance app by Rob Álvarez. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://madewithlovable.com/projects/liftsignals": {
+      "title": "LiftSignals",
+      "summary": "LiftSignals offers predictive customer analytics for ecommerce brands, helping identify high-value customers, churn risks, and marketing impact. Built with"
+    },
+    "https://vibblelaunch.com/app/sky-watched": {
+      "title": "Sky Watched",
+      "summary": "Explore Sky Watched, a Education app by Ninja. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/astrowise": {
+      "title": "AstroWise",
+      "summary": "Explore AstroWise, a Lifestyle app by Dmitrii Korpachev. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
