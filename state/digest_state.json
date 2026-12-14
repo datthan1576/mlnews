@@ -1,11 +1,12 @@
 {
-  "last_digest_at": "2026-12-14T11:01:29+00:00",
+  "last_digest_at": "2026-12-14T12:01:51+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-14T11:01:29+00:00",
+  "updated_at": "2026-12-14T12:01:51+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
-    "https://vibecodedit.com/"
+    "https://vibecodedit.com/",
+    "https://marceloscaranari.lovable.app/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -61,7 +62,15 @@
     "https://vibblelaunch.com/app/locark": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/inreel": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/voyageo-plan-your-perfect-trip": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/totext-ai-transcription-for-iphone-by-lovelace-loom": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/totext-ai-transcription-for-iphone-by-lovelace-loom": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://madewithlovable.com/projects/northstar": "https://aurora-search-insight.lovable.app/",
+    "https://madewithlovable.com/projects/cat-world": "https://fabfelinefunhouse.lovable.app",
+    "https://madewithlovable.com/projects/advertising-protocols": "https://advertisingprotocols.com",
+    "https://madewithlovable.com/projects/the-ai-lyceum": "https://theailyceum.com",
+    "https://madewithlovable.com/projects/examai": "https://www.examai.ai",
+    "https://madewithlovable.com/projects/vynex-shop-more-sell-smarter-grow-faster": "https://vynex-commerce-suite.lovable.app",
+    "https://madewithbolt.com/projects/ultimate-digital-toolbox": "https://toolsapp.work",
+    "https://vibblelaunch.com/app/allinvestview": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -279,6 +288,38 @@
     "https://vibblelaunch.com/app/totext-ai-transcription-for-iphone-by-lovelace-loom": {
       "title": "ToText: AI transcription for iPhone by Lovelace Loom",
       "summary": "Explore ToText: AI transcription for iPhone by Lovelace Loom, a Productivity app by Lovelace Loom. See trust signals, screenshots, launch details, and..."
+    },
+    "https://madewithlovable.com/projects/northstar": {
+      "title": "NorthStar",
+      "summary": "NorthStar is an AI-powered search engine providing cited answers and ranked sources with a calm, cinematic interface. Built with Lovable and Tailwind CSS."
+    },
+    "https://madewithlovable.com/projects/cat-world": {
+      "title": "Cat world",
+      "summary": "Cat World is an interactive website for cat lovers to learn about feline behavior, play mini-games, and care for virtual cats. Built with Lovable."
+    },
+    "https://madewithlovable.com/projects/advertising-protocols": {
+      "title": "Advertising Protocols",
+      "summary": "Advertising Protocols is a comprehensive directory and AI chatbot for discovering and comparing ad tech protocols, built with Lovable and React."
+    },
+    "https://madewithlovable.com/projects/the-ai-lyceum": {
+      "title": "The AI Lyceum",
+      "summary": "The AI Lyceum is an AI-powered social network for the global AI ethics and governance community, built with Lovable. Connect with 1,500+ members from 300+"
+    },
+    "https://madewithlovable.com/projects/examai": {
+      "title": "ExamAi",
+      "summary": "ExamAi is an AI-powered assessment platform built with Lovable that helps universities automate exam grading, save time, and maintain exam integrity at scale."
+    },
+    "https://madewithlovable.com/projects/vynex-shop-more-sell-smarter-grow-faster": {
+      "title": "VYNEX",
+      "summary": "VYNEX is an ecommerce app built with Lovable that enables sellers to onboard without GSTIN and offers customers a hassle-free shopping experience."
+    },
+    "https://madewithbolt.com/projects/ultimate-digital-toolbox": {
+      "title": "Ultimate Digital Toolbox |",
+      "summary": "Live web product built with Bolt: Ultimate Digital Toolbox | (via Made with Bolt)."
+    },
+    "https://vibblelaunch.com/app/allinvestview": {
+      "title": "AllInvestView",
+      "summary": "Explore AllInvestView, a Finance app by Rob Álvarez. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
