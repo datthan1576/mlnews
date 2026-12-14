@@ -249,6 +249,126 @@ def test_is_product_url_and_digest_sources_live_vibe_products_round_robin():
     assert new_resolved["https://madewithbolt.com/projects/prilo"] == "https://prilo.example/"
 
 
+def test_fetch_product_page_context_handles_rich_spa_dead_and_transient():
+    import httpx
+
+    from mlnews.digest_sources import fetch_product_page_context
+
+    rich_html = """<html><head>
+      <title>Prilo AI - Client Portals</title>
+      <meta name="description" content="Client onboarding portals built with AI workflows.">
+    </head><body>
+      <nav>Home Pricing Login</nav>
+      <main>
+        <h1>Automated Client Portals</h1>
+        <p>Create branded onboarding checklists, collect client files, track milestones,
+        and send automated reminders without spreadsheets or endless email threads.</p>
+      </main>
+      <script>console.log('ignored script noise');</script>
+      <footer>Copyright 2026</footer>
+    </body></html>"""
+
+    spa_html = '<html><head><title>Vite App</title></head><body><div id="root"></div></body></html>'
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == "https://rich.example/":
+            return httpx.Response(200, text=rich_html, headers={"Content-Type": "text/html; charset=utf-8"})
+        if u == "https://spa.example/":
+            return httpx.Response(200, text=spa_html, headers={"Content-Type": "text/html"})
+        if u == "https://pdf.example/":
+            return httpx.Response(200, content=b"%PDF-1.4", headers={"Content-Type": "application/pdf"})
+        if u == "https://dead.example/":
+            return httpx.Response(404)
+        if u == "https://blocked.example/":
+            return httpx.Response(403)
+        if u == "https://down.example/":
+            return httpx.Response(503)
+        if u == "https://slow.example/":
+            raise httpx.ReadTimeout("timed out", request=request)
+        return httpx.Response(404)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        rich_ctx = fetch_product_page_context(
+            client, DigestItem(title="Prilo", url="https://rich.example/", source="Made with Bolt")
+        )
+        spa_with_summary = fetch_product_page_context(
+            client,
+            DigestItem(
+                title="SpaApp",
+                url="https://spa.example/",
+                source="Made with Lovable",
+                summary="Automated AI invoicing tool for freelance designers.",
+            ),
+        )
+        spa_empty = fetch_product_page_context(
+            client,
+            DigestItem(title="Empty", url="https://spa.example/", source="Show HN", summary="Too short"),
+        )
+        pdf_ctx = fetch_product_page_context(
+            client,
+            DigestItem(
+                title="Doc",
+                url="https://pdf.example/",
+                source="Show HN",
+                summary="Long description that should still be treated as non-HTML dead item.",
+            ),
+        )
+        dead_ctx = fetch_product_page_context(
+            client,
+            DigestItem(
+                title="Dead",
+                url="https://dead.example/",
+                source="Show HN",
+                summary="Long summary even though 404 is permanent dead.",
+            ),
+        )
+        blocked_ok = fetch_product_page_context(
+            client,
+            DigestItem(
+                title="Blocked",
+                url="https://blocked.example/",
+                source="Show HN",
+                summary="Detailed showcase summary exceeding forty characters cleanly.",
+            ),
+        )
+        blocked_empty = fetch_product_page_context(
+            client, DigestItem(title="Blocked", url="https://blocked.example/", source="Show HN", summary="")
+        )
+        down_transient = fetch_product_page_context(
+            client, DigestItem(title="Down", url="https://down.example/", source="Show HN", summary="")
+        )
+        timeout_transient = fetch_product_page_context(
+            client, DigestItem(title="Slow", url="https://slow.example/", source="Show HN", summary="")
+        )
+        down_with_summary = fetch_product_page_context(
+            client,
+            DigestItem(
+                title="DownFallback",
+                url="https://down.example/",
+                source="Made with Bolt",
+                summary="Automated AI proposal builder with Stripe billing included.",
+            ),
+        )
+
+    assert rich_ctx.status == "ok"
+    assert rich_ctx.page_title == "Prilo AI - Client Portals"
+    assert "Client onboarding portals" in rich_ctx.page_description
+    assert "Automated Client Portals" in rich_ctx.page_excerpt
+    assert "ignored script noise" not in rich_ctx.page_excerpt
+    assert "Pricing Login" not in rich_ctx.page_excerpt
+
+    assert spa_with_summary.status == "fallback_only"
+    assert spa_empty.status == "dead"
+    assert pdf_ctx.status == "dead"
+    assert dead_ctx.status == "dead"
+    assert blocked_ok.status == "fallback_only"
+    assert blocked_empty.status == "dead"
+    assert down_transient.status == "transient_error"
+    assert timeout_transient.status == "transient_error"
+    assert down_with_summary.status == "fallback_only"
+
+
 def test_llm_summarize_digest_and_format_digest_html():
     import httpx
 

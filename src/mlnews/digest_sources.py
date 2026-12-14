@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlparse
 import httpx
 from bs4 import BeautifulSoup
 
-from .models import DigestItem
+from .models import DigestItem, ProductPageContext
 
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 VIBECODEDAPPS_JSON_URL = "https://vibecodedapps.dev/apps.json"
@@ -484,3 +484,77 @@ def collect_digest_candidates(
             break
 
     return unique, new_resolved
+
+
+def fetch_product_page_context(
+    client: httpx.Client,
+    item: DigestItem,
+    *,
+    timeout: float = 12.0,
+    max_bytes: int = 512_000,
+) -> ProductPageContext:
+    """Fetch and clean landing-page HTML context with SPA, anti-bot, and HTTP fallbacks."""
+    has_summary = len(item.summary.strip()) >= 40
+    fallback_or_dead = "fallback_only" if has_summary else "dead"
+    fallback_or_transient = "fallback_only" if has_summary else "transient_error"
+
+    raw_bytes = bytearray()
+    try:
+        with client.stream(
+            "GET",
+            item.url,
+            headers=_HEADERS,
+            timeout=timeout,
+            follow_redirects=True,
+        ) as resp:
+            status = resp.status_code
+            if status in {404, 410}:
+                return ProductPageContext(status="dead")
+            if status in {401, 403, 429}:
+                return ProductPageContext(status=fallback_or_dead)
+            if status >= 500 or status >= 400:
+                return ProductPageContext(status=fallback_or_transient)
+
+            content_type = resp.headers.get("content-type", "").lower()
+            if content_type and ("text/html" not in content_type and "xhtml" not in content_type):
+                return ProductPageContext(status="dead")
+
+            encoding = resp.encoding or "utf-8"
+            for chunk in resp.iter_bytes():
+                remaining = max_bytes - len(raw_bytes)
+                if remaining <= 0:
+                    break
+                raw_bytes.extend(chunk[:remaining])
+    except (httpx.ConnectError, httpx.InvalidURL, httpx.UnsupportedProtocol):
+        return ProductPageContext(status="dead")
+    except httpx.TimeoutException:
+        return ProductPageContext(status=fallback_or_transient)
+    except httpx.HTTPError:
+        return ProductPageContext(status=fallback_or_transient)
+
+    html_text = bytes(raw_bytes).decode(encoding, errors="replace")
+    soup = BeautifulSoup(html_text, "html.parser")
+    page_title = re.sub(r"\s+", " ", soup.title.get_text(" ", strip=True)).strip() if soup.title else ""
+    page_description = _extract_meta_description(soup)
+
+    for tag in soup.find_all(["script", "style", "noscript", "svg", "nav", "footer", "header"]):
+        tag.decompose()
+
+    container = soup.find("main") or soup.find("article") or soup.body or soup
+    raw_text = container.get_text(" ", strip=True) if container else ""
+    page_excerpt = re.sub(r"\s+", " ", raw_text).strip()[:3500]
+
+    if len(page_excerpt) < 80 and len(page_description) < 40:
+        return ProductPageContext(
+            status=fallback_or_dead,
+            page_title=page_title[:200],
+            page_description=page_description,
+            page_excerpt=page_excerpt,
+        )
+
+    return ProductPageContext(
+        status="ok",
+        page_title=page_title[:200],
+        page_description=page_description,
+        page_excerpt=page_excerpt,
+    )
