@@ -196,7 +196,7 @@ def test_is_product_url_and_digest_sources_live_vibe_products_round_robin():
     }
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
-        items, new_resolved = collect_digest_candidates(
+        items, new_resolved, _ = collect_digest_candidates(
             client,
             rss_feeds=["https://ok.example/rss", "https://broken.example/rss"],
             seen_urls={"https://lovcached.example"},
@@ -217,7 +217,7 @@ def test_is_product_url_and_digest_sources_live_vibe_products_round_robin():
             return httpx.Response(404)
 
         with httpx.Client(transport=httpx.MockTransport(vibble_handler)) as c_vib:
-            vib_items, vib_resolved = fetch_showcase_projects(
+            vib_items, vib_resolved, _ = fetch_showcase_projects(
                 c_vib,
                 list_url="https://vibblelaunch.com/browse",
                 detail_prefix="/app/",
@@ -501,7 +501,7 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     # Dry-run previews 1st valid item without publishing or mutating state
     dry_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c1, c2, c3, c4], details_batch),
+        fetch_fn=lambda seen, cache, meta: ([c1, c2, c3, c4], details_batch, {}),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -518,7 +518,7 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     # Real run skips c1 (dead) and c2 (keep=False), publishes c3, and leaves c4 unmarked!
     live_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c1, c2, c3, c4], details_batch),
+        fetch_fn=lambda seen, cache, meta: ([c1, c2, c3, c4], details_batch, {}),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -539,7 +539,7 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     calls_before = len(llm.calls)
     too_soon = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c4], {}),
+        fetch_fn=lambda seen, cache, meta: ([c4], {}, {}),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -557,7 +557,11 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     llm.fail_on = "https://fail-llm.example"
     halt_summary = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c1, c5], {"https://dir.example/1": "https://fail-llm.example"}),
+        fetch_fn=lambda seen, cache, meta: (
+            [c1, c5],
+            {"https://dir.example/1": "https://fail-llm.example"},
+            {},
+        ),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -577,7 +581,7 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     pub.fail_next = True
     pub_halt = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c5], {}),
+        fetch_fn=lambda seen, cache, meta: ([c5], {}, {}),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -594,7 +598,7 @@ def test_run_digest_hourly_guard_candidate_loop_and_error_checkpointing(tmp_path
     store3 = DigestStateStore(tmp_path / "digest_state3.json")
     filtered = run_digest(
         Settings(),
-        fetch_fn=lambda seen, cache: ([c1, c2], {}),
+        fetch_fn=lambda seen, cache, meta: ([c1, c2], {}, {}),
         page_fetch_fn=page_fetch,
         llm=llm,
         publisher=pub,
@@ -663,3 +667,117 @@ def test_cli_digest_requires_llm_key_and_supports_dry_run_flag(monkeypatch, tmp_
         lambda *a, **kw: orig_client(transport=httpx.MockTransport(mock_handler)),
     )
     assert main(["digest", "--dry-run"]) == 0
+
+
+def test_cached_showcase_item_preserves_metadata_for_spa_fallback(tmp_path: Path):
+    import httpx
+
+    from mlnews.digest_sources import collect_digest_candidates, fetch_product_page_context
+
+    list_html = '<html><body><a href="/projects/prilo">Prilo</a></body></html>'
+    detail_html = """<html><head>
+      <title>Prilo AI | Made with Lovable</title>
+      <meta name="description" content="Automated client onboarding portal with AI checklists and tracking.">
+    </head><body>
+      <a href="https://prilo.example/">Visit website</a>
+    </body></html>"""
+    spa_html = '<html><head><title>Prilo</title></head><body><div id="root"></div></body></html>'
+
+    allow_detail_fetch = True
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == "https://madewithlovable.com/projects":
+            return httpx.Response(200, text=list_html)
+        if u == "https://madewithlovable.com/projects/prilo":
+            if not allow_detail_fetch:
+                raise AssertionError("Detail page should be served from cache on Run #2")
+            return httpx.Response(200, text=detail_html)
+        if u == "https://prilo.example/":
+            return httpx.Response(200, text=spa_html, headers={"Content-Type": "text/html"})
+        return httpx.Response(404)
+
+    store = DigestStateStore(tmp_path / "digest_state.json")
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        items1, res1, meta1 = collect_digest_candidates(
+            client, rss_feeds=[], seen_urls=set(), resolved_cache={}, resolved_meta_cache={}
+        )
+        assert len(items1) == 1
+        assert "Automated client onboarding portal" in items1[0].summary
+
+        st = store.load()
+        store.record_run(st, resolved_details=res1, resolved_meta=meta1)
+        store.save(st)
+
+        # Run #2 uses persisted state cache without refetching detail page
+        allow_detail_fetch = False
+        reloaded = store.load()
+        items2, _, _ = collect_digest_candidates(
+            client,
+            rss_feeds=[],
+            seen_urls=set(reloaded.seen_urls),
+            resolved_cache=dict(reloaded.resolved_detail_urls),
+            resolved_meta_cache=dict(reloaded.resolved_detail_meta),
+        )
+        assert len(items2) == 1
+        assert items2[0].title == "Prilo AI"
+        assert "Automated client onboarding portal" in items2[0].summary
+
+        ctx = fetch_product_page_context(client, items2[0])
+        assert ctx.status == "fallback_only"
+
+
+def test_tier1_round_robin_pre_filters_seen_urls_before_interleaving():
+    import httpx
+
+    from mlnews.digest_sources import collect_digest_candidates
+
+    lov_list = """<html><body>
+      <a href="/projects/lov0">Lov0</a>
+      <a href="/projects/lov1">Lov1</a>
+      <a href="/projects/lov2">Lov2</a>
+    </body></html>"""
+    bolt_list = """<html><body>
+      <a href="/projects/bolt0">Bolt0</a>
+      <a href="/projects/bolt1">Bolt1</a>
+    </body></html>"""
+    apps_json = {
+        "apps": [
+            {"name": "App0", "url": "https://app0.example/", "description": "Seen", "link_status": "live"},
+            {"name": "App1", "url": "https://app1.example/", "description": "First", "link_status": "live"},
+            {"name": "App2", "url": "https://app2.example/", "description": "Second", "link_status": "live"},
+        ]
+    }
+    resolved_cache = {
+        "https://madewithlovable.com/projects/lov0": "https://lov0.example/",
+        "https://madewithlovable.com/projects/lov1": "https://lov1.example/",
+        "https://madewithlovable.com/projects/lov2": "https://lov2.example/",
+        "https://madewithbolt.com/projects/bolt0": "https://bolt0.example/",
+        "https://madewithbolt.com/projects/bolt1": "https://bolt1.example/",
+    }
+    seen_urls = {"https://lov0.example", "https://lov1.example", "https://app0.example"}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == "https://madewithlovable.com/projects":
+            return httpx.Response(200, text=lov_list)
+        if u == "https://madewithbolt.com":
+            return httpx.Response(200, text=bolt_list)
+        if u == "https://vibecodedapps.dev/apps.json":
+            return httpx.Response(200, json=apps_json)
+        return httpx.Response(500)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        items, _, _ = collect_digest_candidates(
+            client,
+            rss_feeds=[],
+            seen_urls=seen_urls,
+            resolved_cache=resolved_cache,
+            limit=3,
+        )
+
+    assert [i.url for i in items] == [
+        "https://lov2.example/",
+        "https://bolt0.example/",
+        "https://app1.example/",
+    ]

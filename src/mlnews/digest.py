@@ -19,7 +19,10 @@ MAX_CANDIDATES_PER_RUN = 3
 def run_digest(
     settings: Settings,
     *,
-    fetch_fn: Callable[[set[str], dict[str, str]], tuple[list[DigestItem], dict[str, str]]],
+    fetch_fn: Callable[
+        [set[str], dict[str, str], dict[str, dict[str, str]]],
+        tuple[list[DigestItem], dict[str, str], dict[str, dict[str, str]]],
+    ],
     page_fetch_fn: Callable[[DigestItem], ProductPageContext],
     llm,
     publisher,
@@ -52,11 +55,15 @@ def run_digest(
         summary["skipped_reason"] = "TOO_SOON"
         return summary
 
-    candidates, new_resolved = fetch_fn(set(state.seen_urls), dict(state.resolved_detail_urls))
+    candidates, new_resolved, new_meta = fetch_fn(
+        set(state.seen_urls),
+        dict(state.resolved_detail_urls),
+        dict(state.resolved_detail_meta),
+    )
     summary["candidates"] = len(candidates)
     if not candidates:
-        if not dry_run and new_resolved:
-            store.record_run(state, resolved_details=new_resolved)
+        if not dry_run and (new_resolved or new_meta):
+            store.record_run(state, resolved_details=new_resolved, resolved_meta=new_meta)
             store.save(state)
         summary["skipped_reason"] = "NO_NEW_CANDIDATES"
         return summary
@@ -64,8 +71,13 @@ def run_digest(
     rejected_urls: list[str] = []
 
     def _checkpoint_partial() -> None:
-        if not dry_run and (rejected_urls or new_resolved):
-            store.record_run(state, rejected_urls=rejected_urls, resolved_details=new_resolved)
+        if not dry_run and (rejected_urls or new_resolved or new_meta):
+            store.record_run(
+                state,
+                rejected_urls=rejected_urls,
+                resolved_details=new_resolved,
+                resolved_meta=new_meta,
+            )
             store.save(state)
 
     for candidate in candidates[:MAX_CANDIDATES_PER_RUN]:
@@ -114,6 +126,7 @@ def run_digest(
                 published_url=candidate.url,
                 rejected_urls=rejected_urls,
                 resolved_details=new_resolved,
+                resolved_meta=new_meta,
                 published_at=utc_now_iso() if now is None else checked_at,
             )
             store.save(state)

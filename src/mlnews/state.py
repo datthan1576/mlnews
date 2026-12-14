@@ -116,9 +116,10 @@ class DigestStateStore:
         published_url: str | None = None,
         rejected_urls: list[str] | None = None,
         resolved_details: dict[str, str] | None = None,
+        resolved_meta: dict[str, dict[str, str]] | None = None,
         published_at: str | None = None,
     ) -> None:
-        """Update seen_urls, detail URL cache, and last_digest_at (only on publish)."""
+        """Update seen_urls, detail URL/meta caches, and last_digest_at (only on publish)."""
         existing = set(state.seen_urls)
         for url in [*(rejected_urls or []), *([published_url] if published_url else [])]:
             if url and url not in existing:
@@ -136,6 +137,16 @@ class DigestStateStore:
             if len(state.resolved_detail_urls) > MAX_DETAIL_CACHE:
                 trimmed = list(state.resolved_detail_urls.items())[-MAX_DETAIL_CACHE:]
                 state.resolved_detail_urls = dict(trimmed)
+
+        if resolved_meta:
+            for detail_url, meta in resolved_meta.items():
+                if not detail_url:
+                    continue
+                state.resolved_detail_meta.pop(detail_url, None)
+                state.resolved_detail_meta[detail_url] = meta
+            if len(state.resolved_detail_meta) > MAX_DETAIL_CACHE:
+                trimmed_meta = list(state.resolved_detail_meta.items())[-MAX_DETAIL_CACHE:]
+                state.resolved_detail_meta = dict(trimmed_meta)
 
         if published_url:
             state.last_digest_at = published_at or utc_now_iso()

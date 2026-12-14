@@ -82,3 +82,4 @@ class DigestState(BaseModel):
     updated_at: str = ""
     seen_urls: list[str] = Field(default_factory=list)
     resolved_detail_urls: dict[str, str] = Field(default_factory=dict)
+    resolved_detail_meta: dict[str, dict[str, str]] = Field(default_factory=dict)

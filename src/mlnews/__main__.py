@@ -81,11 +81,12 @@ def main(argv: list[str] | None = None) -> int:
             publisher = TelegramPublisher(settings, client)
             summary = run_digest(
                 settings,
-                fetch_fn=lambda seen, cache: collect_digest_candidates(
+                fetch_fn=lambda seen, cache, meta_cache: collect_digest_candidates(
                     client,
                     rss_feeds=settings.digest_rss_feeds,
                     seen_urls=seen,
                     resolved_cache=cache,
+                    resolved_meta_cache=meta_cache,
                     timeout=settings.request_timeout,
                 ),
                 page_fetch_fn=lambda item: fetch_product_page_context(

@@ -198,18 +198,20 @@ def fetch_showcase_projects(
     source_name: str,
     tool_hint: str,
     resolved_cache: dict[str, str],
+    resolved_meta_cache: dict[str, dict[str, str]] | None = None,
     max_detail_fetches: int = 6,
     timeout: float = 20.0,
-) -> tuple[list[DigestItem], dict[str, str]]:
+) -> tuple[list[DigestItem], dict[str, str], dict[str, dict[str, str]]]:
     """Fetch showcase listings and resolve unseen detail pages into live product URLs."""
     try:
         resp = client.get(list_url, headers=_HEADERS, timeout=timeout, follow_redirects=True)
         resp.raise_for_status()
     except httpx.HTTPError:
-        return [], {}
+        return [], {}, {}
 
     soup = BeautifulSoup(resp.text, "html.parser")
     list_host = urlparse(list_url).netloc.lower().removeprefix("www.")
+    meta_cache = resolved_meta_cache or {}
 
     entries: list[tuple[str, str]] = []
     seen_details: set[str] = set()
@@ -233,18 +235,25 @@ def fetch_showcase_projects(
 
     items: list[DigestItem] = []
     new_resolved: dict[str, str] = {}
+    new_meta: dict[str, dict[str, str]] = {}
     fetches = 0
 
     for detail_url, card_title in entries:
         if detail_url in resolved_cache:
             ext_url = resolved_cache[detail_url]
             if ext_url and is_product_url(ext_url):
+                cached_meta = meta_cache.get(detail_url, {})
+                title = str(cached_meta.get("title") or card_title).strip()
+                fallback_summary = (
+                    f"Live web product built with {tool_hint}: {title} (via {source_name})."
+                )
+                summary = str(cached_meta.get("summary") or fallback_summary).strip()
                 items.append(
                     DigestItem(
-                        title=card_title,
+                        title=title,
                         url=ext_url,
                         source=source_name,
-                        summary=f"Product built with {tool_hint}: {card_title}.",
+                        summary=summary,
                         score=60,
                         tool_hint=tool_hint,
                     )
@@ -276,18 +285,20 @@ def fetch_showcase_projects(
         page_title = d_soup.title.get_text(" ", strip=True) if d_soup.title else ""
         clean_title = re.split(r"\s+[|\-–]\s+", page_title, maxsplit=1)[0].strip() or card_title
         desc = _extract_meta_description(d_soup)
+        summary = desc or f"Live web product built with {tool_hint}: {clean_title} (via {source_name})."
+        new_meta[detail_url] = {"title": clean_title, "summary": summary}
         items.append(
             DigestItem(
                 title=clean_title,
                 url=ext_url,
                 source=source_name,
-                summary=desc or f"Product built with {tool_hint}: {clean_title}.",
+                summary=summary,
                 score=60,
                 tool_hint=tool_hint,
             )
         )
 
-    return items, new_resolved
+    return items, new_resolved, new_meta
 
 
 def fetch_hn_items(
@@ -423,48 +434,70 @@ def collect_digest_candidates(
     rss_feeds: list[str],
     seen_urls: set[str] | None = None,
     resolved_cache: dict[str, str] | None = None,
+    resolved_meta_cache: dict[str, dict[str, str]] | None = None,
     limit: int = 20,
     timeout: float = 20.0,
-) -> tuple[list[DigestItem], dict[str, str]]:
+) -> tuple[list[DigestItem], dict[str, str], dict[str, dict[str, str]]]:
     """Collect, interleave, and deduplicate live Vibe-Coded product candidates."""
     seen_norm = {u.strip().rstrip("/") for u in (seen_urls or set()) if u.strip()}
     cache = dict(resolved_cache or {})
+    meta_cache = dict(resolved_meta_cache or {})
     new_resolved: dict[str, str] = {}
+    new_meta: dict[str, dict[str, str]] = {}
 
-    lov_items, lov_res = fetch_showcase_projects(
+    lov_items, lov_res, lov_meta = fetch_showcase_projects(
         client,
         list_url=LOVABLE_LIST_URL,
         detail_prefix="/projects/",
         source_name="Made with Lovable",
         tool_hint="Lovable",
         resolved_cache=cache,
+        resolved_meta_cache=meta_cache,
         timeout=timeout,
     )
-    bolt_items, bolt_res = fetch_showcase_projects(
+    bolt_items, bolt_res, bolt_meta = fetch_showcase_projects(
         client,
         list_url=BOLT_LIST_URL,
         detail_prefix="/projects/",
         source_name="Made with Bolt",
         tool_hint="Bolt",
         resolved_cache=cache,
+        resolved_meta_cache=meta_cache,
         timeout=timeout,
     )
-    vibble_items, vib_res = fetch_showcase_projects(
+    vibble_items, vib_res, vib_meta = fetch_showcase_projects(
         client,
         list_url=VIBBLE_LIST_URL,
         detail_prefix="/app/",
         source_name="VibbleLaunch",
         tool_hint="VibbleLaunch",
         resolved_cache=cache,
+        resolved_meta_cache=meta_cache,
         timeout=timeout,
     )
     new_resolved.update(lov_res)
     new_resolved.update(bolt_res)
     new_resolved.update(vib_res)
+    new_meta.update(lov_meta)
+    new_meta.update(bolt_meta)
+    new_meta.update(vib_meta)
 
     apps_items = fetch_vibecodedapps_items(client, timeout=timeout)
+
+    def _unseen(items_list: list[DigestItem]) -> list[DigestItem]:
+        return [
+            it
+            for it in items_list
+            if it.url.strip().rstrip("/") and it.url.strip().rstrip("/") not in seen_norm
+        ]
+
     tier1: list[DigestItem] = []
-    for batch in itertools.zip_longest(lov_items, bolt_items, vibble_items, apps_items):
+    for batch in itertools.zip_longest(
+        _unseen(lov_items),
+        _unseen(bolt_items),
+        _unseen(vibble_items),
+        _unseen(apps_items),
+    ):
         for item in batch:
             if item is not None:
                 tier1.append(item)
@@ -483,7 +516,7 @@ def collect_digest_candidates(
         if len(unique) >= limit:
             break
 
-    return unique, new_resolved
+    return unique, new_resolved, new_meta
 
 
 def fetch_product_page_context(
