@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11565,
-  "updated_at": "2026-12-14T05:46:04+00:00",
+  "last_post_id": 11567,
+  "updated_at": "2026-12-14T07:16:10+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -100,6 +100,13 @@
       "reason": "Tin tức thú vị về khả năng tự trị của AI Agent (Wib và Wob) dựa trên mô hình Anthropic, liên quan đến xu hướng AI Agents và quản lý tài chính tự động.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-14T05:46:04+00:00"
+    },
+    {
+      "post_id": 11567,
+      "status": "published",
+      "reason": "Thông tin quan trọng về Anthropic, các phát hiện mới của AI trong mật mã học và sinh học, cùng các vấn đề về an toàn AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-14T07:16:10+00:00"
     }
   ]
 }
