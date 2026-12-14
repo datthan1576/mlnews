@@ -1,10 +1,11 @@
 {
-  "last_digest_at": "2026-12-14T10:01:24+00:00",
+  "last_digest_at": "2026-12-14T11:01:29+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-14T10:01:24+00:00",
+  "updated_at": "2026-12-14T11:01:29+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
-    "https://exalune.fr"
+    "https://exalune.fr",
+    "https://vibecodedit.com/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -42,7 +43,25 @@
     "https://vibblelaunch.com/app/twistavo": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/compass-revision-network": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/vidmoat": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/vellivex": "https://vellivex.com/?ref=vibblelaunch"
+    "https://vibblelaunch.com/app/vellivex": "https://vellivex.com/?ref=vibblelaunch",
+    "https://madewithlovable.com/projects/recovery-trauma": "https://www.recoverytrauma.com",
+    "https://madewithlovable.com/projects/influencerforge": "https://influencerforge.app",
+    "https://madewithlovable.com/projects/las-vegas-travel-guide": "https://las-vegastravelguide.com",
+    "https://madewithlovable.com/projects/lumara": "https://lumara.se/",
+    "https://madewithlovable.com/projects/mindsweeper": "https://mindssweep.com/",
+    "https://madewithlovable.com/projects/company-site": "https://nexioncorp.com/",
+    "https://madewithbolt.com/projects/openmark": "https://www.openmark.co",
+    "https://madewithbolt.com/projects/clean-url": "https://www.clean-url.com",
+    "https://madewithbolt.com/projects/zombalooza": "https://zombiepalooza.ap",
+    "https://madewithbolt.com/projects/couples-hub": "https://coupleshub.io",
+    "https://madewithbolt.com/projects/grepjob": "https://grepjob.com",
+    "https://madewithbolt.com/projects/tetdle": "https://tetdle.com",
+    "https://vibblelaunch.com/app/gamepad-tester-online---controller-test": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/attoriva": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/locark": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/inreel": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/voyageo-plan-your-perfect-trip": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/totext-ai-transcription-for-iphone-by-lovelace-loom": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -188,6 +207,78 @@
     "https://vibblelaunch.com/app/vellivex": {
       "title": "Vellivex",
       "summary": "Explore Vellivex, a Security & Privacy app by Vellivex. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://madewithlovable.com/projects/recovery-trauma": {
+      "title": "Recovery Trauma",
+      "summary": "Recovery Trauma is a survivor-led trauma recovery platform offering trauma-informed tools, education, community, and therapist discovery, built with Lovable."
+    },
+    "https://madewithlovable.com/projects/influencerforge": {
+      "title": "InfluencerForge",
+      "summary": "InfluencerForge is an AI influencer and UGC ad studio that generates consistent ultra-realistic photoshoots, social content, and motion clips from one AI"
+    },
+    "https://madewithlovable.com/projects/las-vegas-travel-guide": {
+      "title": "Las Vegas Travel Guide",
+      "summary": "Las Vegas Travel Guide helps you plan your trip with AI-generated day plans and up-to-date guides on dining, events, hotels, and more. Built with Lovable."
+    },
+    "https://madewithlovable.com/projects/lumara": {
+      "title": "Lumara",
+      "summary": "Lumara is an AI workspace that transforms meetings, conversations, and ideas into structured projects and tasks, built with Lovable and integrated with"
+    },
+    "https://madewithlovable.com/projects/mindsweeper": {
+      "title": "MindSweeper",
+      "summary": "MindSweeper is a minimalist productivity tool that transforms brain dumps into actionable tasks with focus timers, built with Lovable and Tailwind CSS."
+    },
+    "https://madewithlovable.com/projects/company-site": {
+      "title": "Company Site",
+      "summary": "Nexion Corp offers custom software, AI, and digital transformation services for businesses worldwide, built with Lovable to deliver real outcomes."
+    },
+    "https://madewithbolt.com/projects/openmark": {
+      "title": "Openmark |",
+      "summary": "Live web product built with Bolt: Openmark | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/clean-url": {
+      "title": "Clean URL |",
+      "summary": "Live web product built with Bolt: Clean URL | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/zombalooza": {
+      "title": "Zombalooza |",
+      "summary": "Live web product built with Bolt: Zombalooza | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/couples-hub": {
+      "title": "Couples Hub |",
+      "summary": "Live web product built with Bolt: Couples Hub | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/grepjob": {
+      "title": "GrepJob |",
+      "summary": "Live web product built with Bolt: GrepJob | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/tetdle": {
+      "title": "Tetdle |",
+      "summary": "Live web product built with Bolt: Tetdle | (via Made with Bolt)."
+    },
+    "https://vibblelaunch.com/app/gamepad-tester-online---controller-test": {
+      "title": "Gamepad Tester Online",
+      "summary": "Explore Gamepad Tester Online - Controller Test, a Utilities app by Jaden. See trust signals, screenshots, launch details, and maker verification on..."
+    },
+    "https://vibblelaunch.com/app/attoriva": {
+      "title": "Attoriva",
+      "summary": "Explore Attoriva, a Directories & Resources app by Attoriva. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/locark": {
+      "title": "LocArk",
+      "summary": "Explore LocArk, a Productivity app by Zac Lee. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/inreel": {
+      "title": "inreel",
+      "summary": "Explore inreel, a AI & Machine Learning app by Yan Gao. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/voyageo-plan-your-perfect-trip": {
+      "title": "Voyageo — Plan Your Perfect Trip",
+      "summary": "Explore Voyageo — Plan Your Perfect Trip, a Travel & Local app by Damian. See trust signals, screenshots, launch details, and maker verification on..."
+    },
+    "https://vibblelaunch.com/app/totext-ai-transcription-for-iphone-by-lovelace-loom": {
+      "title": "ToText: AI transcription for iPhone by Lovelace Loom",
+      "summary": "Explore ToText: AI transcription for iPhone by Lovelace Loom, a Productivity app by Lovelace Loom. See trust signals, screenshots, launch details, and..."
     }
   }
 }
