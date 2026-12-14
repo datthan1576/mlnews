@@ -1,36 +1,63 @@
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from mlnews.config import DEFAULT_DIGEST_RSS_FEEDS, Settings
-from mlnews.models import DigestItem
+from mlnews.models import DigestItem, ProductPageContext
 from mlnews.state import DigestStateStore
 
 
-def test_digest_settings_and_state_store_roundtrip_caps_seen_urls(monkeypatch, tmp_path: Path):
+def test_digest_settings_and_state_store_roundtrip_caps_and_interval(monkeypatch, tmp_path: Path):
     monkeypatch.setenv("DIGEST_RSS_FEEDS", "https://a.example/feed, https://b.example/rss")
     monkeypatch.setenv("DIGEST_STATE_PATH", str(tmp_path / "digest_state.json"))
 
     settings = Settings.from_env()
-    assert len(DEFAULT_DIGEST_RSS_FEEDS) == 5
+    assert DEFAULT_DIGEST_RSS_FEEDS == []
     assert settings.digest_rss_feeds == ["https://a.example/feed", "https://b.example/rss"]
     assert settings.digest_state_path == tmp_path / "digest_state.json"
 
     store = DigestStateStore(settings.digest_state_path)
+    # Backward compatibility with legacy state missing last_digest_at/resolved_detail_urls
+    settings.digest_state_path.write_text(
+        '{"last_digest_date": "2026-12-12", "seen_urls": ["https://old.example"]}',
+        encoding="utf-8",
+    )
     st = store.load()
-    assert st.last_digest_date == ""
-    assert st.seen_urls == []
+    assert st.last_digest_at == ""
+    assert store.is_too_soon(st, min_interval_minutes=45) is False
 
-    urls = [f"https://example.com/item-{i}" for i in range(320)]
-    store.record_run(st, date_str="2026-12-11", new_urls=urls)
+    # Rejected-only run updates seen_urls & resolved_detail_urls without touching last_digest_at
+    details = {f"https://dir.example/p/{i}": f"https://app{i}.example" for i in range(520)}
+    urls = [f"https://example.com/item-{i}" for i in range(1020)]
+    store.record_run(st, rejected_urls=urls, resolved_details=details)
+    assert st.last_digest_at == ""
+    assert len(st.seen_urls) == 1000
+    assert st.seen_urls[0] == "https://example.com/item-20"
+    assert st.seen_urls[-1] == "https://example.com/item-1019"
+    assert len(st.resolved_detail_urls) == 500
+    assert "https://dir.example/p/19" not in st.resolved_detail_urls
+    assert "https://dir.example/p/519" in st.resolved_detail_urls
+
+    # Published run updates last_digest_at and enforces 45-minute guard
+    now = datetime(2026, 12, 14, 7, 30, tzinfo=UTC)
+    store.record_run(
+        st,
+        published_url="https://chosen.example",
+        published_at="2026-12-14T07:00:00+00:00",
+    )
     store.save(st)
 
     loaded = store.load()
-    assert loaded.last_digest_date == "2026-12-11"
-    assert len(loaded.seen_urls) == 300
-    assert loaded.seen_urls[0] == "https://example.com/item-20"
-    assert loaded.seen_urls[-1] == "https://example.com/item-319"
+    assert loaded.last_digest_at == "2026-12-14T07:00:00+00:00"
+    assert "https://chosen.example" in loaded.seen_urls
+    assert store.is_too_soon(loaded, now=now, min_interval_minutes=45) is True
+    assert store.is_too_soon(loaded, now=now + timedelta(minutes=20), min_interval_minutes=45) is False
 
-    item = DigestItem(title="Demo", url="https://example.com/1", source="Show HN", score=42)
-    assert item.score == 42
+    item = DigestItem(
+        title="Demo", url="https://example.com/1", source="Made with Lovable", score=42, tool_hint="Lovable"
+    )
+    ctx = ProductPageContext(status="ok", page_title="Demo")
+    assert item.tool_hint == "Lovable"
+    assert ctx.status == "ok"
 
 
 def test_digest_sources_parses_hn_github_rss_atom_and_survives_partial_failure():

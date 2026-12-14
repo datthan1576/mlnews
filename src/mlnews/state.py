@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import os
 import tempfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .models import DigestState, PostRecord, State, utc_now_iso
 
 MAX_RECENT_POSTS = 200
-MAX_DIGEST_SEEN_URLS = 300
+MAX_DIGEST_SEEN_URLS = 1000
+MAX_DETAIL_CACHE = 500
 
 
 def _atomic_write_text(path: Path, payload: str) -> None:
@@ -85,15 +87,55 @@ class DigestStateStore:
         state.updated_at = utc_now_iso()
         _atomic_write_text(self.path, state.model_dump_json(indent=2) + "\n")
 
+    def is_too_soon(
+        self,
+        state: DigestState,
+        *,
+        now: datetime | None = None,
+        min_interval_minutes: int = 45,
+    ) -> bool:
+        """Return True if a spotlight post was published within `min_interval_minutes`."""
+        raw = state.last_digest_at.strip()
+        if not raw:
+            return False
+        try:
+            last_dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        if last_dt.tzinfo is None:
+            last_dt = last_dt.replace(tzinfo=UTC)
+        current = now or datetime.now(UTC)
+        if current.tzinfo is None:
+            current = current.replace(tzinfo=UTC)
+        return (current - last_dt) < timedelta(minutes=min_interval_minutes)
+
     def record_run(
-        self, state: DigestState, *, date_str: str, new_urls: list[str]
+        self,
+        state: DigestState,
+        *,
+        published_url: str | None = None,
+        rejected_urls: list[str] | None = None,
+        resolved_details: dict[str, str] | None = None,
+        published_at: str | None = None,
     ) -> None:
-        """Update last_digest_date and append unique seen_urls capped at MAX_DIGEST_SEEN_URLS."""
-        state.last_digest_date = date_str
+        """Update seen_urls, detail URL cache, and last_digest_at (only on publish)."""
         existing = set(state.seen_urls)
-        for url in new_urls:
+        for url in [*(rejected_urls or []), *([published_url] if published_url else [])]:
             if url and url not in existing:
                 existing.add(url)
                 state.seen_urls.append(url)
         if len(state.seen_urls) > MAX_DIGEST_SEEN_URLS:
             state.seen_urls = state.seen_urls[-MAX_DIGEST_SEEN_URLS:]
+
+        if resolved_details:
+            for detail_url, product_url in resolved_details.items():
+                if not detail_url:
+                    continue
+                state.resolved_detail_urls.pop(detail_url, None)
+                state.resolved_detail_urls[detail_url] = product_url
+            if len(state.resolved_detail_urls) > MAX_DETAIL_CACHE:
+                trimmed = list(state.resolved_detail_urls.items())[-MAX_DETAIL_CACHE:]
+                state.resolved_detail_urls = dict(trimmed)
+
+        if published_url:
+            state.last_digest_at = published_at or utc_now_iso()

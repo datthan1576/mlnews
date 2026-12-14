@@ -31,13 +31,7 @@ DEFAULT_OPENROUTER_MODELS = [
     "openrouter/free",
 ]
 
-DEFAULT_DIGEST_RSS_FEEDS = [
-    "https://www.bensbites.com/feed",
-    "https://www.latent.space/feed",
-    "https://nathanonn.com/feed/",
-    "https://simonwillison.net/atom/everything/",
-    "https://thebootstrappedfounder.com/feed/",
-]
+DEFAULT_DIGEST_RSS_FEEDS: list[str] = []
 
 
 def _parse_bool(raw: str, env_name: str) -> bool:

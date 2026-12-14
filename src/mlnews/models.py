@@ -54,7 +54,7 @@ class State(BaseModel):
 
 
 class DigestItem(BaseModel):
-    """Normalized candidate item for the daily AI product & Vibe Coding digest."""
+    """Normalized candidate item for the hourly Vibe-Coded Product Spotlight."""
 
     title: str
     url: str
@@ -62,11 +62,23 @@ class DigestItem(BaseModel):
     published_at: str = ""
     summary: str = ""
     score: int = 0
+    tool_hint: str = ""
+
+
+class ProductPageContext(BaseModel):
+    """Extracted landing-page context for deep product analysis."""
+
+    status: Literal["ok", "fallback_only", "dead", "transient_error"]
+    page_title: str = ""
+    page_description: str = ""
+    page_excerpt: str = ""
 
 
 class DigestState(BaseModel):
-    """Persistent daily digest state stored in state/digest_state.json."""
+    """Persistent hourly spotlight state stored in state/digest_state.json."""
 
+    last_digest_at: str = ""
     last_digest_date: str = ""
     updated_at: str = ""
     seen_urls: list[str] = Field(default_factory=list)
+    resolved_detail_urls: dict[str, str] = Field(default_factory=dict)
