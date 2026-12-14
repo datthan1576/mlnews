@@ -1,9 +1,10 @@
 {
-  "last_digest_at": "2026-12-14T08:21:00+00:00",
+  "last_digest_at": "2026-12-14T10:01:24+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-14T08:21:00+00:00",
+  "updated_at": "2026-12-14T10:01:24+00:00",
   "seen_urls": [
-    "https://apex-math-play.lovable.app/"
+    "https://apex-math-play.lovable.app/",
+    "https://exalune.fr"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -23,7 +24,25 @@
     "https://vibblelaunch.com/app/dot-symbol-copy-and-paste-dot-text-symbols": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/binary-translator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/invisible-text": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/experi": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/experi": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://madewithlovable.com/projects/dorelingo": "https://dorelingo.com",
+    "https://madewithlovable.com/projects/revizo": "https://examrevizo.online",
+    "https://madewithlovable.com/projects/medicoo": "https://medicoo.lovable.app",
+    "https://madewithlovable.com/projects/snag-mode": "https://snagmode.com/",
+    "https://madewithlovable.com/projects/lockwave-live-radio-tv": "https://lockwave.live/",
+    "https://madewithlovable.com/projects/dealwise": "https://dealwise.ca/exit-right",
+    "https://madewithbolt.com/projects/siam-ferry": "https://siamferry.com/",
+    "https://madewithbolt.com/projects/zombiepalooza": "https://zombiepalooza.app/",
+    "https://madewithbolt.com/projects/aibuilder": "https://zingy-cannoli-9cacce.netlify.app/",
+    "https://madewithbolt.com/projects/dachly": "https://www.dachly.com",
+    "https://madewithbolt.com/projects/banvibecoders": "https://banvibecoders.com",
+    "https://madewithbolt.com/projects/nodecast": "https://getnodecast.com",
+    "https://vibblelaunch.com/app/jogos-futebol": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/wordle-solver-helper-word-finder-for-your-next-guess": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/twistavo": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/compass-revision-network": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/vidmoat": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/vellivex": "https://vellivex.com/?ref=vibblelaunch"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -97,6 +116,78 @@
     "https://vibblelaunch.com/app/experi": {
       "title": "Experi — UK Invoicing for Freelancers & Small Businesses",
       "summary": "Explore Experi for UK invoices, quotes, client records and payment follow-up. Compare the Free starter and Pro context before visiting the product."
+    },
+    "https://madewithlovable.com/projects/dorelingo": {
+      "title": "DoReLingo",
+      "summary": "DoReLingo is a language-learning platform using catchy original songs to teach Japanese, Korean, and French, built with Lovable to make learning fun and"
+    },
+    "https://madewithlovable.com/projects/revizo": {
+      "title": "Revizo",
+      "summary": "Revizo is a premium UK GCSE and A-Level revision platform with exam-style papers, personalised study tools, and AI study assistant Atlas, built with Lovable."
+    },
+    "https://madewithlovable.com/projects/medicoo": {
+      "title": "medicoo",
+      "summary": "Medicoo is a gamified AI-powered medical study app that creates interactive quizzes from notes and PDFs, built with Lovable for med students."
+    },
+    "https://madewithlovable.com/projects/snag-mode": {
+      "title": "Snag Mode",
+      "summary": "Snag Mode is a universal social wishlist that lets you save and share products from any online store, built with Lovable to make shopping social and fun."
+    },
+    "https://madewithlovable.com/projects/lockwave-live-radio-tv": {
+      "title": "Lockwave: Live Radio & TV",
+      "summary": "Lockwave is a live global radio and TV platform built with Lovable, offering an interactive 3D globe to explore thousands of broadcasts worldwide."
+    },
+    "https://madewithlovable.com/projects/dealwise": {
+      "title": "Dealwise",
+      "summary": "DealWise is an AI-powered M&A due diligence and exit readiness platform for SMBs, built with Lovable. It analyzes documents, identifies risks, and accelerates"
+    },
+    "https://madewithbolt.com/projects/siam-ferry": {
+      "title": "Siam Ferry |",
+      "summary": "Live web product built with Bolt: Siam Ferry | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/zombiepalooza": {
+      "title": "Zombiepalooza |",
+      "summary": "Live web product built with Bolt: Zombiepalooza | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/aibuilder": {
+      "title": "AIBuilder |",
+      "summary": "Live web product built with Bolt: AIBuilder | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/dachly": {
+      "title": "Dachly |",
+      "summary": "Live web product built with Bolt: Dachly | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/banvibecoders": {
+      "title": "BanVibeCoders |",
+      "summary": "Live web product built with Bolt: BanVibeCoders | (via Made with Bolt)."
+    },
+    "https://madewithbolt.com/projects/nodecast": {
+      "title": "NodeCast |",
+      "summary": "Live web product built with Bolt: NodeCast | (via Made with Bolt)."
+    },
+    "https://vibblelaunch.com/app/jogos-futebol": {
+      "title": "Jogos Futebol",
+      "summary": "Explore Jogos Futebol, a Sports app by Jogos Futebol. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/wordle-solver-helper-word-finder-for-your-next-guess": {
+      "title": "Wordle Solver & Helper: Word Finder for Your Next Guess",
+      "summary": "Explore Wordle Solver & Helper: Word Finder for Your Next Guess, a Games app by Jaden. See trust signals, screenshots, launch details, and maker..."
+    },
+    "https://vibblelaunch.com/app/twistavo": {
+      "title": "Twistavo",
+      "summary": "Explore Twistavo, a AI & Machine Learning app by Mohamed Abdelouahed. See trust signals, screenshots, launch details, and maker verification on..."
+    },
+    "https://vibblelaunch.com/app/compass-revision-network": {
+      "title": "Compass Revision — Sailing Theory Courses & Practice",
+      "summary": "Find independent sailing, navigation and marine-radio revision through Compass Revision. Choose a study collection and try public course modules."
+    },
+    "https://vibblelaunch.com/app/vidmoat": {
+      "title": "Vidmoat",
+      "summary": "Explore Vidmoat, a Entertainment app by Frederick Abila. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/vellivex": {
+      "title": "Vellivex",
+      "summary": "Explore Vellivex, a Security & Privacy app by Vellivex. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
