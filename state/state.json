@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11580,
-  "updated_at": "2026-12-15T14:00:49+00:00",
+  "last_post_id": 11581,
+  "updated_at": "2026-12-15T15:16:07+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -156,6 +156,13 @@
       "reason": "Bài viết tập trung vào số liệu thống kê tiêu thụ token của các doanh nghiệp Nga trên nền tảng MWS Cloud (một dịch vụ đám mây nội địa của Nga). Đây là thông tin thị trường cục bộ, không mang tính chất ",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T14:00:49+00:00"
+    },
+    {
+      "post_id": 11581,
+      "status": "published",
+      "reason": "Tin tức về ứng dụng thực tế của AI Agent trong doanh nghiệp lớn (NEC), mang tính toàn cầu và có số liệu hiệu quả cụ thể về năng suất lao động.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T15:16:07+00:00"
     }
   ]
 }
