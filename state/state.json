@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11576,
-  "updated_at": "2026-12-15T13:00:53+00:00",
+  "last_post_id": 11580,
+  "updated_at": "2026-12-15T14:00:49+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -149,6 +149,13 @@
       "reason": "Tin tức về việc Sakana AI ra mắt công cụ lập trình mã nguồn mở và mô hình mới, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T13:00:53+00:00"
+    },
+    {
+      "post_id": 11580,
+      "status": "skipped",
+      "reason": "Bài viết tập trung vào số liệu thống kê tiêu thụ token của các doanh nghiệp Nga trên nền tảng MWS Cloud (một dịch vụ đám mây nội địa của Nga). Đây là thông tin thị trường cục bộ, không mang tính chất ",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T14:00:49+00:00"
     }
   ]
 }
