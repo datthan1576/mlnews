@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11574,
-  "updated_at": "2026-12-15T10:16:30+00:00",
+  "last_post_id": 11575,
+  "updated_at": "2026-12-15T11:31:00+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -135,6 +135,13 @@
       "reason": "Nghiên cứu mới về Novel View Synthesis (NAMVIS) được trình bày tại NeurIPS 2026, có mã nguồn mở và hiệu suất vượt trội so với các mô hình Diffusion truyền thống.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T10:16:30+00:00"
+    },
+    {
+      "post_id": 11575,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI tạo 3D mới của Tencent, có tính ứng dụng cao trong đồ họa và game.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T11:31:00+00:00"
     }
   ]
 }
