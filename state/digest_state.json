@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-15T00:02:01+00:00",
+  "last_digest_at": "2026-12-15T01:01:18+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-15T00:02:01+00:00",
+  "updated_at": "2026-12-15T01:01:18+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -18,7 +18,8 @@
     "https://www.recoverytrauma.com",
     "https://influencerforge.app",
     "https://las-vegastravelguide.com",
-    "https://lumara.se/"
+    "https://lumara.se/",
+    "https://sallahfocus.lovable.app/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -89,7 +90,9 @@
     "https://vibblelaunch.com/app/olenri": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/vedamoon": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/gesturesynth": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/apparel-diary": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/apparel-diary": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://madewithlovable.com/projects/sallah-focus": "https://sallahfocus.lovable.app/",
+    "https://vibblelaunch.com/app/advent-with-friends-free-24-or-25-encrypted-secret-doors": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -367,6 +370,14 @@
     "https://vibblelaunch.com/app/apparel-diary": {
       "title": "Apparel Diary",
       "summary": "Explore Apparel Diary, a Business app by Apparel Diary Team. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://madewithlovable.com/projects/sallah-focus": {
+      "title": "Sallah Focus",
+      "summary": "SALLAH FOCUS is a prayer-focused productivity platform built with Lovable that blocks distracting websites at Salah times using a Chrome extension and Windows"
+    },
+    "https://vibblelaunch.com/app/advent-with-friends-free-24-or-25-encrypted-secret-doors": {
+      "title": "Advent With Friends: Free 24 or 25 Encrypted Secret Doors",
+      "summary": "Explore Advent With Friends: Free 24 or 25 Encrypted Secret Doors, a Lifestyle app by JikeJike. See trust signals, screenshots, launch details, and..."
     }
   }
 }
