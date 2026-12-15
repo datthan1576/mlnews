@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-15T22:01:11+00:00",
+  "last_digest_at": "2026-12-15T23:01:21+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-15T22:01:11+00:00",
+  "updated_at": "2026-12-15T23:01:21+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -48,7 +48,9 @@
     "https://beatseek.io",
     "https://www.openmark.co",
     "https://www.clean-url.com",
-    "https://beetlejump.com"
+    "https://beetlejump.com",
+    "https://zombiepalooza.ap",
+    "https://bidboard.games"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -127,7 +129,8 @@
     "https://vibblelaunch.com/app/agnce": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/time-calculator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/1rm-score": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/propr": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/propr": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/anime-champions-x-wiki": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -437,6 +440,10 @@
     "https://vibblelaunch.com/app/propr": {
       "title": "ProPR",
       "summary": "Explore ProPR, a Developer Tools app by Unchained Development OÜ. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/anime-champions-x-wiki": {
+      "title": "Anime Champions X Wiki",
+      "summary": "Explore Anime Champions X Wiki, a Education app by Anime Champions X Wiki. See trust signals, screenshots, launch details, and maker verification on..."
     }
   }
 }
