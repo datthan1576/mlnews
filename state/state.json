@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11568,
-  "updated_at": "2026-12-14T12:46:11+00:00",
+  "last_post_id": 11570,
+  "updated_at": "2026-12-15T03:30:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -114,6 +114,13 @@
       "reason": "Tin tức về model mã nguồn mở mới từ DeepSeek với hiệu suất ấn tượng trong lập trình và AI Agent.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-14T12:46:11+00:00"
+    },
+    {
+      "post_id": 11570,
+      "status": "published",
+      "reason": "Đây là tin tức quan trọng về công nghệ AI Agent mới của OpenAI (Skydive) có khả năng điều khiển máy tính, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T03:30:41+00:00"
     }
   ]
 }
