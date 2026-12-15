@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11575,
-  "updated_at": "2026-12-15T11:31:00+00:00",
+  "last_post_id": 11576,
+  "updated_at": "2026-12-15T13:00:53+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -142,6 +142,13 @@
       "reason": "Tin tức về mô hình AI tạo 3D mới của Tencent, có tính ứng dụng cao trong đồ họa và game.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T11:31:00+00:00"
+    },
+    {
+      "post_id": 11576,
+      "status": "published",
+      "reason": "Tin tức về việc Sakana AI ra mắt công cụ lập trình mã nguồn mở và mô hình mới, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T13:00:53+00:00"
     }
   ]
 }
