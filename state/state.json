@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11581,
-  "updated_at": "2026-12-15T15:16:07+00:00",
+  "last_post_id": 11582,
+  "updated_at": "2026-12-15T16:46:22+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -163,6 +163,13 @@
       "reason": "Tin tức về ứng dụng thực tế của AI Agent trong doanh nghiệp lớn (NEC), mang tính toàn cầu và có số liệu hiệu quả cụ thể về năng suất lao động.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T15:16:07+00:00"
+    },
+    {
+      "post_id": 11582,
+      "status": "published",
+      "reason": "Nghiên cứu của Anthropic về việc mở rộng quy mô AI Agent trong nội bộ doanh nghiệp là thông tin kỹ thuật quan trọng và có giá trị tham khảo cao cho kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-15T16:46:22+00:00"
     }
   ]
 }
