@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-15T06:01:17+00:00",
+  "last_digest_at": "2026-12-15T07:01:05+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-15T06:01:17+00:00",
+  "updated_at": "2026-12-15T07:01:05+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -26,7 +26,8 @@
     "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://aurora-search-insight.lovable.app/",
     "https://fabfelinefunhouse.lovable.app",
-    "https://advertisingprotocols.com"
+    "https://advertisingprotocols.com",
+    "https://theailyceum.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -101,7 +102,9 @@
     "https://madewithlovable.com/projects/sallah-focus": "https://sallahfocus.lovable.app/",
     "https://vibblelaunch.com/app/advent-with-friends-free-24-or-25-encrypted-secret-doors": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/gameschart": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/clearins": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/clearins": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/agnce": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/time-calculator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -395,6 +398,14 @@
     "https://vibblelaunch.com/app/clearins": {
       "title": "ClearIns",
       "summary": "Explore ClearIns, a Productivity app by ClearIns. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/agnce": {
+      "title": "AGNCE",
+      "summary": "Explore AGNCE, a Finance app by AGNCE. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/time-calculator": {
+      "title": "Time Calculator",
+      "summary": "Explore Time Calculator, a Productivity app by Jaden. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
