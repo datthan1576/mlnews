@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-15T18:01:21+00:00",
+  "last_digest_at": "2026-12-15T19:01:39+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-15T18:01:21+00:00",
+  "updated_at": "2026-12-15T19:01:39+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -41,7 +41,9 @@
     "https://zombiepalooza.app/",
     "https://asciitree.reorx.com",
     "https://zingy-cannoli-9cacce.netlify.app/",
-    "https://www.dachly.com"
+    "https://www.dachly.com",
+    "https://banvibecoders.com",
+    "https://babel-life.netlify.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -118,7 +120,8 @@
     "https://vibblelaunch.com/app/gameschart": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/clearins": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/agnce": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/time-calculator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/time-calculator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/1rm-score": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -420,6 +423,10 @@
     "https://vibblelaunch.com/app/time-calculator": {
       "title": "Time Calculator",
       "summary": "Explore Time Calculator, a Productivity app by Jaden. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/1rm-score": {
+      "title": "1RM Score",
+      "summary": "Explore 1RM Score, a Health & Fitness app by Jacky Jian. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
