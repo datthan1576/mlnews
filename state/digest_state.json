@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T10:01:11+00:00",
+  "last_digest_at": "2026-12-16T11:01:51+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T10:01:11+00:00",
+  "updated_at": "2026-12-16T11:01:51+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -61,7 +61,8 @@
     "https://carbscan.ai",
     "https://cowboy.raymelon.com",
     "https://www.crosscanon.com",
-    "https://davit.app"
+    "https://davit.app",
+    "https://chromewebstore.google.com/detail/decayblock/lpljcnalipecdlmafjahhdeghgdepdjg"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -145,7 +146,8 @@
     "https://madewithlovable.com/projects/proficiency-digital-planner-and-study-website": "https://proficiency.lovable.app",
     "https://vibblelaunch.com/app/pawglance": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/replynative": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/loppee": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/loppee": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/cutready": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -475,6 +477,10 @@
     "https://vibblelaunch.com/app/loppee": {
       "title": "Loppee",
       "summary": "Explore Loppee, a Directories & Resources app by Loppee Inc. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/cutready": {
+      "title": "CutReady",
+      "summary": "Explore CutReady, a Design app by CutReady. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
