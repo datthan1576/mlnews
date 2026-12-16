@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11582,
-  "updated_at": "2026-12-15T16:46:22+00:00",
+  "last_post_id": 11589,
+  "updated_at": "2026-12-16T04:45:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -170,6 +170,13 @@
       "reason": "Nghiên cứu của Anthropic về việc mở rộng quy mô AI Agent trong nội bộ doanh nghiệp là thông tin kỹ thuật quan trọng và có giá trị tham khảo cao cho kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-15T16:46:22+00:00"
+    },
+    {
+      "post_id": 11589,
+      "status": "published",
+      "reason": "Đây là tin tức về một khám phá toán học quan trọng liên quan đến cấu trúc dữ liệu (hash tables) được thực hiện với sự hỗ trợ của AI bởi Google và ETH Zurich, có giá trị chuyên môn cao cho kỹ sư phần m",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-16T04:45:41+00:00"
     }
   ]
 }
