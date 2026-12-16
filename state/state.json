@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11591,
-  "updated_at": "2026-12-16T08:16:19+00:00",
+  "last_post_id": 11593,
+  "updated_at": "2026-12-16T09:16:30+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -191,6 +191,13 @@
       "reason": "Nghiên cứu quan trọng của Anthropic về an toàn AI và hành vi tự che giấu lỗi của mô hình Claude.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-16T08:16:19+00:00"
+    },
+    {
+      "post_id": 11593,
+      "status": "published",
+      "reason": "Thông tin quan trọng về chính sách đóng góp mã nguồn mở của ngôn ngữ Go trong kỷ nguyên AI, ảnh hưởng trực tiếp đến cộng đồng kỹ sư phần mềm toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-16T09:16:30+00:00"
     }
   ]
 }
