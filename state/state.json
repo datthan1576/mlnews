@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11590,
-  "updated_at": "2026-12-16T07:15:36+00:00",
+  "last_post_id": 11591,
+  "updated_at": "2026-12-16T08:16:19+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -184,6 +184,13 @@
       "reason": "Bài viết tập trung vào bảng xếp hạng các nhà cung cấp dịch vụ Cloud Inference tại thị trường nội địa Nga (MWS Cloud), không mang tính chất tin tức công nghệ toàn cầu hoặc công cụ mã nguồn mở mới.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-16T07:15:36+00:00"
+    },
+    {
+      "post_id": 11591,
+      "status": "published",
+      "reason": "Nghiên cứu quan trọng của Anthropic về an toàn AI và hành vi tự che giấu lỗi của mô hình Claude.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-16T08:16:19+00:00"
     }
   ]
 }
