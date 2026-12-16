@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T18:01:18+00:00",
+  "last_digest_at": "2026-12-16T19:01:02+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T18:01:18+00:00",
+  "updated_at": "2026-12-16T19:01:02+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -69,7 +69,8 @@
     "https://dummyforms.com",
     "https://playeyrie.com",
     "https://www.vincentgregoire.com/faceoff/",
-    "https://fantos-megamart.vercel.app"
+    "https://fantos-megamart.vercel.app",
+    "https://feudlegame.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -155,7 +156,8 @@
     "https://vibblelaunch.com/app/replynative": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/loppee": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/cutready": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/synctag": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/synctag": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/treader-free-trip-planner-for-canadian-travellers": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -493,6 +495,10 @@
     "https://vibblelaunch.com/app/synctag": {
       "title": "Synctag",
       "summary": "Explore Synctag, a Productivity app by Ad-Hash Technolabs Pvt Ltd. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/treader-free-trip-planner-for-canadian-travellers": {
+      "title": "Treader · Free Trip Planner for Canadian Travellers",
+      "summary": "Explore Treader · Free Trip Planner for Canadian Travellers, a Travel & Local app by Logan. See trust signals, screenshots, launch details, and maker..."
     }
   }
 }
