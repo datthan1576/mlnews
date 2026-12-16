@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T05:01:08+00:00",
+  "last_digest_at": "2026-12-16T06:01:19+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T05:01:08+00:00",
+  "updated_at": "2026-12-16T06:01:19+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -56,7 +56,8 @@
     "https://grepjob.com",
     "https://tetdle.com",
     "https://toolsapp.work",
-    "https://braincell.lol"
+    "https://braincell.lol",
+    "https://builtbyvibe.dev"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -138,7 +139,8 @@
     "https://vibblelaunch.com/app/propr": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/anime-champions-x-wiki": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://madewithlovable.com/projects/proficiency-digital-planner-and-study-website": "https://proficiency.lovable.app",
-    "https://vibblelaunch.com/app/pawglance": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/pawglance": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/replynative": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -460,6 +462,10 @@
     "https://vibblelaunch.com/app/pawglance": {
       "title": "PawGlance",
       "summary": "Explore PawGlance, a Pets & Animals app by Felix Ones. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/replynative": {
+      "title": "ReplyNative",
+      "summary": "Explore ReplyNative, a Translation & Localization app by Ömer Faruk Örsel. See trust signals, screenshots, launch details, and maker verification on..."
     }
   }
 }
