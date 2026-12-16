@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T15:01:38+00:00",
+  "last_digest_at": "2026-12-16T16:01:40+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T15:01:38+00:00",
+  "updated_at": "2026-12-16T16:01:40+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -66,7 +66,8 @@
     "https://apps.apple.com/app/dog-e-dex/id6741032284",
     "https://gisnep.com/doomscroll",
     "https://drawafish.com",
-    "https://dummyforms.com"
+    "https://dummyforms.com",
+    "https://playeyrie.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -151,7 +152,8 @@
     "https://vibblelaunch.com/app/pawglance": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/replynative": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/loppee": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/cutready": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/cutready": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/synctag": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -485,6 +487,10 @@
     "https://vibblelaunch.com/app/cutready": {
       "title": "CutReady",
       "summary": "Explore CutReady, a Design app by CutReady. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
+    },
+    "https://vibblelaunch.com/app/synctag": {
+      "title": "Synctag",
+      "summary": "Explore Synctag, a Productivity app by Ad-Hash Technolabs Pvt Ltd. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
