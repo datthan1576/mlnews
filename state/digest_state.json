@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T00:01:25+00:00",
+  "last_digest_at": "2026-12-16T01:01:05+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T00:01:25+00:00",
+  "updated_at": "2026-12-16T01:01:05+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -51,7 +51,8 @@
     "https://beetlejump.com",
     "https://zombiepalooza.ap",
     "https://bidboard.games",
-    "https://coupleshub.io"
+    "https://coupleshub.io",
+    "https://proficiency.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -131,7 +132,9 @@
     "https://vibblelaunch.com/app/time-calculator": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/1rm-score": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/propr": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/anime-champions-x-wiki": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/anime-champions-x-wiki": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://madewithlovable.com/projects/proficiency-digital-planner-and-study-website": "https://proficiency.lovable.app",
+    "https://vibblelaunch.com/app/pawglance": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -445,6 +448,14 @@
     "https://vibblelaunch.com/app/anime-champions-x-wiki": {
       "title": "Anime Champions X Wiki",
       "summary": "Explore Anime Champions X Wiki, a Education app by Anime Champions X Wiki. See trust signals, screenshots, launch details, and maker verification on..."
+    },
+    "https://madewithlovable.com/projects/proficiency-digital-planner-and-study-website": {
+      "title": "Proficiency",
+      "summary": "Proficiency is a free digital planner and study website that organizes tasks, creates custom schedules, and includes gamification and AI support, built with"
+    },
+    "https://vibblelaunch.com/app/pawglance": {
+      "title": "PawGlance",
+      "summary": "Explore PawGlance, a Pets & Animals app by Felix Ones. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
