@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-16T20:01:36+00:00",
+  "last_digest_at": "2026-12-16T21:01:16+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-16T20:01:36+00:00",
+  "updated_at": "2026-12-16T21:01:16+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -71,7 +71,8 @@
     "https://www.vincentgregoire.com/faceoff/",
     "https://fantos-megamart.vercel.app",
     "https://feudlegame.com",
-    "https://www.flowbound.app"
+    "https://www.flowbound.app",
+    "https://fly.pieter.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -158,7 +159,8 @@
     "https://vibblelaunch.com/app/loppee": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/cutready": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
     "https://vibblelaunch.com/app/synctag": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
-    "https://vibblelaunch.com/app/treader-free-trip-planner-for-canadian-travellers": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
+    "https://vibblelaunch.com/app/treader-free-trip-planner-for-canadian-travellers": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer",
+    "https://vibblelaunch.com/app/bujit": "https://www.pagelensai.com/?utm_source=vibblelaunch&utm_medium=seo_feeder&utm_campaign=directory_to_pagelens&utm_content=sitewide_footer"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -500,6 +502,10 @@
     "https://vibblelaunch.com/app/treader-free-trip-planner-for-canadian-travellers": {
       "title": "Treader · Free Trip Planner for Canadian Travellers",
       "summary": "Explore Treader · Free Trip Planner for Canadian Travellers, a Travel & Local app by Logan. See trust signals, screenshots, launch details, and maker..."
+    },
+    "https://vibblelaunch.com/app/bujit": {
+      "title": "Bujit",
+      "summary": "Explore Bujit, a Finance app by Abubakr Latif. See trust signals, screenshots, launch details, and maker verification on VibbleLaunch."
     }
   }
 }
