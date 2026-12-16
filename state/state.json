@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11597,
-  "updated_at": "2026-12-16T14:11:44+00:00",
+  "last_post_id": 11598,
+  "updated_at": "2026-12-16T15:16:07+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -226,6 +226,13 @@
       "reason": "RULE_AD_MARKER",
       "model_used": "",
       "processed_at": "2026-12-16T14:11:44+00:00"
+    },
+    {
+      "post_id": 11598,
+      "status": "published",
+      "reason": "Tin tức về mô hình mới Gemini Decision 2 của Google DeepMind, rất hữu ích cho kỹ sư AI/ML trong việc tối ưu hóa chi phí và tốc độ xử lý.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-16T15:16:07+00:00"
     }
   ]
 }
