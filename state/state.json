@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11595,
-  "updated_at": "2026-12-16T11:15:52+00:00",
+  "last_post_id": 11596,
+  "updated_at": "2026-12-16T13:30:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -212,6 +212,13 @@
       "reason": "Bài viết cung cấp các dự báo quan trọng về xu hướng AI toàn cầu năm 2027 từ The Information, liên quan đến hạ tầng, bảo mật và mô hình kinh doanh của các ông lớn như NVIDIA, OpenAI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-16T11:15:52+00:00"
+    },
+    {
+      "post_id": 11596,
+      "status": "published",
+      "reason": "Thông tin về xu hướng định giá và vốn hóa thị trường của Anthropic so với thị trường Crypto, phản ánh sự chuyển dịch dòng vốn trong ngành công nghệ toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-16T13:30:50+00:00"
     }
   ]
 }
