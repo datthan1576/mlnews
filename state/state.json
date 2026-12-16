@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11593,
-  "updated_at": "2026-12-16T09:16:30+00:00",
+  "last_post_id": 11594,
+  "updated_at": "2026-12-16T10:15:37+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -198,6 +198,13 @@
       "reason": "Thông tin quan trọng về chính sách đóng góp mã nguồn mở của ngôn ngữ Go trong kỷ nguyên AI, ảnh hưởng trực tiếp đến cộng đồng kỹ sư phần mềm toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-16T09:16:30+00:00"
+    },
+    {
+      "post_id": 11594,
+      "status": "skipped",
+      "reason": "RULE_AD_MARKER",
+      "model_used": "",
+      "processed_at": "2026-12-16T10:15:37+00:00"
     }
   ]
 }
