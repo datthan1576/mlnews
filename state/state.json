@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11617,
-  "updated_at": "2026-12-17T15:16:09+00:00",
+  "last_post_id": 11618,
+  "updated_at": "2026-12-17T16:15:54+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -296,6 +296,13 @@
       "reason": "Nội dung quá ngắn, mang tính cá nhân và không cung cấp thông tin kỹ thuật hay tin tức hữu ích cho cộng đồng AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-17T15:16:09+00:00"
+    },
+    {
+      "post_id": 11618,
+      "status": "published",
+      "reason": "Tin tức về việc Mistral AI phát hành các mô hình ngôn ngữ mới (NemoChonk) là thông tin quan trọng đối với cộng đồng AI/ML toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-17T16:15:54+00:00"
     }
   ]
 }
