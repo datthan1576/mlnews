@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11606,
-  "updated_at": "2026-12-17T05:15:33+00:00",
+  "last_post_id": 11608,
+  "updated_at": "2026-12-17T08:16:24+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -247,6 +247,20 @@
       "reason": "Tin tức quan trọng về AI và bảo mật toàn cầu, nghiên cứu ứng dụng LLM trong mật mã học.",
       "model_used": "gemini:gemini-2.5-flash",
       "processed_at": "2026-12-17T05:15:33+00:00"
+    },
+    {
+      "post_id": 11607,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI mã nguồn mở mới từ Perplexity, có kết quả benchmark ấn tượng và kỹ thuật huấn luyện Multi-Agent RL.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-17T08:16:05+00:00"
+    },
+    {
+      "post_id": 11608,
+      "status": "published",
+      "reason": "Thông tin quan trọng về an toàn AI và quản trị nội bộ tại Anthropic, một trong những công ty AI hàng đầu thế giới.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-17T08:16:24+00:00"
     }
   ]
 }
