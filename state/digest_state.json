@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-17T02:01:01+00:00",
+  "last_digest_at": "2026-12-17T03:01:45+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-17T02:01:01+00:00",
+  "updated_at": "2026-12-17T03:01:45+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -77,7 +77,8 @@
     "https://fullsend.game",
     "https://otobiz.ai/",
     "https://persimmonplanner.lovable.app",
-    "https://farna.dev/"
+    "https://farna.dev/",
+    "https://consistentcharacterai.com/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -184,7 +185,13 @@
     "https://vibblelaunch.com/app/slomo-screen-time-control": "https://slomo.jhayr.com/",
     "https://vibblelaunch.com/app/prostorad-ring-size-finder": "https://prostorad.ru/kak-uznat-razmer-kolca-devushki-dlya-predlozheniya",
     "https://vibblelaunch.com/app/herculean": "https://herculean.chat/",
-    "https://vibblelaunch.com/app/cosmiq-intelligence-without-limits": "https://getcosmiq.app/"
+    "https://vibblelaunch.com/app/cosmiq-intelligence-without-limits": "https://getcosmiq.app/",
+    "https://vibblelaunch.com/app/blockskinlab": "https://blockskinlab.com/",
+    "https://vibblelaunch.com/app/outreach-index": "https://outreach-index.com/",
+    "https://vibblelaunch.com/app/openpond": "https://openpond.ai/",
+    "https://vibblelaunch.com/app/discfield-bag-check": "https://discfield.com/bag-check",
+    "https://vibblelaunch.com/app/giraffe-hosting": "https://giraffehosting.co.uk/",
+    "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -606,6 +613,30 @@
     "https://vibblelaunch.com/app/cosmiq-intelligence-without-limits": {
       "title": "COSMIQ — Intelligence Without Limits",
       "summary": "COSMIQ is a free, voice-driven AI tutor with 8 expert professors, a smart whiteboard, homework help, mock tests, and…"
+    },
+    "https://vibblelaunch.com/app/blockskinlab": {
+      "title": "BlockSkinLab",
+      "summary": "Convert images into Minecraft skins, edit them in 3D, and remap Slim or Classic arms."
+    },
+    "https://vibblelaunch.com/app/outreach-index": {
+      "title": "Outreach Index",
+      "summary": "B2B outreach research: tools, prices and data"
+    },
+    "https://vibblelaunch.com/app/openpond": {
+      "title": "OpenPond",
+      "summary": "Managed GRPO/SFT fine-tuning for open models, from your data or agent traces"
+    },
+    "https://vibblelaunch.com/app/discfield-bag-check": {
+      "title": "DiscField Bag Check",
+      "summary": "Build a disc golf bag and see which discs cover the same shots"
+    },
+    "https://vibblelaunch.com/app/giraffe-hosting": {
+      "title": "Giraffe Hosting",
+      "summary": "Web, WordPress and VPS hosting with domain registration."
+    },
+    "https://vibblelaunch.com/app/desi-machines": {
+      "title": "Desi Machines",
+      "summary": "Compare models before asking for a quote"
     }
   }
 }
