@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11614,
-  "updated_at": "2026-12-17T13:16:14+00:00",
+  "last_post_id": 11617,
+  "updated_at": "2026-12-17T15:16:09+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -289,6 +289,13 @@
       "reason": "Tin tức toàn cầu về ứng dụng AI trong kiểm định và rà soát các nghiên cứu khoa học",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-17T13:16:14+00:00"
+    },
+    {
+      "post_id": 11617,
+      "status": "skipped",
+      "reason": "Nội dung quá ngắn, mang tính cá nhân và không cung cấp thông tin kỹ thuật hay tin tức hữu ích cho cộng đồng AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-17T15:16:09+00:00"
     }
   ]
 }
