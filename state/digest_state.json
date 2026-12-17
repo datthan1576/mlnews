@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-17T01:01:11+00:00",
+  "last_digest_at": "2026-12-17T02:01:01+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-17T01:01:11+00:00",
+  "updated_at": "2026-12-17T02:01:01+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -76,7 +76,8 @@
     "https://foundertrace.com",
     "https://fullsend.game",
     "https://otobiz.ai/",
-    "https://persimmonplanner.lovable.app"
+    "https://persimmonplanner.lovable.app",
+    "https://farna.dev/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -177,7 +178,13 @@
     "https://vibblelaunch.com/app/imagetoimageai": "https://image-to-image-ai.app/",
     "https://vibblelaunch.com/app/chess-academy-software": "https://chessacademysoftware.com/",
     "https://vibblelaunch.com/app/utobo-email": "https://utobo.com/email",
-    "https://vibblelaunch.com/app/flaship": "https://flaship.com/"
+    "https://vibblelaunch.com/app/flaship": "https://flaship.com/",
+    "https://vibblelaunch.com/app/digikarmi": "https://digikarmi.ai/",
+    "https://vibblelaunch.com/app/2tul-room-planner": "https://room.2tul.win/en",
+    "https://vibblelaunch.com/app/slomo-screen-time-control": "https://slomo.jhayr.com/",
+    "https://vibblelaunch.com/app/prostorad-ring-size-finder": "https://prostorad.ru/kak-uznat-razmer-kolca-devushki-dlya-predlozheniya",
+    "https://vibblelaunch.com/app/herculean": "https://herculean.chat/",
+    "https://vibblelaunch.com/app/cosmiq-intelligence-without-limits": "https://getcosmiq.app/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -575,6 +582,30 @@
     "https://vibblelaunch.com/app/flaship": {
       "title": "FlashIP",
       "summary": "Global residential, mobile, ISP and datacenter proxies"
+    },
+    "https://vibblelaunch.com/app/digikarmi": {
+      "title": "DigiKarmi",
+      "summary": "An AI employee that works across desktop apps. Built in India for the world"
+    },
+    "https://vibblelaunch.com/app/2tul-room-planner": {
+      "title": "2tul Room Planner",
+      "summary": "Check whether your furniture fits, then estimate flooring from the same measurements."
+    },
+    "https://vibblelaunch.com/app/slomo-screen-time-control": {
+      "title": "SloMo: Screen Time Control",
+      "summary": "Block distracting apps during study time and keep your notes and calculator available"
+    },
+    "https://vibblelaunch.com/app/prostorad-ring-size-finder": {
+      "title": "Prostorad Ring Size Finder",
+      "summary": "Estimate a Russian ring size in your browser from a ring that already fits."
+    },
+    "https://vibblelaunch.com/app/herculean": {
+      "title": "Herculean",
+      "summary": "Personal planning and execution"
+    },
+    "https://vibblelaunch.com/app/cosmiq-intelligence-without-limits": {
+      "title": "COSMIQ — Intelligence Without Limits",
+      "summary": "COSMIQ is a free, voice-driven AI tutor with 8 expert professors, a smart whiteboard, homework help, mock tests, and…"
     }
   }
 }
