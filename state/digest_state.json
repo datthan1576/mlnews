@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-17T00:02:11+00:00",
+  "last_digest_at": "2026-12-17T01:01:11+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-17T00:02:11+00:00",
+  "updated_at": "2026-12-17T01:01:11+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -75,7 +75,8 @@
     "https://fly.pieter.com",
     "https://foundertrace.com",
     "https://fullsend.game",
-    "https://otobiz.ai/"
+    "https://otobiz.ai/",
+    "https://persimmonplanner.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -169,7 +170,14 @@
     "https://vibblelaunch.com/app/consistentcharacterai": "https://consistentcharacterai.com/",
     "https://vibblelaunch.com/app/hueyak": "https://hueyak.com/",
     "https://vibblelaunch.com/app/arabic-stories-for-children": "https://qisasatfal.com/",
-    "https://vibblelaunch.com/app/formspool": "https://formspool.com/"
+    "https://vibblelaunch.com/app/formspool": "https://formspool.com/",
+    "https://madewithlovable.com/projects/persimmon-planner": "https://persimmonplanner.lovable.app",
+    "https://vibblelaunch.com/app/calclion---online-free-calculators": "https://calclion.com/",
+    "https://vibblelaunch.com/app/secretpicker": "https://secretpicker.com/",
+    "https://vibblelaunch.com/app/imagetoimageai": "https://image-to-image-ai.app/",
+    "https://vibblelaunch.com/app/chess-academy-software": "https://chessacademysoftware.com/",
+    "https://vibblelaunch.com/app/utobo-email": "https://utobo.com/email",
+    "https://vibblelaunch.com/app/flaship": "https://flaship.com/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -539,6 +547,34 @@
     "https://vibblelaunch.com/app/formspool": {
       "title": "FormsPool",
       "summary": "Hosted HTML form mailer and form backend for modern websites."
+    },
+    "https://madewithlovable.com/projects/persimmon-planner": {
+      "title": "Persimmon Planner",
+      "summary": "Persimmon Planner is a simple time-boxed daily planner and timer built with Lovable, helping users organize their day with a calm timeline and track time"
+    },
+    "https://vibblelaunch.com/app/calclion---online-free-calculators": {
+      "title": "CalcLion",
+      "summary": "88 free online calculators that show step-by-step working, no sign-up required"
+    },
+    "https://vibblelaunch.com/app/secretpicker": {
+      "title": "SecretPicker",
+      "summary": "Organize a Secret Santa draw with exclusions and private reveal links"
+    },
+    "https://vibblelaunch.com/app/imagetoimageai": {
+      "title": "ImageToImageAI",
+      "summary": "Turn any photo into a new image with AI"
+    },
+    "https://vibblelaunch.com/app/chess-academy-software": {
+      "title": "Chess Academy Software",
+      "summary": "Free planner for chess academies: fees, coach pay, rent and net"
+    },
+    "https://vibblelaunch.com/app/utobo-email": {
+      "title": "utobo Email",
+      "summary": "utobo Email: transactional, marketing and cold outreach email in one place."
+    },
+    "https://vibblelaunch.com/app/flaship": {
+      "title": "FlashIP",
+      "summary": "Global residential, mobile, ISP and datacenter proxies"
     }
   }
 }
