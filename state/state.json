@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11611,
-  "updated_at": "2026-12-17T10:15:50+00:00",
+  "last_post_id": 11613,
+  "updated_at": "2026-12-17T12:15:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -275,6 +275,13 @@
       "reason": "Tin tức quan trọng về an toàn AI và nội bộ Anthropic từ cựu trưởng nhóm an toàn",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-17T10:15:50+00:00"
+    },
+    {
+      "post_id": 11613,
+      "status": "published",
+      "reason": "Bài viết về ứng dụng kiến trúc Transformer trong nghiên cứu vật lý hạt nhân (kính thiên văn neutrino), mang tính kỹ thuật và khoa học cao, phù hợp với cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-17T12:15:50+00:00"
     }
   ]
 }
