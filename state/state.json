@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11610,
-  "updated_at": "2026-12-17T09:00:44+00:00",
+  "last_post_id": 11611,
+  "updated_at": "2026-12-17T10:15:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -268,6 +268,13 @@
       "reason": "RULE_AD_MARKER",
       "model_used": "",
       "processed_at": "2026-12-17T09:00:44+00:00"
+    },
+    {
+      "post_id": 11611,
+      "status": "published",
+      "reason": "Tin tức quan trọng về an toàn AI và nội bộ Anthropic từ cựu trưởng nhóm an toàn",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-17T10:15:50+00:00"
     }
   ]
 }
