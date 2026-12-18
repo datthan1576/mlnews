@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11618,
-  "updated_at": "2026-12-17T16:15:54+00:00",
+  "last_post_id": 11620,
+  "updated_at": "2026-12-18T05:01:26+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -303,6 +303,13 @@
       "reason": "Tin tức về việc Mistral AI phát hành các mô hình ngôn ngữ mới (NemoChonk) là thông tin quan trọng đối với cộng đồng AI/ML toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-17T16:15:54+00:00"
+    },
+    {
+      "post_id": 11620,
+      "status": "published",
+      "reason": "Tin tức quan trọng về ứng dụng AI (Claude/Anthropic) trong nghiên cứu khoa học và sinh học mang tính toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T05:01:26+00:00"
     }
   ]
 }
