@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11625,
-  "updated_at": "2026-12-18T13:16:11+00:00",
+  "last_post_id": 11629,
+  "updated_at": "2026-12-18T14:16:14+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -345,6 +345,13 @@
       "reason": "Thảo luận về ý thức AI giữa CEO Anthropic và Ben Affleck, mang tính chất tin tức công nghệ toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T13:16:11+00:00"
+    },
+    {
+      "post_id": 11629,
+      "status": "published",
+      "reason": "Bài viết cung cấp thông tin về các hướng dẫn và công cụ quốc tế từ ICC liên quan đến quản lý rủi ro AI, bảo vệ sở hữu trí tuệ (IP) và đạo đức AI, vốn là những chủ đề quan trọng đối với kỹ sư và doanh ",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T14:16:14+00:00"
     }
   ]
 }
