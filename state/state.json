@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11620,
-  "updated_at": "2026-12-18T05:01:26+00:00",
+  "last_post_id": 11622,
+  "updated_at": "2026-12-18T06:46:13+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -310,6 +310,20 @@
       "reason": "Tin tức quan trọng về ứng dụng AI (Claude/Anthropic) trong nghiên cứu khoa học và sinh học mang tính toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T05:01:26+00:00"
+    },
+    {
+      "post_id": 11621,
+      "status": "skipped",
+      "reason": "Thông báo cập nhật ảnh đại diện của kênh, không chứa nội dung chuyên môn về AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T06:46:06+00:00"
+    },
+    {
+      "post_id": 11622,
+      "status": "published",
+      "reason": "Thông tin về bản cập nhật lớn của framework PyTorch (v2.16) với nhiều cải tiến quan trọng về hiệu suất và hỗ trợ phần cứng.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T06:46:13+00:00"
     }
   ]
 }
