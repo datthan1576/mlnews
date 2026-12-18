@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11630,
-  "updated_at": "2026-12-18T15:30:47+00:00",
+  "last_post_id": 11631,
+  "updated_at": "2026-12-18T16:46:15+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -359,6 +359,13 @@
       "reason": "Đây là tin tức về mô hình AI mã nguồn mở mới của Google chuyên biệt cho lĩnh vực y sinh, có tính ứng dụng cao và hỗ trợ nhiều công cụ kỹ thuật phổ biến.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T15:30:47+00:00"
+    },
+    {
+      "post_id": 11631,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI mới của Google (Gemini Helium) có tính ứng dụng cao cho kỹ sư trong việc lập trình và xây dựng AI Agent.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T16:46:15+00:00"
     }
   ]
 }
