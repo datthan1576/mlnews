@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-18T05:01:47+00:00",
+  "last_digest_at": "2026-12-18T07:52:22+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-18T05:01:47+00:00",
+  "updated_at": "2026-12-18T07:52:22+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -87,7 +87,8 @@
     "https://image-to-image-ai.app/",
     "https://chessacademysoftware.com/",
     "https://dashclone.lovable.app",
-    "https://utobo.com/email"
+    "https://utobo.com/email",
+    "https://thetentdrop.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -201,7 +202,8 @@
     "https://vibblelaunch.com/app/discfield-bag-check": "https://discfield.com/bag-check",
     "https://vibblelaunch.com/app/giraffe-hosting": "https://giraffehosting.co.uk/",
     "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/",
-    "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app"
+    "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app",
+    "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -651,6 +653,10 @@
     "https://madewithlovable.com/projects/rushmetry": {
       "title": "Rushmetry",
       "summary": "Rushmetry is a Geometry Dash clone game in development, built with Lovable. Play cube, spikes, and blocks challenges with daily updates."
+    },
+    "https://madewithlovable.com/projects/tentdrop": {
+      "title": "TentDrop",
+      "summary": "TentDrop offers instant alerts and wake-up calls for sold-out National Park campsites and USFS fire lookouts, built with Lovable for seamless booking."
     }
   }
 }
