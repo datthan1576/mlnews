@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11629,
-  "updated_at": "2026-12-18T14:16:14+00:00",
+  "last_post_id": 11630,
+  "updated_at": "2026-12-18T15:30:47+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -352,6 +352,13 @@
       "reason": "Bài viết cung cấp thông tin về các hướng dẫn và công cụ quốc tế từ ICC liên quan đến quản lý rủi ro AI, bảo vệ sở hữu trí tuệ (IP) và đạo đức AI, vốn là những chủ đề quan trọng đối với kỹ sư và doanh ",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T14:16:14+00:00"
+    },
+    {
+      "post_id": 11630,
+      "status": "published",
+      "reason": "Đây là tin tức về mô hình AI mã nguồn mở mới của Google chuyên biệt cho lĩnh vực y sinh, có tính ứng dụng cao và hỗ trợ nhiều công cụ kỹ thuật phổ biến.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T15:30:47+00:00"
     }
   ]
 }
