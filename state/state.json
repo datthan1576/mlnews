@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11623,
-  "updated_at": "2026-12-18T08:16:00+00:00",
+  "last_post_id": 11624,
+  "updated_at": "2026-12-18T09:16:16+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -331,6 +331,13 @@
       "reason": "Bài viết là nội dung quảng cáo cho dịch vụ viễn thông và trợ lý AI của nhà mạng Beeline tại Nga, chỉ dành cho đối tượng kinh doanh tại địa phương (IP, tự doanh).",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T08:16:00+00:00"
+    },
+    {
+      "post_id": 11624,
+      "status": "published",
+      "reason": "Đây là tin tức công nghệ quan trọng về việc Google DeepMind sử dụng AI (AlphaProof Code/Gemini) để xác minh hình thức (formal verification) cho giao thức bảo mật Signal, có giá trị chuyên môn cao cho ",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T09:16:16+00:00"
     }
   ]
 }
