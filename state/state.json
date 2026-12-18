@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11624,
-  "updated_at": "2026-12-18T09:16:16+00:00",
+  "last_post_id": 11625,
+  "updated_at": "2026-12-18T13:16:11+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -338,6 +338,13 @@
       "reason": "Đây là tin tức công nghệ quan trọng về việc Google DeepMind sử dụng AI (AlphaProof Code/Gemini) để xác minh hình thức (formal verification) cho giao thức bảo mật Signal, có giá trị chuyên môn cao cho ",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T09:16:16+00:00"
+    },
+    {
+      "post_id": 11625,
+      "status": "published",
+      "reason": "Thảo luận về ý thức AI giữa CEO Anthropic và Ben Affleck, mang tính chất tin tức công nghệ toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-18T13:16:11+00:00"
     }
   ]
 }
