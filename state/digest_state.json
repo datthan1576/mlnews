@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-17T21:52:46+00:00",
+  "last_digest_at": "2026-12-18T01:01:33+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-17T21:52:46+00:00",
+  "updated_at": "2026-12-18T01:01:33+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -85,7 +85,8 @@
     "https://calclion.com/",
     "https://secretpicker.com/",
     "https://image-to-image-ai.app/",
-    "https://chessacademysoftware.com/"
+    "https://chessacademysoftware.com/",
+    "https://dashclone.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -198,7 +199,8 @@
     "https://vibblelaunch.com/app/openpond": "https://openpond.ai/",
     "https://vibblelaunch.com/app/discfield-bag-check": "https://discfield.com/bag-check",
     "https://vibblelaunch.com/app/giraffe-hosting": "https://giraffehosting.co.uk/",
-    "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/"
+    "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/",
+    "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -644,6 +646,10 @@
     "https://vibblelaunch.com/app/desi-machines": {
       "title": "Desi Machines",
       "summary": "Compare models before asking for a quote"
+    },
+    "https://madewithlovable.com/projects/rushmetry": {
+      "title": "Rushmetry",
+      "summary": "Rushmetry is a Geometry Dash clone game in development, built with Lovable. Play cube, spikes, and blocks challenges with daily updates."
     }
   }
 }
