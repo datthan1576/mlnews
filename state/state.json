@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11631,
-  "updated_at": "2026-12-18T16:46:15+00:00",
+  "last_post_id": 11632,
+  "updated_at": "2026-12-19T05:16:12+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -366,6 +366,13 @@
       "reason": "Tin tức về mô hình AI mới của Google (Gemini Helium) có tính ứng dụng cao cho kỹ sư trong việc lập trình và xây dựng AI Agent.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-18T16:46:15+00:00"
+    },
+    {
+      "post_id": 11632,
+      "status": "published",
+      "reason": "Thông tin về ngôn ngữ lập trình mới từ Anthropic với khả năng xác minh mã nguồn bằng toán học, rất hữu ích cho cộng đồng kỹ sư phần mềm và AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-19T05:16:12+00:00"
     }
   ]
 }
