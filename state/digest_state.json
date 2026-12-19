@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-19T04:19:03+00:00",
+  "last_digest_at": "2026-12-19T09:01:09+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-19T04:19:03+00:00",
+  "updated_at": "2026-12-19T09:01:09+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -97,7 +97,8 @@
     "https://herculean.chat/",
     "https://getcosmiq.app/",
     "https://excellentorg.lovable.app/",
-    "https://blockskinlab.com/"
+    "https://blockskinlab.com/",
+    "https://asmallshift.lovable.app/?ref=madewithlovable"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -213,7 +214,8 @@
     "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/",
     "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app",
     "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com",
-    "https://madewithlovable.com/projects/excellent": "https://excellentorg.lovable.app/"
+    "https://madewithlovable.com/projects/excellent": "https://excellentorg.lovable.app/",
+    "https://madewithlovable.com/projects/a-small-shift": "https://asmallshift.lovable.app/?ref=madewithlovable"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -671,6 +673,10 @@
     "https://madewithlovable.com/projects/excellent": {
       "title": "Excellent",
       "summary": "Excellent is an interactive STEM learning platform offering visual, engaging lessons and AI tutoring, built with Lovable to enhance STEM education."
+    },
+    "https://madewithlovable.com/projects/a-small-shift": {
+      "title": "A Small Shift",
+      "summary": "A Small Shift creates calm, minimal quote wallpapers for your phone with customizable themes and colors. Built with Lovable, it's free with no ads or sign-up."
     }
   }
 }
