@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11632,
-  "updated_at": "2026-12-19T05:16:12+00:00",
+  "last_post_id": 11634,
+  "updated_at": "2026-12-19T07:31:16+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -373,6 +373,13 @@
       "reason": "Thông tin về ngôn ngữ lập trình mới từ Anthropic với khả năng xác minh mã nguồn bằng toán học, rất hữu ích cho cộng đồng kỹ sư phần mềm và AI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-19T05:16:12+00:00"
+    },
+    {
+      "post_id": 11634,
+      "status": "published",
+      "reason": "Tin tức về mô hình mã nguồn mở mới của NVIDIA cho lập trình agent, kiến trúc MoE và đạt giải thưởng tại NeurIPS.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-19T07:31:16+00:00"
     }
   ]
 }
