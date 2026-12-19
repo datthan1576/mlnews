@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-18T23:25:17+00:00",
+  "last_digest_at": "2026-12-19T01:01:42+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-18T23:25:17+00:00",
+  "updated_at": "2026-12-19T01:01:42+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -95,7 +95,8 @@
     "https://slomo.jhayr.com/",
     "https://prostorad.ru/kak-uznat-razmer-kolca-devushki-dlya-predlozheniya",
     "https://herculean.chat/",
-    "https://getcosmiq.app/"
+    "https://getcosmiq.app/",
+    "https://excellentorg.lovable.app/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -210,7 +211,8 @@
     "https://vibblelaunch.com/app/giraffe-hosting": "https://giraffehosting.co.uk/",
     "https://vibblelaunch.com/app/desi-machines": "https://desimachines.com/",
     "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app",
-    "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com"
+    "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com",
+    "https://madewithlovable.com/projects/excellent": "https://excellentorg.lovable.app/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -664,6 +666,10 @@
     "https://madewithlovable.com/projects/tentdrop": {
       "title": "TentDrop",
       "summary": "TentDrop offers instant alerts and wake-up calls for sold-out National Park campsites and USFS fire lookouts, built with Lovable for seamless booking."
+    },
+    "https://madewithlovable.com/projects/excellent": {
+      "title": "Excellent",
+      "summary": "Excellent is an interactive STEM learning platform offering visual, engaging lessons and AI tutoring, built with Lovable to enhance STEM education."
     }
   }
 }
