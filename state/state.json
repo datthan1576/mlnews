@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11637,
-  "updated_at": "2026-12-20T07:31:26+00:00",
+  "last_post_id": 11638,
+  "updated_at": "2026-12-20T12:16:27+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -401,6 +401,13 @@
       "reason": "Đây là tin tức quan trọng về việc OpenAI tuyên bố sử dụng AI để giải quyết một trong những Bài toán Thiên niên kỷ (Giả thuyết Birch và Swinnerton-Dyer), có ý nghĩa lớn đối với cộng đồng AI và Toán học",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-20T07:31:26+00:00"
+    },
+    {
+      "post_id": 11638,
+      "status": "published",
+      "reason": "Nghiên cứu mới của Google về Agent AI tự động hóa quy trình fine-tuning và tối ưu hóa mô hình, rất hữu ích cho kỹ sư ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-20T12:16:27+00:00"
     }
   ]
 }
