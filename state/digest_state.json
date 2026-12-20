@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-19T22:51:13+00:00",
+  "last_digest_at": "2026-12-20T01:01:45+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-19T22:51:13+00:00",
+  "updated_at": "2026-12-20T01:01:45+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -105,7 +105,8 @@
     "https://giraffehosting.co.uk/",
     "https://desimachines.com/",
     "https://geneguessr.brinedew.bio",
-    "https://haldane4.denisbondare.com"
+    "https://haldane4.denisbondare.com",
+    "https://myhairstylist.online"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -222,7 +223,8 @@
     "https://madewithlovable.com/projects/rushmetry": "https://dashclone.lovable.app",
     "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com",
     "https://madewithlovable.com/projects/excellent": "https://excellentorg.lovable.app/",
-    "https://madewithlovable.com/projects/a-small-shift": "https://asmallshift.lovable.app/?ref=madewithlovable"
+    "https://madewithlovable.com/projects/a-small-shift": "https://asmallshift.lovable.app/?ref=madewithlovable",
+    "https://madewithlovable.com/projects/myhairstylist": "https://myhairstylist.online"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -684,6 +686,10 @@
     "https://madewithlovable.com/projects/a-small-shift": {
       "title": "A Small Shift",
       "summary": "A Small Shift creates calm, minimal quote wallpapers for your phone with customizable themes and colors. Built with Lovable, it's free with no ads or sign-up."
+    },
+    "https://madewithlovable.com/projects/myhairstylist": {
+      "title": "MyHairStylist",
+      "summary": "MyHairStylist is a virtual hairstyle try-on app built with Lovable that lets users upload selfies and try cuts and colors before salon visits."
     }
   }
 }
