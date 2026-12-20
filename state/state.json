@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11635,
-  "updated_at": "2026-12-19T12:01:20+00:00",
+  "last_post_id": 11636,
+  "updated_at": "2026-12-20T06:31:13+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -387,6 +387,13 @@
       "reason": "Tin tức về tiến bộ công nghệ robot hình người toàn cầu, phù hợp với đối tượng kỹ sư AI/Robotics.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-19T12:01:20+00:00"
+    },
+    {
+      "post_id": 11636,
+      "status": "published",
+      "reason": "NVIDIA mở mã nguồn công cụ AI Agent mới (NOCA) hỗ trợ điều khiển máy tính và tự động hóa các tác vụ kỹ thuật, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-20T06:31:13+00:00"
     }
   ]
 }
