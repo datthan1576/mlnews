@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11636,
-  "updated_at": "2026-12-20T06:31:13+00:00",
+  "last_post_id": 11637,
+  "updated_at": "2026-12-20T07:31:26+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -394,6 +394,13 @@
       "reason": "NVIDIA mở mã nguồn công cụ AI Agent mới (NOCA) hỗ trợ điều khiển máy tính và tự động hóa các tác vụ kỹ thuật, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-20T06:31:13+00:00"
+    },
+    {
+      "post_id": 11637,
+      "status": "published",
+      "reason": "Đây là tin tức quan trọng về việc OpenAI tuyên bố sử dụng AI để giải quyết một trong những Bài toán Thiên niên kỷ (Giả thuyết Birch và Swinnerton-Dyer), có ý nghĩa lớn đối với cộng đồng AI và Toán học",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-20T07:31:26+00:00"
     }
   ]
 }
