@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11648,
-  "updated_at": "2026-12-21T17:45:43+00:00",
+  "last_post_id": 11649,
+  "updated_at": "2026-12-21T19:15:44+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -457,6 +457,13 @@
       "reason": "Đây là tin tức về công cụ AI mới (ActionMeshV2) giúp hoạt hình hóa mô hình 3D từ video, có mã nguồn và bài báo nghiên cứu đi kèm, phù hợp với cộng đồng kỹ thuật.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-21T17:45:43+00:00"
+    },
+    {
+      "post_id": 11649,
+      "status": "published",
+      "reason": "Tin tức về chiến lược thương mại hóa của DeepSeek, một công ty AI lớn có tầm ảnh hưởng toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-21T19:15:44+00:00"
     }
   ]
 }
