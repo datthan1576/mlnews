@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-20T23:10:04+00:00",
+  "last_digest_at": "2026-12-21T01:01:19+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-20T23:10:04+00:00",
+  "updated_at": "2026-12-21T01:01:19+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -115,7 +115,8 @@
     "https://lash-map-tracker.replit.app",
     "https://joyful-froyo-b4482b.netlify.app",
     "https://mealmuse.ai",
-    "https://www.menugen.app"
+    "https://www.menugen.app",
+    "https://cafe-dream-seat.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -233,7 +234,8 @@
     "https://madewithlovable.com/projects/tentdrop": "https://thetentdrop.com",
     "https://madewithlovable.com/projects/excellent": "https://excellentorg.lovable.app/",
     "https://madewithlovable.com/projects/a-small-shift": "https://asmallshift.lovable.app/?ref=madewithlovable",
-    "https://madewithlovable.com/projects/myhairstylist": "https://myhairstylist.online"
+    "https://madewithlovable.com/projects/myhairstylist": "https://myhairstylist.online",
+    "https://madewithlovable.com/projects/study-cafe": "https://cafe-dream-seat.lovable.app"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -699,6 +701,10 @@
     "https://madewithlovable.com/projects/myhairstylist": {
       "title": "MyHairStylist",
       "summary": "MyHairStylist is a virtual hairstyle try-on app built with Lovable that lets users upload selfies and try cuts and colors before salon visits."
+    },
+    "https://madewithlovable.com/projects/study-cafe": {
+      "title": "Study Cafe",
+      "summary": "Explore Study Cafe on Made with Lovable — 中学生が作った勉強・作業用のポモドーロサイトです。"
     }
   }
 }
