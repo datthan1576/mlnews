@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11644,
-  "updated_at": "2026-12-21T15:30:57+00:00",
+  "last_post_id": 11647,
+  "updated_at": "2026-12-21T16:45:43+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -443,6 +443,13 @@
       "reason": "Tin tức quan trọng về việc OpenAI sử dụng các mô hình AI nội bộ để giải quyết các bài toán vật lý lý thuyết và toán học phức tạp (M-theory), có kèm bài báo khoa học và mã nguồn.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-21T15:30:57+00:00"
+    },
+    {
+      "post_id": 11647,
+      "status": "published",
+      "reason": "Bài viết thảo luận về kiến trúc AI Agent, tầm quan trọng của hệ thống điều phối (harness) và các thách thức trong việc triển khai AI vào kinh doanh, mang tính chuyên môn cao cho kỹ sư.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-21T16:45:43+00:00"
     }
   ]
 }
