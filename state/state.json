@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11643,
-  "updated_at": "2026-12-21T14:15:40+00:00",
+  "last_post_id": 11644,
+  "updated_at": "2026-12-21T15:30:57+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -436,6 +436,13 @@
       "reason": "Bài viết mang tính chất quảng bá cho chương trình đào tạo SHAD của Yandex tại Nga, tập trung vào câu chuyện cá nhân và giáo dục nội địa Nga, không mang tính tin tức công nghệ toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-21T14:15:40+00:00"
+    },
+    {
+      "post_id": 11644,
+      "status": "published",
+      "reason": "Tin tức quan trọng về việc OpenAI sử dụng các mô hình AI nội bộ để giải quyết các bài toán vật lý lý thuyết và toán học phức tạp (M-theory), có kèm bài báo khoa học và mã nguồn.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-21T15:30:57+00:00"
     }
   ]
 }
