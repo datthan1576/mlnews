@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11650,
-  "updated_at": "2026-12-22T03:31:31+00:00",
+  "last_post_id": 11654,
+  "updated_at": "2026-12-22T05:15:52+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -471,6 +471,13 @@
       "reason": "Tin tức quan trọng về việc Anthropic ra mắt các mô hình Claude mới với hiệu suất vượt trội.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T03:31:31+00:00"
+    },
+    {
+      "post_id": 11654,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI mới của OpenAI chuyên biệt cho lĩnh vực an ninh mạng, có giá trị kỹ thuật cao cho cộng đồng AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T05:15:52+00:00"
     }
   ]
 }
