@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11661,
-  "updated_at": "2026-12-22T16:15:44+00:00",
+  "last_post_id": 11662,
+  "updated_at": "2026-12-22T17:40:20+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -520,6 +520,13 @@
       "reason": "Bài viết chia sẻ về kỹ thuật ứng dụng LLM trong lĩnh vực Cybersecurity (SOC), một chủ đề kỹ thuật có giá trị tham khảo cho kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T16:15:44+00:00"
+    },
+    {
+      "post_id": 11662,
+      "status": "published",
+      "reason": "Tin tức về tiến bộ trong lĩnh vực robot hình người và Reinforcement Learning ở quy mô lớn từ công ty công nghệ toàn cầu Figure.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T17:40:20+00:00"
     }
   ]
 }
