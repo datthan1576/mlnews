@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11662,
-  "updated_at": "2026-12-22T17:40:20+00:00",
+  "last_post_id": 11663,
+  "updated_at": "2026-12-22T18:16:15+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -527,6 +527,13 @@
       "reason": "Tin tức về tiến bộ trong lĩnh vực robot hình người và Reinforcement Learning ở quy mô lớn từ công ty công nghệ toàn cầu Figure.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T17:40:20+00:00"
+    },
+    {
+      "post_id": 11663,
+      "status": "published",
+      "reason": "Tin tức về ứng dụng thực tế của Claude (LLM) trong nghiên cứu khoa học vật lý tại Berkeley, mang tính toàn cầu và kỹ thuật cao.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T18:16:15+00:00"
     }
   ]
 }
