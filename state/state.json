@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11655,
-  "updated_at": "2026-12-22T05:31:17+00:00",
+  "last_post_id": 11657,
+  "updated_at": "2026-12-22T08:01:23+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -485,6 +485,13 @@
       "reason": "Tin tức về mô hình AI giọng nói mới của Mistral, một công ty AI lớn toàn cầu, có tính ứng dụng cao cho kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T05:31:17+00:00"
+    },
+    {
+      "post_id": 11657,
+      "status": "published",
+      "reason": "Tin tức về mô hình LLM mới Kimi K3.2 Flash từ Moonshot, có so sánh benchmark hiệu năng và thông tin về việc tối ưu hóa phần cứng.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T08:01:23+00:00"
     }
   ]
 }
