@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11659,
-  "updated_at": "2026-12-22T13:45:35+00:00",
+  "last_post_id": 11660,
+  "updated_at": "2026-12-22T14:46:16+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -506,6 +506,13 @@
       "reason": "RULE_AD_MARKER",
       "model_used": "",
       "processed_at": "2026-12-22T13:45:35+00:00"
+    },
+    {
+      "post_id": 11660,
+      "status": "published",
+      "reason": "Bài viết chia sẻ thông tin quan trọng về tác động của AI (Claude Code) đối với năng suất lập trình và quy trình phát triển phần mềm tại Anthropic.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T14:46:16+00:00"
     }
   ]
 }
