@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11660,
-  "updated_at": "2026-12-22T14:46:16+00:00",
+  "last_post_id": 11661,
+  "updated_at": "2026-12-22T16:15:44+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -513,6 +513,13 @@
       "reason": "Bài viết chia sẻ thông tin quan trọng về tác động của AI (Claude Code) đối với năng suất lập trình và quy trình phát triển phần mềm tại Anthropic.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T14:46:16+00:00"
+    },
+    {
+      "post_id": 11661,
+      "status": "published",
+      "reason": "Bài viết chia sẻ về kỹ thuật ứng dụng LLM trong lĩnh vực Cybersecurity (SOC), một chủ đề kỹ thuật có giá trị tham khảo cho kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T16:15:44+00:00"
     }
   ]
 }
