@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11654,
-  "updated_at": "2026-12-22T05:15:52+00:00",
+  "last_post_id": 11655,
+  "updated_at": "2026-12-22T05:31:17+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -478,6 +478,13 @@
       "reason": "Tin tức về mô hình AI mới của OpenAI chuyên biệt cho lĩnh vực an ninh mạng, có giá trị kỹ thuật cao cho cộng đồng AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-22T05:15:52+00:00"
+    },
+    {
+      "post_id": 11655,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI giọng nói mới của Mistral, một công ty AI lớn toàn cầu, có tính ứng dụng cao cho kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-22T05:31:17+00:00"
     }
   ]
 }
