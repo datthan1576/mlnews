@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11668,
-  "updated_at": "2026-12-23T06:15:50+00:00",
+  "last_post_id": 11677,
+  "updated_at": "2026-12-23T07:15:35+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -548,6 +548,13 @@
       "reason": "Báo cáo về hạ tầng AI Agent nội bộ của Anthropic và các vấn đề về alignment/giám sát Agent.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-23T06:15:50+00:00"
+    },
+    {
+      "post_id": 11677,
+      "status": "skipped",
+      "reason": "Nội dung bài đăng quá ngắn, không có thông tin kỹ thuật, liên kết hoặc ngữ cảnh cụ thể để truyền tải cho độc giả.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-23T07:15:35+00:00"
     }
   ]
 }
