@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11681,
-  "updated_at": "2026-12-23T12:45:42+00:00",
+  "last_post_id": 11682,
+  "updated_at": "2026-12-23T14:31:05+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -583,6 +583,13 @@
       "reason": "Tin tức về chiến lược nhân sự và đầu tư hạ tầng AI của Oracle, một tập đoàn công nghệ toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-23T12:45:42+00:00"
+    },
+    {
+      "post_id": 11682,
+      "status": "published",
+      "reason": "Thông tin phát hành mô hình mã nguồn mở GLM-5.4 với kiến trúc Loop Transformer mới.",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-23T14:31:05+00:00"
     }
   ]
 }
