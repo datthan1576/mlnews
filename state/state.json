@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11667,
-  "updated_at": "2026-12-23T05:45:39+00:00",
+  "last_post_id": 11668,
+  "updated_at": "2026-12-23T06:15:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -541,6 +541,13 @@
       "reason": "Dự báo của Elon Musk về khả năng của robot Tesla Optimus trong lĩnh vực y tế và phẫu thuật, một chủ đề AI/Robotics có tầm ảnh hưởng toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-23T05:45:39+00:00"
+    },
+    {
+      "post_id": 11668,
+      "status": "published",
+      "reason": "Báo cáo về hạ tầng AI Agent nội bộ của Anthropic và các vấn đề về alignment/giám sát Agent.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-23T06:15:50+00:00"
     }
   ]
 }
