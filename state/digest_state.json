@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-23T13:01:22+00:00",
+  "last_digest_at": "2026-12-23T17:02:01+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-23T13:01:22+00:00",
+  "updated_at": "2026-12-23T17:02:01+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -136,7 +136,8 @@
     "https://printhouse.ie",
     "https://play.google.com/store/apps/details?id=com.blazingbanana.rallymesh",
     "https://refetch.io",
-    "https://spikelog.com"
+    "https://spikelog.com",
+    "https://standup-buddy.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
