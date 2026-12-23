@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-22T23:43:23+00:00",
+  "last_digest_at": "2026-12-23T01:01:35+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-22T23:43:23+00:00",
+  "updated_at": "2026-12-23T01:01:35+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -132,7 +132,8 @@
     "https://www.paddles.ai",
     "https://connollydavid.github.io/pgs-release/",
     "https://plinq.com.br",
-    "https://apps.apple.com/us/app/nicotine-pouch-tracker-pouched/id6740014859"
+    "https://apps.apple.com/us/app/nicotine-pouch-tracker-pouched/id6740014859",
+    "https://printhouse.ie"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -252,7 +253,8 @@
     "https://madewithlovable.com/projects/a-small-shift": "https://asmallshift.lovable.app/?ref=madewithlovable",
     "https://madewithlovable.com/projects/myhairstylist": "https://myhairstylist.online",
     "https://madewithlovable.com/projects/study-cafe": "https://cafe-dream-seat.lovable.app",
-    "https://madewithlovable.com/projects/bare-fakta": "https://barefakta.com"
+    "https://madewithlovable.com/projects/bare-fakta": "https://barefakta.com",
+    "https://madewithlovable.com/projects/printhouseie": "https://printhouse.ie"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -726,6 +728,10 @@
     "https://madewithlovable.com/projects/bare-fakta": {
       "title": "Bare Fakta",
       "summary": "Bare Fakta offers professional crypto and global market intelligence with algorithmic trading signals and on-chain metrics, built with Lovable."
+    },
+    "https://madewithlovable.com/projects/printhouseie": {
+      "title": "Printhouse.ie",
+      "summary": "Printhouse.ie is a family-run Irish printing company offering bespoke business products and nationwide delivery, built with Lovable and integrated with"
     }
   }
 }
