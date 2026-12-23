@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11679,
-  "updated_at": "2026-12-23T10:15:50+00:00",
+  "last_post_id": 11680,
+  "updated_at": "2026-12-23T11:46:16+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -569,6 +569,13 @@
       "reason": "Thông tin về chiến lược phát triển AI của NVIDIA và sự hợp tác với Mistral, mang tính định hướng thị trường công nghệ toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-23T10:15:50+00:00"
+    },
+    {
+      "post_id": 11680,
+      "status": "published",
+      "reason": "Đây là thông tin về một nghiên cứu khoa học mới liên quan đến việc huấn luyện LLM với dữ liệu nhiễu, được chấp nhận tại hội nghị NeurIPS (hạng A*), có giá trị chuyên môn cao cho kỹ sư AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-23T11:46:16+00:00"
     }
   ]
 }
