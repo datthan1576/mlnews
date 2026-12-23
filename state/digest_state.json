@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-23T21:01:35+00:00",
+  "last_digest_at": "2026-12-23T23:59:53+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-23T21:01:35+00:00",
+  "updated_at": "2026-12-23T23:59:53+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -139,7 +139,8 @@
     "https://spikelog.com",
     "https://standup-buddy.lovable.app",
     "https://stories-of-life.vercel.app",
-    "https://swing.offmylawn.com"
+    "https://swing.offmylawn.com",
+    "https://great-taxi-assignment.netlify.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
