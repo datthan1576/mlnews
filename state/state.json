@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11678,
-  "updated_at": "2026-12-23T09:15:43+00:00",
+  "last_post_id": 11679,
+  "updated_at": "2026-12-23T10:15:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -562,6 +562,13 @@
       "reason": "Bài viết chia sẻ về quy trình phát triển AI Agent thực tế (Stefania) sử dụng Agent để viết code, minh họa cho xu hướng Vibe coding và Agentic workflow trong doanh nghiệp.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-23T09:15:43+00:00"
+    },
+    {
+      "post_id": 11679,
+      "status": "published",
+      "reason": "Thông tin về chiến lược phát triển AI của NVIDIA và sự hợp tác với Mistral, mang tính định hướng thị trường công nghệ toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-23T10:15:50+00:00"
     }
   ]
 }
