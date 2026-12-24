@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11699,
-  "updated_at": "2026-12-24T16:31:35+00:00",
+  "last_post_id": 11700,
+  "updated_at": "2026-12-24T16:45:37+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -639,6 +639,13 @@
       "reason": "Tin tức về hạ tầng AI toàn cầu, chiến lược kinh doanh của SpaceX và NVIDIA, liên quan trực tiếp đến thị trường GPU và năng lượng tính toán.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T16:31:35+00:00"
+    },
+    {
+      "post_id": 11700,
+      "status": "skipped",
+      "reason": "Bài viết mang tính chất thông báo dịch vụ nội địa của Yandex Cloud tại Nga, tập trung vào việc tuân thủ quy định dữ liệu tại Nga và tích hợp vào các công cụ riêng của Yandex, không mang tính ứng dụng ",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T16:45:37+00:00"
     }
   ]
 }
