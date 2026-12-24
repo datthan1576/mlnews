@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11682,
-  "updated_at": "2026-12-23T14:31:05+00:00",
+  "last_post_id": 11683,
+  "updated_at": "2026-12-24T05:15:43+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -590,6 +590,13 @@
       "reason": "Thông tin phát hành mô hình mã nguồn mở GLM-5.4 với kiến trúc Loop Transformer mới.",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-23T14:31:05+00:00"
+    },
+    {
+      "post_id": 11683,
+      "status": "published",
+      "reason": "Bài viết thú vị về khả năng suy luận và phản ứng của các mô hình LLM thế hệ mới (GPT, Claude, Gemini, DeepSeek) trong một tình huống thực tế phức tạp, mang tính kỹ thuật và đánh giá hành vi AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T05:15:43+00:00"
     }
   ]
 }
