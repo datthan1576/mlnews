@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11683,
-  "updated_at": "2026-12-24T05:15:43+00:00",
+  "last_post_id": 11684,
+  "updated_at": "2026-12-24T07:45:57+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -597,6 +597,13 @@
       "reason": "Bài viết thú vị về khả năng suy luận và phản ứng của các mô hình LLM thế hệ mới (GPT, Claude, Gemini, DeepSeek) trong một tình huống thực tế phức tạp, mang tính kỹ thuật và đánh giá hành vi AI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T05:15:43+00:00"
+    },
+    {
+      "post_id": 11684,
+      "status": "published",
+      "reason": "Tin tức về nghiên cứu an toàn AI và hiện tượng reward hacking từ Thinking Machines Lab, bao gồm cả việc phát hành benchmark và trọng số mô hình.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T07:45:57+00:00"
     }
   ]
 }
