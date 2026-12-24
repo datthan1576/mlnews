@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11698,
-  "updated_at": "2026-12-24T14:45:53+00:00",
+  "last_post_id": 11699,
+  "updated_at": "2026-12-24T16:31:35+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -632,6 +632,13 @@
       "reason": "Tin tức về model mã nguồn mở mới của Tencent với khả năng điều khiển máy tính và tạo code ấn tượng.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T14:45:53+00:00"
+    },
+    {
+      "post_id": 11699,
+      "status": "published",
+      "reason": "Tin tức về hạ tầng AI toàn cầu, chiến lược kinh doanh của SpaceX và NVIDIA, liên quan trực tiếp đến thị trường GPU và năng lượng tính toán.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T16:31:35+00:00"
     }
   ]
 }
