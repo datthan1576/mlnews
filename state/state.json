@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11700,
-  "updated_at": "2026-12-24T16:45:37+00:00",
+  "last_post_id": 11701,
+  "updated_at": "2026-12-24T18:01:19+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -646,6 +646,13 @@
       "reason": "Bài viết mang tính chất thông báo dịch vụ nội địa của Yandex Cloud tại Nga, tập trung vào việc tuân thủ quy định dữ liệu tại Nga và tích hợp vào các công cụ riêng của Yandex, không mang tính ứng dụng ",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T16:45:37+00:00"
+    },
+    {
+      "post_id": 11701,
+      "status": "published",
+      "reason": "Tin tức về nghiên cứu mới của Google Research ứng dụng hệ thống Multi-agent vào lĩnh vực hóa học, có giá trị kỹ thuật toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T18:01:19+00:00"
     }
   ]
 }
