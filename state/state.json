@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11697,
-  "updated_at": "2026-12-24T13:30:50+00:00",
+  "last_post_id": 11698,
+  "updated_at": "2026-12-24T14:45:53+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -625,6 +625,13 @@
       "reason": "Bài viết thảo luận về phương pháp huấn luyện Muon được trình bày tại NeurIPS, một chủ đề nghiên cứu AI có giá trị kỹ thuật toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T13:30:50+00:00"
+    },
+    {
+      "post_id": 11698,
+      "status": "published",
+      "reason": "Tin tức về model mã nguồn mở mới của Tencent với khả năng điều khiển máy tính và tạo code ấn tượng.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T14:45:53+00:00"
     }
   ]
 }
