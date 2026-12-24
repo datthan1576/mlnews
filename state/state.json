@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11692,
-  "updated_at": "2026-12-24T10:00:55+00:00",
+  "last_post_id": 11693,
+  "updated_at": "2026-12-24T11:16:12+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -611,6 +611,13 @@
       "reason": "Bài viết chia sẻ case study kỹ thuật thực tế về việc xây dựng AI Agent (Blame Runner) ứng dụng MCP và LLM-as-a-judge để tự động điều tra sự cố hệ thống quy mô lớn.",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-24T10:00:55+00:00"
+    },
+    {
+      "post_id": 11693,
+      "status": "published",
+      "reason": "Tin tức về mô hình mới Nemotron Dory 2.0 của NVIDIA với kiến trúc Looped Transformer sáng tạo, có giá trị kỹ thuật cao cho cộng đồng AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T11:16:12+00:00"
     }
   ]
 }
