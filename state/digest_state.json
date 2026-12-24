@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-24T13:01:42+00:00",
+  "last_digest_at": "2026-12-24T17:01:42+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-24T13:01:42+00:00",
+  "updated_at": "2026-12-24T17:01:42+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -145,7 +145,8 @@
     "https://tikz.dev/editor/",
     "https://time.wisdemic.com",
     "https://tinyskies.vercel.app",
-    "https://uncurl.dev"
+    "https://uncurl.dev",
+    "https://playundersphere.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
