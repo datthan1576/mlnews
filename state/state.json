@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11693,
-  "updated_at": "2026-12-24T11:16:12+00:00",
+  "last_post_id": 11697,
+  "updated_at": "2026-12-24T13:30:50+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -618,6 +618,13 @@
       "reason": "Tin tức về mô hình mới Nemotron Dory 2.0 của NVIDIA với kiến trúc Looped Transformer sáng tạo, có giá trị kỹ thuật cao cho cộng đồng AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T11:16:12+00:00"
+    },
+    {
+      "post_id": 11697,
+      "status": "published",
+      "reason": "Bài viết thảo luận về phương pháp huấn luyện Muon được trình bày tại NeurIPS, một chủ đề nghiên cứu AI có giá trị kỹ thuật toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-24T13:30:50+00:00"
     }
   ]
 }
