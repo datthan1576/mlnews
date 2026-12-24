@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11684,
-  "updated_at": "2026-12-24T07:45:57+00:00",
+  "last_post_id": 11692,
+  "updated_at": "2026-12-24T10:00:55+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -604,6 +604,13 @@
       "reason": "Tin tức về nghiên cứu an toàn AI và hiện tượng reward hacking từ Thinking Machines Lab, bao gồm cả việc phát hành benchmark và trọng số mô hình.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T07:45:57+00:00"
+    },
+    {
+      "post_id": 11692,
+      "status": "published",
+      "reason": "Bài viết chia sẻ case study kỹ thuật thực tế về việc xây dựng AI Agent (Blame Runner) ứng dụng MCP và LLM-as-a-judge để tự động điều tra sự cố hệ thống quy mô lớn.",
+      "model_used": "gemini:gemini-3.8-flash",
+      "processed_at": "2026-12-24T10:00:55+00:00"
     }
   ]
 }
