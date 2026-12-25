@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11705,
-  "updated_at": "2026-12-25T08:16:13+00:00",
+  "last_post_id": 11706,
+  "updated_at": "2026-12-25T11:15:31+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -674,6 +674,13 @@
       "reason": "Thông tin về hiệu quả huấn luyện của Mistral AI và so sánh giữa mô hình Open-weight với Closed-source trên thị trường toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-25T08:16:13+00:00"
+    },
+    {
+      "post_id": 11706,
+      "status": "skipped",
+      "reason": "RULE_AD_MARKER",
+      "model_used": "",
+      "processed_at": "2026-12-25T11:15:31+00:00"
     }
   ]
 }
