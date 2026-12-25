@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-24T23:58:28+00:00",
+  "last_digest_at": "2026-12-25T01:01:59+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-24T23:58:28+00:00",
+  "updated_at": "2026-12-25T01:01:59+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -149,7 +149,8 @@
     "https://playundersphere.com",
     "https://www.vector-tango.com",
     "https://vibesail.com",
-    "https://vibecodedapps.dev"
+    "https://vibecodedapps.dev",
+    "https://numiai.lovable.app/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -271,7 +272,8 @@
     "https://madewithlovable.com/projects/study-cafe": "https://cafe-dream-seat.lovable.app",
     "https://madewithlovable.com/projects/bare-fakta": "https://barefakta.com",
     "https://madewithlovable.com/projects/printhouseie": "https://printhouse.ie",
-    "https://madewithlovable.com/projects/health-ally": "https://health-reviewer.lovable.app/"
+    "https://madewithlovable.com/projects/health-ally": "https://health-reviewer.lovable.app/",
+    "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -753,6 +755,10 @@
     "https://madewithlovable.com/projects/health-ally": {
       "title": "Health-Ally",
       "summary": "HealthMate AI is a symptom checker app providing possible causes, prevention tips, and nearby healthcare info, built with Lovable for quick health insights."
+    },
+    "https://madewithlovable.com/projects/numi-ai": {
+      "title": "NUMI AI",
+      "summary": "NUMI AI is an intelligent digital assistant for learning, coding, writing, and problem-solving, built with Lovable for a seamless AI experience."
     }
   }
 }
