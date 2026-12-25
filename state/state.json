@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11704,
-  "updated_at": "2026-12-25T07:15:41+00:00",
+  "last_post_id": 11705,
+  "updated_at": "2026-12-25T08:16:13+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -667,6 +667,13 @@
       "reason": "Bài viết là một bài phỏng vấn cá nhân mang tính chất quảng bá cho chương trình giáo dục của Nga (Yandex SHAD), không chứa thông tin kỹ thuật hoặc tin tức công nghệ toàn cầu mới.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-25T07:15:41+00:00"
+    },
+    {
+      "post_id": 11705,
+      "status": "published",
+      "reason": "Thông tin về hiệu quả huấn luyện của Mistral AI và so sánh giữa mô hình Open-weight với Closed-source trên thị trường toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-25T08:16:13+00:00"
     }
   ]
 }
