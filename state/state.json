@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11707,
-  "updated_at": "2026-12-25T12:15:47+00:00",
+  "last_post_id": 11708,
+  "updated_at": "2026-12-25T14:16:13+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -688,6 +688,13 @@
       "reason": "Báo cáo nghiên cứu đánh giá benchmark y tế của Gemini 4 so với Claude Opus 5.5 và GPT-6 Astra",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-25T12:15:47+00:00"
+    },
+    {
+      "post_id": 11708,
+      "status": "skipped",
+      "reason": "Bài viết mang tính chất quảng cáo và trao giải nội địa của Yandex, chỉ liên quan đến thị trường Nga và không có giá trị kiến thức AI/ML tổng quát cho kỹ sư.",
+      "model_used": "gemini:gemini-2.5-flash",
+      "processed_at": "2026-12-25T14:16:13+00:00"
     }
   ]
 }
