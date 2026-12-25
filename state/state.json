@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11701,
-  "updated_at": "2026-12-24T18:01:19+00:00",
+  "last_post_id": 11702,
+  "updated_at": "2026-12-25T05:45:47+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -653,6 +653,13 @@
       "reason": "Tin tức về nghiên cứu mới của Google Research ứng dụng hệ thống Multi-agent vào lĩnh vực hóa học, có giá trị kỹ thuật toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-24T18:01:19+00:00"
+    },
+    {
+      "post_id": 11702,
+      "status": "published",
+      "reason": "Tin tức về mối quan hệ chiến lược giữa Amazon và OpenAI thông qua việc hủy bỏ bộ phim tiểu sử về Sam Altman và biến động nội bộ tại OpenAI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-25T05:45:47+00:00"
     }
   ]
 }
