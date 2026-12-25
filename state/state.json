@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11708,
-  "updated_at": "2026-12-25T14:16:13+00:00",
+  "last_post_id": 11709,
+  "updated_at": "2026-12-25T15:15:49+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -695,6 +695,13 @@
       "reason": "Bài viết mang tính chất quảng cáo và trao giải nội địa của Yandex, chỉ liên quan đến thị trường Nga và không có giá trị kiến thức AI/ML tổng quát cho kỹ sư.",
       "model_used": "gemini:gemini-2.5-flash",
       "processed_at": "2026-12-25T14:16:13+00:00"
+    },
+    {
+      "post_id": 11709,
+      "status": "published",
+      "reason": "Mô hình AI mã nguồn mở mới từ Ant Group với khả năng điều khiển máy tính tự động và kết quả benchmark vượt trội.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-25T15:15:49+00:00"
     }
   ]
 }
