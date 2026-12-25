@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11702,
-  "updated_at": "2026-12-25T05:45:47+00:00",
+  "last_post_id": 11704,
+  "updated_at": "2026-12-25T07:15:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -660,6 +660,13 @@
       "reason": "Tin tức về mối quan hệ chiến lược giữa Amazon và OpenAI thông qua việc hủy bỏ bộ phim tiểu sử về Sam Altman và biến động nội bộ tại OpenAI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-25T05:45:47+00:00"
+    },
+    {
+      "post_id": 11704,
+      "status": "skipped",
+      "reason": "Bài viết là một bài phỏng vấn cá nhân mang tính chất quảng bá cho chương trình giáo dục của Nga (Yandex SHAD), không chứa thông tin kỹ thuật hoặc tin tức công nghệ toàn cầu mới.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-25T07:15:41+00:00"
     }
   ]
 }
