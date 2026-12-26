@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11717,
-  "updated_at": "2026-12-26T13:16:08+00:00",
+  "last_post_id": 11720,
+  "updated_at": "2026-12-26T17:30:56+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -730,6 +730,13 @@
       "reason": "Dự án mã nguồn mở hướng dẫn huấn luyện LLM 1 tỷ tham số từ đầu sử dụng tài nguyên miễn phí, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-26T13:16:08+00:00"
+    },
+    {
+      "post_id": 11720,
+      "status": "published",
+      "reason": "Bài viết thảo luận về một cuộc tranh luận quan trọng mang tính toàn cầu trong ngành AI giữa nhân viên Anthropic và đồng sáng lập Nous Research về vấn đề Open-source vs Closed-source.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-26T17:30:56+00:00"
     }
   ]
 }
