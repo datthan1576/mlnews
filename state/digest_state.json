@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-25T23:46:01+00:00",
+  "last_digest_at": "2026-12-26T01:01:49+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-25T23:46:01+00:00",
+  "updated_at": "2026-12-26T01:01:49+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -157,7 +157,8 @@
     "https://mackgrenfell.com/berlin-wall",
     "https://adam.am/saysans/",
     "https://wikimile.com/",
-    "https://pixelart.studio/"
+    "https://pixelart.studio/",
+    "https://jolinks-connect-hub.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -280,7 +281,8 @@
     "https://madewithlovable.com/projects/bare-fakta": "https://barefakta.com",
     "https://madewithlovable.com/projects/printhouseie": "https://printhouse.ie",
     "https://madewithlovable.com/projects/health-ally": "https://health-reviewer.lovable.app/",
-    "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/"
+    "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/",
+    "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -766,6 +768,10 @@
     "https://madewithlovable.com/projects/numi-ai": {
       "title": "NUMI AI",
       "summary": "NUMI AI is an intelligent digital assistant for learning, coding, writing, and problem-solving, built with Lovable for a seamless AI experience."
+    },
+    "https://madewithlovable.com/projects/jolinkssolutionsllmited": {
+      "title": "JolinksSolutionsLlmited",
+      "summary": "JolinksSolutionsLlmited offers internet, WiFi, and CCTV security installations for homes and businesses, built with Lovable for reliable connectivity solutions."
     }
   }
 }
