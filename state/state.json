@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11710,
-  "updated_at": "2026-12-26T05:16:11+00:00",
+  "last_post_id": 11715,
+  "updated_at": "2026-12-26T08:15:57+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -709,6 +709,13 @@
       "reason": "Ant Group ra mắt mô hình MoE mã nguồn mở Ling-3.3-Flash với hiệu suất ấn tượng và công cụ AI Agent đi kèm.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-26T05:16:11+00:00"
+    },
+    {
+      "post_id": 11715,
+      "status": "skipped",
+      "reason": "Bài viết mang tính chất quảng cáo cho một kênh Telegram và trường học ML tại Nga (MLinside), không phải tin tức công nghệ hay nghiên cứu AI toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-26T08:15:57+00:00"
     }
   ]
 }
