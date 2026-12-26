@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11709,
-  "updated_at": "2026-12-25T15:15:49+00:00",
+  "last_post_id": 11710,
+  "updated_at": "2026-12-26T05:16:11+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -702,6 +702,13 @@
       "reason": "Mô hình AI mã nguồn mở mới từ Ant Group với khả năng điều khiển máy tính tự động và kết quả benchmark vượt trội.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-25T15:15:49+00:00"
+    },
+    {
+      "post_id": 11710,
+      "status": "published",
+      "reason": "Ant Group ra mắt mô hình MoE mã nguồn mở Ling-3.3-Flash với hiệu suất ấn tượng và công cụ AI Agent đi kèm.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-26T05:16:11+00:00"
     }
   ]
 }
