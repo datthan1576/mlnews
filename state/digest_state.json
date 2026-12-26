@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-26T17:01:21+00:00",
+  "last_digest_at": "2026-12-26T21:01:39+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-26T17:01:21+00:00",
+  "updated_at": "2026-12-26T21:01:39+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -163,7 +163,8 @@
     "https://microsprite.com/",
     "https://www.elarisbrowser.com/",
     "https://hacklab.so",
-    "https://joshhummel.com/blog/mfvp/"
+    "https://joshhummel.com/blog/mfvp/",
+    "https://last-page-game.vercel.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
