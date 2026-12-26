@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11716,
-  "updated_at": "2026-12-26T09:16:10+00:00",
+  "last_post_id": 11717,
+  "updated_at": "2026-12-26T13:16:08+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -723,6 +723,13 @@
       "reason": "Phân tích xu hướng công nghệ toàn cầu từ The Information về tốc độ tăng trưởng và định giá của các startup công nghệ/AI.",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-26T09:16:10+00:00"
+    },
+    {
+      "post_id": 11717,
+      "status": "published",
+      "reason": "Dự án mã nguồn mở hướng dẫn huấn luyện LLM 1 tỷ tham số từ đầu sử dụng tài nguyên miễn phí, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-26T13:16:08+00:00"
     }
   ]
 }
