@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-26T21:01:39+00:00",
+  "last_digest_at": "2026-12-27T01:01:29+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-26T21:01:39+00:00",
+  "updated_at": "2026-12-27T01:01:29+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -164,7 +164,8 @@
     "https://www.elarisbrowser.com/",
     "https://hacklab.so",
     "https://joshhummel.com/blog/mfvp/",
-    "https://last-page-game.vercel.app"
+    "https://last-page-game.vercel.app",
+    "https://primitation.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -288,7 +289,8 @@
     "https://madewithlovable.com/projects/printhouseie": "https://printhouse.ie",
     "https://madewithlovable.com/projects/health-ally": "https://health-reviewer.lovable.app/",
     "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/",
-    "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app"
+    "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app",
+    "https://madewithlovable.com/projects/primitation": "https://primitation.lovable.app"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -778,6 +780,10 @@
     "https://madewithlovable.com/projects/jolinkssolutionsllmited": {
       "title": "JolinksSolutionsLlmited",
       "summary": "JolinksSolutionsLlmited offers internet, WiFi, and CCTV security installations for homes and businesses, built with Lovable for reliable connectivity solutions."
+    },
+    "https://madewithlovable.com/projects/primitation": {
+      "title": "Primitation",
+      "summary": "Primitation is an online massive multiplayer survival game where players can chat, fight, build, and craft in a huge world. Built with Lovable and Tailwind CSS."
     }
   }
 }
