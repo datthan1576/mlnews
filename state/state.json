@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11722,
-  "updated_at": "2026-12-27T08:15:43+00:00",
+  "last_post_id": 11724,
+  "updated_at": "2026-12-27T09:16:24+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -751,6 +751,13 @@
       "reason": "Tin tức về việc sử dụng các mô hình LLM phổ biến (ChatGPT, Claude, Gemini) trong tấn công an ninh mạng và lừa đảo quy mô lớn, có giá trị về mặt an toàn AI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-27T08:15:43+00:00"
+    },
+    {
+      "post_id": 11724,
+      "status": "published",
+      "reason": "Thông tin lịch sử thú vị về các nhân vật chủ chốt trong ngành AI toàn cầu (OpenAI, Anthropic, SSI).",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-27T09:16:24+00:00"
     }
   ]
 }
