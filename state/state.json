@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11721,
-  "updated_at": "2026-12-27T07:01:15+00:00",
+  "last_post_id": 11722,
+  "updated_at": "2026-12-27T08:15:43+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -744,6 +744,13 @@
       "reason": "OpenAI phát hành SDK mã nguồn mở cho ESP32-S3 để xây dựng trợ lý giọng nói AI, một công cụ hữu ích cho kỹ sư IoT và AI.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-27T07:01:15+00:00"
+    },
+    {
+      "post_id": 11722,
+      "status": "published",
+      "reason": "Tin tức về việc sử dụng các mô hình LLM phổ biến (ChatGPT, Claude, Gemini) trong tấn công an ninh mạng và lừa đảo quy mô lớn, có giá trị về mặt an toàn AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-27T08:15:43+00:00"
     }
   ]
 }
