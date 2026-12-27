@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11720,
-  "updated_at": "2026-12-26T17:30:56+00:00",
+  "last_post_id": 11721,
+  "updated_at": "2026-12-27T07:01:15+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -737,6 +737,13 @@
       "reason": "Bài viết thảo luận về một cuộc tranh luận quan trọng mang tính toàn cầu trong ngành AI giữa nhân viên Anthropic và đồng sáng lập Nous Research về vấn đề Open-source vs Closed-source.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-26T17:30:56+00:00"
+    },
+    {
+      "post_id": 11721,
+      "status": "published",
+      "reason": "OpenAI phát hành SDK mã nguồn mở cho ESP32-S3 để xây dựng trợ lý giọng nói AI, một công cụ hữu ích cho kỹ sư IoT và AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-27T07:01:15+00:00"
     }
   ]
 }
