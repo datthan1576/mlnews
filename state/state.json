@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11733,
-  "updated_at": "2026-12-28T17:30:47+00:00",
+  "last_post_id": 11734,
+  "updated_at": "2026-12-28T19:01:29+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -800,6 +800,13 @@
       "reason": "RULE_AD_MARKER",
       "model_used": "",
       "processed_at": "2026-12-28T17:30:47+00:00"
+    },
+    {
+      "post_id": 11734,
+      "status": "published",
+      "reason": "Tin tức về việc sử dụng AI Agent để tối ưu hóa mã nguồn CUDA công khai trên GitHub, liên quan đến các mô hình lớn như Claude, ChatGPT và Gemini.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-28T19:01:29+00:00"
     }
   ]
 }
