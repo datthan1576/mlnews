@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-27T17:01:12+00:00",
+  "last_digest_at": "2026-12-28T00:43:39+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-27T17:01:12+00:00",
+  "updated_at": "2026-12-28T00:43:39+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -170,7 +170,8 @@
     "https://apps.apple.com/at/app/atlas-library/id6849308820",
     "https://www.opensurgery.com",
     "https://remadebyai.com",
-    "https://sloppy.news"
+    "https://sloppy.news",
+    "https://unikt.fr/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -295,7 +296,8 @@
     "https://madewithlovable.com/projects/health-ally": "https://health-reviewer.lovable.app/",
     "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/",
     "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app",
-    "https://madewithlovable.com/projects/primitation": "https://primitation.lovable.app"
+    "https://madewithlovable.com/projects/primitation": "https://primitation.lovable.app",
+    "https://madewithlovable.com/projects/unikt": "https://unikt.fr/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -789,6 +791,10 @@
     "https://madewithlovable.com/projects/primitation": {
       "title": "Primitation",
       "summary": "Primitation is an online massive multiplayer survival game where players can chat, fight, build, and craft in a huge world. Built with Lovable and Tailwind CSS."
+    },
+    "https://madewithlovable.com/projects/unikt": {
+      "title": "Unikt",
+      "summary": "Unikt is a French startup and SaaS discovery directory built with Lovable, helping users explore innovative digital tools and emerging companies in France."
     }
   }
 }
