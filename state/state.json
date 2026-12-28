@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11729,
-  "updated_at": "2026-12-28T07:57:58+00:00",
+  "last_post_id": 11730,
+  "updated_at": "2026-12-28T09:01:25+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -772,6 +772,13 @@
       "reason": "Nội dung mang tính chất đùa vui/meme, không chứa thông tin kỹ thuật, tin tức hay công cụ AI/ML thực tế.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-28T07:57:58+00:00"
+    },
+    {
+      "post_id": 11730,
+      "status": "published",
+      "reason": "Thông tin quan trọng về quy định pháp lý quốc tế ảnh hưởng đến việc phân phối và tiếp cận các mô hình AI mã nguồn mở trên các nền tảng lớn như GitHub và Hugging Face.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-28T09:01:25+00:00"
     }
   ]
 }
