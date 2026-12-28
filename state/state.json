@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11731,
-  "updated_at": "2026-12-28T14:46:10+00:00",
+  "last_post_id": 11732,
+  "updated_at": "2026-12-28T16:16:14+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -786,6 +786,13 @@
       "reason": "Bài viết giới thiệu về nghiên cứu AgenticFocus trong lĩnh vực Robotics và Physical AI, được công bố trên arXiv và hội thảo quốc tế (IEEE ISMAR), có sự tham gia của NVIDIA Cosmos Lab.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-28T14:46:10+00:00"
+    },
+    {
+      "post_id": 11732,
+      "status": "published",
+      "reason": "Tin tức về tác động xã hội của AI và thuật ngữ mới liên quan đến Singularity tại Nhật Bản, phản ánh xu hướng toàn cầu về thị trường lao động.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-28T16:16:14+00:00"
     }
   ]
 }
