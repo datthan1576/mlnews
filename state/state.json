@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11730,
-  "updated_at": "2026-12-28T09:01:25+00:00",
+  "last_post_id": 11731,
+  "updated_at": "2026-12-28T14:46:10+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -779,6 +779,13 @@
       "reason": "Thông tin quan trọng về quy định pháp lý quốc tế ảnh hưởng đến việc phân phối và tiếp cận các mô hình AI mã nguồn mở trên các nền tảng lớn như GitHub và Hugging Face.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-28T09:01:25+00:00"
+    },
+    {
+      "post_id": 11731,
+      "status": "published",
+      "reason": "Bài viết giới thiệu về nghiên cứu AgenticFocus trong lĩnh vực Robotics và Physical AI, được công bố trên arXiv và hội thảo quốc tế (IEEE ISMAR), có sự tham gia của NVIDIA Cosmos Lab.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-28T14:46:10+00:00"
     }
   ]
 }
