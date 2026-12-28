@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11727,
-  "updated_at": "2026-12-28T06:45:44+00:00",
+  "last_post_id": 11729,
+  "updated_at": "2026-12-28T07:57:58+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -765,6 +765,13 @@
       "reason": "Đây là tin tức về một mô hình AI mã nguồn mở mới (TinyASR) từ Telegram với hiệu suất ấn tượng và kích thước siêu nhỏ, rất hữu ích cho cộng đồng kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-28T06:45:44+00:00"
+    },
+    {
+      "post_id": 11729,
+      "status": "skipped",
+      "reason": "Nội dung mang tính chất đùa vui/meme, không chứa thông tin kỹ thuật, tin tức hay công cụ AI/ML thực tế.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-28T07:57:58+00:00"
     }
   ]
 }
