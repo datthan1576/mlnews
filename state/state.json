@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11737,
-  "updated_at": "2026-12-29T06:46:30+00:00",
+  "last_post_id": 11738,
+  "updated_at": "2026-12-29T08:45:56+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -814,6 +814,13 @@
       "reason": "Tin tức quan trọng về quyền riêng tư và thực hành thu thập dữ liệu của Anthropic (đối thủ chính của OpenAI), ảnh hưởng đến người dùng Claude toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-29T06:46:30+00:00"
+    },
+    {
+      "post_id": 11738,
+      "status": "published",
+      "reason": "Đây là tin tức về việc phát hành trọng số mô hình AI tạo video mã nguồn mở quy mô lớn (482B parameters), rất hữu ích cho cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-29T08:45:56+00:00"
     }
   ]
 }
