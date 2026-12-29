@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-28T17:01:32+00:00",
+  "last_digest_at": "2026-12-29T01:01:24+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-28T18:43:24+00:00",
+  "updated_at": "2026-12-29T01:01:24+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -174,7 +174,8 @@
     "https://unikt.fr/",
     "https://chord.xerus.ai",
     "https://temp-transfer.com/",
-    "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/"
+    "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/",
+    "https://odyssey-guessr.lovable.app/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -300,7 +301,8 @@
     "https://madewithlovable.com/projects/numi-ai": "https://numiai.lovable.app/",
     "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app",
     "https://madewithlovable.com/projects/primitation": "https://primitation.lovable.app",
-    "https://madewithlovable.com/projects/unikt": "https://unikt.fr/"
+    "https://madewithlovable.com/projects/unikt": "https://unikt.fr/",
+    "https://madewithlovable.com/projects/odysseyguessr": "https://odyssey-guessr.lovable.app/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -798,6 +800,10 @@
     "https://madewithlovable.com/projects/unikt": {
       "title": "Unikt",
       "summary": "Unikt is a French startup and SaaS discovery directory built with Lovable, helping users explore innovative digital tools and emerging companies in France."
+    },
+    "https://madewithlovable.com/projects/odysseyguessr": {
+      "title": "OdysseyGuessr",
+      "summary": "OdysseyGuessr is a free GeoGuessr-style Super Mario Odyssey guessing game built with Lovable. Guess locations from screenshots solo or in multiplayer mode."
     }
   }
 }
