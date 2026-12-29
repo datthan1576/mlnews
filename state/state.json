@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11734,
-  "updated_at": "2026-12-28T19:01:29+00:00",
+  "last_post_id": 11737,
+  "updated_at": "2026-12-29T06:46:30+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -807,6 +807,13 @@
       "reason": "Tin tức về việc sử dụng AI Agent để tối ưu hóa mã nguồn CUDA công khai trên GitHub, liên quan đến các mô hình lớn như Claude, ChatGPT và Gemini.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-28T19:01:29+00:00"
+    },
+    {
+      "post_id": 11737,
+      "status": "published",
+      "reason": "Tin tức quan trọng về quyền riêng tư và thực hành thu thập dữ liệu của Anthropic (đối thủ chính của OpenAI), ảnh hưởng đến người dùng Claude toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-29T06:46:30+00:00"
     }
   ]
 }
