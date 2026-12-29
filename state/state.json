@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11741,
-  "updated_at": "2026-12-29T16:31:41+00:00",
+  "last_post_id": 11743,
+  "updated_at": "2026-12-29T17:15:45+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -842,6 +842,13 @@
       "reason": "Tin tức quan trọng về bảo mật AI toàn cầu liên quan đến việc rò rỉ mã nguồn của các mô hình Google Gemini.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-29T16:31:41+00:00"
+    },
+    {
+      "post_id": 11743,
+      "status": "published",
+      "reason": "Tin tức về quan điểm của Geoffrey Hinton đối với Open Weights, một chủ đề quan trọng trong chính sách và an toàn AI toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-29T17:15:45+00:00"
     }
   ]
 }
