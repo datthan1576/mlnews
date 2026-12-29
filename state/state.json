@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11738,
-  "updated_at": "2026-12-29T08:45:56+00:00",
+  "last_post_id": 11739,
+  "updated_at": "2026-12-29T14:00:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -821,6 +821,13 @@
       "reason": "Đây là tin tức về việc phát hành trọng số mô hình AI tạo video mã nguồn mở quy mô lớn (482B parameters), rất hữu ích cho cộng đồng kỹ sư AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-29T08:45:56+00:00"
+    },
+    {
+      "post_id": 11739,
+      "status": "skipped",
+      "reason": "RULE_AD_MARKER",
+      "model_used": "",
+      "processed_at": "2026-12-29T14:00:41+00:00"
     }
   ]
 }
