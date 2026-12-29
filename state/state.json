@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11739,
-  "updated_at": "2026-12-29T14:00:41+00:00",
+  "last_post_id": 11740,
+  "updated_at": "2026-12-29T15:00:53+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -828,6 +828,13 @@
       "reason": "RULE_AD_MARKER",
       "model_used": "",
       "processed_at": "2026-12-29T14:00:41+00:00"
+    },
+    {
+      "post_id": 11740,
+      "status": "published",
+      "reason": "Thông tin về việc mở API cho mô hình LLM mới (Kimi K3.2 Flash) với chi phí cạnh tranh và context window lớn, rất hữu ích cho kỹ sư AI.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-29T15:00:53+00:00"
     }
   ]
 }
