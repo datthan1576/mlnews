@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11747,
-  "updated_at": "2026-12-30T09:15:56+00:00",
+  "last_post_id": 11748,
+  "updated_at": "2026-12-30T10:15:41+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -877,6 +877,13 @@
       "reason": "Bài viết quảng cáo chương trình khuyến mãi mua sắm điện tử nội địa Nga trên sàn thương mại điện tử Wildberries.",
       "model_used": "gemini:gemini-3.8-flash",
       "processed_at": "2026-12-30T09:15:56+00:00"
+    },
+    {
+      "post_id": 11748,
+      "status": "published",
+      "reason": "Tin tức về công cụ AI chuyên dụng cho nghiên cứu khoa học từ Moonshot AI, có giá trị tham khảo cho cộng đồng kỹ thuật toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-30T10:15:41+00:00"
     }
   ]
 }
