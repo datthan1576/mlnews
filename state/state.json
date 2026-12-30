@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11744,
-  "updated_at": "2026-12-30T04:46:10+00:00",
+  "last_post_id": 11745,
+  "updated_at": "2026-12-30T06:46:17+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -856,6 +856,13 @@
       "reason": "Tin tức về nhân vật tầm ảnh hưởng trong ngành AI (Alexandr Wang, nhà sáng lập Scale AI) và những quan điểm gây tranh cãi về tương lai của AI đối với kinh tế và xã hội.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-30T04:46:10+00:00"
+    },
+    {
+      "post_id": 11745,
+      "status": "published",
+      "reason": "Tin tức về việc phát hành trọng số (weights) của một mô hình AI mới thông qua giao thức torrent, liên quan đến phân phối mô hình mã nguồn mở/mở trọng số.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-30T06:46:17+00:00"
     }
   ]
 }
