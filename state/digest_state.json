@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-29T21:01:23+00:00",
+  "last_digest_at": "2026-12-30T00:12:48+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-29T21:01:23+00:00",
+  "updated_at": "2026-12-30T00:12:48+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -181,7 +181,8 @@
     "https://omalled.com/projects/apps/uncraq/",
     "https://kantiai.com/",
     "https://buildwithchorus.com/review",
-    "https://melb.now/"
+    "https://melb.now/",
+    "https://irmu.com"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -308,7 +309,8 @@
     "https://madewithlovable.com/projects/jolinkssolutionsllmited": "https://jolinks-connect-hub.lovable.app",
     "https://madewithlovable.com/projects/primitation": "https://primitation.lovable.app",
     "https://madewithlovable.com/projects/unikt": "https://unikt.fr/",
-    "https://madewithlovable.com/projects/odysseyguessr": "https://odyssey-guessr.lovable.app/"
+    "https://madewithlovable.com/projects/odysseyguessr": "https://odyssey-guessr.lovable.app/",
+    "https://madewithlovable.com/projects/irmu-web-scrapping-tool": "https://irmu.com"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -810,6 +812,10 @@
     "https://madewithlovable.com/projects/odysseyguessr": {
       "title": "OdysseyGuessr",
       "summary": "OdysseyGuessr is a free GeoGuessr-style Super Mario Odyssey guessing game built with Lovable. Guess locations from screenshots solo or in multiplayer mode."
+    },
+    "https://madewithlovable.com/projects/irmu-web-scrapping-tool": {
+      "title": "Irmu",
+      "summary": "Irmu is a web scraping and browser automation platform built with Lovable, offering APIs to scrape, render JavaScript, capture screenshots, bypass anti-bot"
     }
   }
 }
