@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11745,
-  "updated_at": "2026-12-30T06:46:17+00:00",
+  "last_post_id": 11746,
+  "updated_at": "2026-12-30T08:31:18+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -863,6 +863,13 @@
       "reason": "Tin tức về việc phát hành trọng số (weights) của một mô hình AI mới thông qua giao thức torrent, liên quan đến phân phối mô hình mã nguồn mở/mở trọng số.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-30T06:46:17+00:00"
+    },
+    {
+      "post_id": 11746,
+      "status": "published",
+      "reason": "Tin tức về việc Alibaba ra mắt mô hình AI mới Qwen-Image-3.5 với các tính năng chỉnh sửa hình ảnh tiên tiến, phù hợp với cộng đồng kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-30T08:31:18+00:00"
     }
   ]
 }
