@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11743,
-  "updated_at": "2026-12-29T17:15:45+00:00",
+  "last_post_id": 11744,
+  "updated_at": "2026-12-30T04:46:10+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -849,6 +849,13 @@
       "reason": "Tin tức về quan điểm của Geoffrey Hinton đối với Open Weights, một chủ đề quan trọng trong chính sách và an toàn AI toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-29T17:15:45+00:00"
+    },
+    {
+      "post_id": 11744,
+      "status": "published",
+      "reason": "Tin tức về nhân vật tầm ảnh hưởng trong ngành AI (Alexandr Wang, nhà sáng lập Scale AI) và những quan điểm gây tranh cãi về tương lai của AI đối với kinh tế và xã hội.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-30T04:46:10+00:00"
     }
   ]
 }
