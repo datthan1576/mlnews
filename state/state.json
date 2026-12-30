@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11748,
-  "updated_at": "2026-12-30T10:15:41+00:00",
+  "last_post_id": 11749,
+  "updated_at": "2026-12-30T13:16:12+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -884,6 +884,13 @@
       "reason": "Tin tức về công cụ AI chuyên dụng cho nghiên cứu khoa học từ Moonshot AI, có giá trị tham khảo cho cộng đồng kỹ thuật toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-30T10:15:41+00:00"
+    },
+    {
+      "post_id": 11749,
+      "status": "published",
+      "reason": "Tin tức về mô hình AI đa năng mới cho robot của Xiaomi, có tính ứng dụng kỹ thuật cao và tầm ảnh hưởng toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-30T13:16:12+00:00"
     }
   ]
 }
