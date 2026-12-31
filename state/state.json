@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11752,
-  "updated_at": "2026-12-31T03:46:10+00:00",
+  "last_post_id": 11754,
+  "updated_at": "2026-12-31T08:45:47+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -905,6 +905,13 @@
       "reason": "Thông tin về bộ ba mô hình AI mới của Alibaba (Qwen-Audio-4) hỗ trợ ASR, TTS và hội thoại thời gian thực, có tính ứng dụng cao toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-31T03:46:10+00:00"
+    },
+    {
+      "post_id": 11754,
+      "status": "published",
+      "reason": "Tin tức quan trọng về bảo mật AI toàn cầu liên quan đến Anthropic và Google, bao gồm việc rò rỉ mã nguồn mô hình Gemini 4.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-31T08:45:47+00:00"
     }
   ]
 }
