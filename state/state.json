@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11751,
-  "updated_at": "2026-12-30T17:01:25+00:00",
+  "last_post_id": 11752,
+  "updated_at": "2026-12-31T03:46:10+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -898,6 +898,13 @@
       "reason": "Tin tức về mâu thuẫn giữa Anthropic và SpaceX/Tesla liên quan đến việc sử dụng mô hình Claude để huấn luyện Grok.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-30T17:01:25+00:00"
+    },
+    {
+      "post_id": 11752,
+      "status": "published",
+      "reason": "Thông tin về bộ ba mô hình AI mới của Alibaba (Qwen-Audio-4) hỗ trợ ASR, TTS và hội thoại thời gian thực, có tính ứng dụng cao toàn cầu.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2026-12-31T03:46:10+00:00"
     }
   ]
 }
