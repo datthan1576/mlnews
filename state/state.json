@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11755,
-  "updated_at": "2027-01-01T06:00:51+00:00",
+  "last_post_id": 11757,
+  "updated_at": "2027-01-01T06:31:16+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -919,6 +919,13 @@
       "reason": "Thông tin về các đột phá của OpenAI trong lĩnh vực toán học, sử dụng AI để giải quyết các bài toán thiên niên kỷ và xác thực bằng ngôn ngữ Lean, rất có giá trị với cộng đồng AI/ML.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2027-01-01T06:00:51+00:00"
+    },
+    {
+      "post_id": 11757,
+      "status": "published",
+      "reason": "Tin tức về mô hình Grok 5 mới của xAI với các thông số kỹ thuật và khả năng ấn tượng.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-01T06:31:16+00:00"
     }
   ]
 }
