@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2026-12-31T17:01:54+00:00",
+  "last_digest_at": "2027-01-01T00:04:45+00:00",
   "last_digest_date": "",
-  "updated_at": "2026-12-31T17:01:54+00:00",
+  "updated_at": "2027-01-01T00:04:45+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -193,7 +193,8 @@
     "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
     "https://danworth-dwellings-hub.lovable.app/",
     "https://chuanqisun.github.io/warp-stt/",
-    "https://mowhry.github.io/git-orbit/"
+    "https://mowhry.github.io/git-orbit/",
+    "https://socialbid.co/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -322,7 +323,8 @@
     "https://madewithlovable.com/projects/unikt": "https://unikt.fr/",
     "https://madewithlovable.com/projects/odysseyguessr": "https://odyssey-guessr.lovable.app/",
     "https://madewithlovable.com/projects/irmu-web-scrapping-tool": "https://irmu.com",
-    "https://madewithlovable.com/projects/danworthestate": "https://danworth-dwellings-hub.lovable.app/"
+    "https://madewithlovable.com/projects/danworthestate": "https://danworth-dwellings-hub.lovable.app/",
+    "https://madewithlovable.com/projects/social-bid": "https://socialbid.co/"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -832,6 +834,10 @@
     "https://madewithlovable.com/projects/danworthestate": {
       "title": "Danworthestate",
       "summary": "Danworth Estate is a premium Lagos real-estate website offering verified rental listings, guided inspections, and tenant support, built with Lovable."
+    },
+    "https://madewithlovable.com/projects/social-bid": {
+      "title": "Social Bid",
+      "summary": "Social Bid is a public marketplace for creator sponsorships on X, built with Lovable. Connect your profile and get sponsored instantly with no waiting or"
     }
   }
 }
