@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11754,
-  "updated_at": "2026-12-31T08:45:47+00:00",
+  "last_post_id": 11755,
+  "updated_at": "2027-01-01T06:00:51+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -912,6 +912,13 @@
       "reason": "Tin tức quan trọng về bảo mật AI toàn cầu liên quan đến Anthropic và Google, bao gồm việc rò rỉ mã nguồn mô hình Gemini 4.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2026-12-31T08:45:47+00:00"
+    },
+    {
+      "post_id": 11755,
+      "status": "published",
+      "reason": "Thông tin về các đột phá của OpenAI trong lĩnh vực toán học, sử dụng AI để giải quyết các bài toán thiên niên kỷ và xác thực bằng ngôn ngữ Lean, rất có giá trị với cộng đồng AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-01T06:00:51+00:00"
     }
   ]
 }
