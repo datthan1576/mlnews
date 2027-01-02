@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2027-01-01T22:36:42+00:00",
+  "last_digest_at": "2027-01-02T01:01:50+00:00",
   "last_digest_date": "",
-  "updated_at": "2027-01-01T22:36:42+00:00",
+  "updated_at": "2027-01-02T01:01:50+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -201,7 +201,8 @@
     "https://vnymay.github.io/Manicule/",
     "https://hackaday.io/project/208016-nianzu-keyboard",
     "https://bigwide.net/",
-    "https://ooopsie.dev/"
+    "https://ooopsie.dev/",
+    "https://citycoms.lovable.app"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
@@ -331,7 +332,8 @@
     "https://madewithlovable.com/projects/odysseyguessr": "https://odyssey-guessr.lovable.app/",
     "https://madewithlovable.com/projects/irmu-web-scrapping-tool": "https://irmu.com",
     "https://madewithlovable.com/projects/danworthestate": "https://danworth-dwellings-hub.lovable.app/",
-    "https://madewithlovable.com/projects/social-bid": "https://socialbid.co/"
+    "https://madewithlovable.com/projects/social-bid": "https://socialbid.co/",
+    "https://madewithlovable.com/projects/city-commandos": "https://citycoms.lovable.app"
   },
   "resolved_detail_meta": {
     "https://madewithlovable.com/projects/apex-maths": {
@@ -845,6 +847,10 @@
     "https://madewithlovable.com/projects/social-bid": {
       "title": "Social Bid",
       "summary": "Social Bid is a public marketplace for creator sponsorships on X, built with Lovable. Connect your profile and get sponsored instantly with no waiting or"
+    },
+    "https://madewithlovable.com/projects/city-commandos": {
+      "title": "City Commandos",
+      "summary": "City Commandos is a browser FPS game featuring cartoon versions of Tokyo, New York, and Paris with AI bots. Built with Lovable, it offers fast-paced battle"
     }
   }
 }
