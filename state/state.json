@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11762,
-  "updated_at": "2027-01-01T12:46:25+00:00",
+  "last_post_id": 11763,
+  "updated_at": "2027-01-02T06:15:46+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -933,6 +933,13 @@
       "reason": "Tin tức quan trọng về quyền riêng tư và bảo mật dữ liệu của Anthropic (Claude), ảnh hưởng đến người dùng và doanh nghiệp trên toàn cầu.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2027-01-01T12:46:25+00:00"
+    },
+    {
+      "post_id": 11763,
+      "status": "published",
+      "reason": "Thông tin về model mã nguồn mở Ajax-9B mới, kỹ thuật fine-tuning và kết quả benchmark cụ thể, phù hợp với cộng đồng kỹ thuật.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-02T06:15:46+00:00"
     }
   ]
 }
