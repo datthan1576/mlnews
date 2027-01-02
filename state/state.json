@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11765,
-  "updated_at": "2027-01-02T09:16:00+00:00",
+  "last_post_id": 11769,
+  "updated_at": "2027-01-02T10:16:10+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -947,6 +947,20 @@
       "reason": "Thông tin quan trọng về bảo mật và quyền riêng tư khi sử dụng công cụ AI của Google, liên quan đến việc rò rỉ dữ liệu nhạy cảm như file .env và mã nguồn.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2027-01-02T09:16:00+00:00"
+    },
+    {
+      "post_id": 11768,
+      "status": "skipped",
+      "reason": "Nội dung bài đăng không chứa thông tin hữu ích về AI/ML (chỉ có ký tự '1').",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-02T10:16:02+00:00"
+    },
+    {
+      "post_id": 11769,
+      "status": "published",
+      "reason": "Thông tin về model mã nguồn mở Agnes 3.1 Flash với hiệu suất ấn tượng và kiến trúc mới, phù hợp với kỹ sư AI/ML.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-02T10:16:10+00:00"
     }
   ]
 }
