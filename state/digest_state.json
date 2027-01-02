@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2027-01-02T03:09:26+00:00",
+  "last_digest_at": "2027-01-02T05:01:11+00:00",
   "last_digest_date": "",
-  "updated_at": "2027-01-02T03:09:26+00:00",
+  "updated_at": "2027-01-02T05:01:11+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -203,7 +203,8 @@
     "https://bigwide.net/",
     "https://ooopsie.dev/",
     "https://citycoms.lovable.app",
-    "https://playbigdill.com/"
+    "https://playbigdill.com/",
+    "https://mathy.game/skill-trees"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
