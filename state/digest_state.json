@@ -1,7 +1,7 @@
 {
-  "last_digest_at": "2027-01-02T01:01:50+00:00",
+  "last_digest_at": "2027-01-02T03:09:26+00:00",
   "last_digest_date": "",
-  "updated_at": "2027-01-02T01:01:50+00:00",
+  "updated_at": "2027-01-02T03:09:26+00:00",
   "seen_urls": [
     "https://apex-math-play.lovable.app/",
     "https://exalune.fr",
@@ -202,7 +202,8 @@
     "https://hackaday.io/project/208016-nianzu-keyboard",
     "https://bigwide.net/",
     "https://ooopsie.dev/",
-    "https://citycoms.lovable.app"
+    "https://citycoms.lovable.app",
+    "https://playbigdill.com/"
   ],
   "resolved_detail_urls": {
     "https://madewithlovable.com/projects/apex-maths": "https://apex-math-play.lovable.app/",
