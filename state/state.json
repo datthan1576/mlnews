@@ -1,6 +1,6 @@
 {
-  "last_post_id": 11763,
-  "updated_at": "2027-01-02T06:15:46+00:00",
+  "last_post_id": 11765,
+  "updated_at": "2027-01-02T09:16:00+00:00",
   "retry_counts": {},
   "recent_posts": [
     {
@@ -940,6 +940,13 @@
       "reason": "Thông tin về model mã nguồn mở Ajax-9B mới, kỹ thuật fine-tuning và kết quả benchmark cụ thể, phù hợp với cộng đồng kỹ thuật.",
       "model_used": "gemini:gemini-3-flash-preview",
       "processed_at": "2027-01-02T06:15:46+00:00"
+    },
+    {
+      "post_id": 11765,
+      "status": "published",
+      "reason": "Thông tin quan trọng về bảo mật và quyền riêng tư khi sử dụng công cụ AI của Google, liên quan đến việc rò rỉ dữ liệu nhạy cảm như file .env và mã nguồn.",
+      "model_used": "gemini:gemini-3-flash-preview",
+      "processed_at": "2027-01-02T09:16:00+00:00"
     }
   ]
 }
